@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -248,6 +248,32 @@ strong,b{font-weight:800}
 .dp-items .chk{width:22px;height:22px;background:var(--green-50);color:var(--green-700)}
 .dp-items .chk svg{width:13px;height:13px}
 
+/* ---------- partners (함께한 파트너사) ---------- */
+.pfilter{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto clamp(22px,3vw,30px)}
+.pfilter button{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  font-size:.9rem;font-weight:800;letter-spacing:-.015em;white-space:nowrap;
+  box-shadow:0 10px 22px -24px rgba(28,42,35,.55);
+  transition:background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease}
+.pfilter button:hover{background:var(--green-50);border-color:#bcd3c4;color:var(--green-800);transform:translateY(-1px)}
+.pfilter button[aria-pressed="true"]{background:var(--green-800);border-color:var(--green-800);color:#fff;box-shadow:0 16px 28px -20px rgba(18,59,43,.8)}
+.pfilter .pcount{font-size:.76rem;font-weight:900;padding:1px 7px;border-radius:999px;background:var(--bg-2);color:var(--muted);font-variant-numeric:tabular-nums}
+.pfilter button[aria-pressed="true"] .pcount{background:rgba(255,255,255,.2);color:#fbf6e8}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ptile{display:flex;align-items:center;gap:13px;min-height:80px;padding:14px 15px;border-radius:17px;
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 12px 26px -28px rgba(28,42,35,.55);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease}
+.ptile:hover{transform:translateY(-2px);border-color:#d6c8ae;box-shadow:0 22px 42px -30px rgba(28,42,35,.6)}
+.pmark{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--as);color:var(--a)}
+.pmark[data-shape="circle"]{border-radius:50%}
+.pmark[data-shape="arch"]{border-radius:50% 50% 13px 13px}
+.pmark svg{width:25px;height:25px}
+.ptxt{min-width:0}
+.pname{display:block;font-size:.97rem;font-weight:900;letter-spacing:-.035em;line-height:1.34;color:var(--ink);word-break:keep-all}
+.ptag{display:block;margin-top:1px;font-size:.75rem;font-weight:700;letter-spacing:-.01em;line-height:1.42;color:var(--muted);word-break:keep-all}
+.pfoot{display:block;margin-top:18px;text-align:center;font-size:.77rem;line-height:1.6;color:var(--muted)}
+
 /* ---------- process ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .step{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 24px 30px;box-shadow:var(--shadow-sm);transition:transform .25s ease, box-shadow .25s ease}
@@ -321,7 +347,8 @@ strong,b{font-weight:800}
 
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
-  .nav a{padding:8px 8px;font-size:.86rem}
+  .nav a{padding:8px 7px;font-size:.85rem}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
   .profile{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
   .step h3{min-height:0}
@@ -338,6 +365,13 @@ strong,b{font-weight:800}
 }
 @media (max-width:760px){
   body{font-size:16px}
+  .pgrid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .ptile{padding:11px 12px;gap:10px;min-height:70px;border-radius:15px}
+  .pmark{width:36px;height:36px;border-radius:11px}
+  .pmark[data-shape="arch"]{border-radius:50% 50% 11px 11px}
+  .pmark svg{width:20px;height:20px}
+  .pname{font-size:.9rem}
+  .ptag{font-size:.7rem}
   .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .stat{padding:16px 16px}
   .stats-note{text-align:left}
@@ -366,6 +400,9 @@ strong,b{font-weight:800}
 }
 @media (max-width:560px){
   .header-in{height:60px;gap:10px}
+  .pfilter{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:22px}
+  .pfilter button{justify-content:center;padding:9px 8px;font-size:.84rem}
+  .pfilter .pcount{font-size:.72rem;padding:1px 6px}
   .brand-txt small{display:none}
   .profile{grid-template-columns:1fr}
   .profile li{flex-direction:row;align-items:center}
@@ -388,6 +425,11 @@ strong,b{font-weight:800}
 }
 @media (max-width:400px){
   .header-cta{display:none}
+  .pfilter button{padding:8px 12px;font-size:.84rem}
+  .ptile{padding:10px;gap:8px}
+  .pmark{width:32px;height:32px}
+  .pmark svg{width:18px;height:18px}
+  .pname{font-size:.86rem}
   .mc-txt span{display:none}
   .mc-txt strong{white-space:nowrap}
 }
@@ -423,6 +465,7 @@ strong,b{font-weight:800}
     <nav class="nav" aria-label="소개서 섹션 바로가기">
       <a href="#pains">고민과 해법</a>
       <a href="#services">4대 영역</a>
+      <a href="#partners">파트너사</a>
       <a href="#rhythm">주간 보고</a>
       <a href="#process">진행 과정</a>
       <a href="#faq">FAQ</a>
@@ -644,6 +687,141 @@ strong,b{font-weight:800}
           </section>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="section" id="partners" aria-labelledby="partners-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">함께 성장한 파트너</p>
+        <h2 id="partners-title">한정식부터 고깃집, 베이커리까지<br class="pc"> 28개 대표 브랜드와 함께했습니다</h2>
+        <p class="lead">온마클컴퍼니가 네이버 플레이스를 함께 운영해 온 대표 브랜드입니다. 업종을 눌러 우리 매장과 비슷한 곳을 찾아보세요.</p>
+      </div>
+
+      <div class="pfilter" role="group" aria-label="파트너사 업종 필터" id="partnerFilter">
+        <button type="button" data-cat="all" data-label="전체" aria-pressed="true">전체 <span class="pcount">28</span></button>
+        <button type="button" data-cat="han" data-label="한정식·한식" aria-pressed="false">한정식·한식 <span class="pcount">13</span></button>
+        <button type="button" data-cat="gogi" data-label="고기·국밥" aria-pressed="false">고기·국밥 <span class="pcount">11</span></button>
+        <button type="button" data-cat="bake" data-label="베이커리·양식·일식" aria-pressed="false">베이커리·양식·일식 <span class="pcount">4</span></button>
+      </div>
+
+      <ul class="pgrid reveal" id="partnerGrid">
+        <li class="ptile" data-cat="han" style="--a:#16503a;--as:#eaf4ee">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 16.2h17.2"/><path d="M5.2 16.2a6.8 6.8 0 0 1 13.6 0"/><path d="M12 6.2v2"/><path d="M9.4 19.6h5.2"/></svg></span>
+          <span class="ptxt"><span class="pname">덕승재</span><span class="ptag">한정식 · 상암</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#126b62;--as:#e4f3f0">
+          <span class="pmark" data-shape="arch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4.2C20 13 14.4 19.2 5.6 19.2 5.6 10.2 11.2 4.2 20 4.2Z"/><path d="M4 20.6c3.4-5 7.4-8.6 12.4-11.2"/></svg></span>
+          <span class="ptxt"><span class="pname">옥빈관</span><span class="ptag">한정식 · 담양</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#2b3f63;--as:#e9eef7">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 16.2h17.2"/><path d="M5.2 16.2a6.8 6.8 0 0 1 13.6 0"/><path d="M12 6.2v2"/><path d="M9.4 19.6h5.2"/></svg></span>
+          <span class="ptxt"><span class="pname">어여화청담</span><span class="ptag">한정식 · 청담</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#16503a;--as:#eaf4ee">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 16.2h17.2"/><path d="M5.2 16.2a6.8 6.8 0 0 1 13.6 0"/><path d="M12 6.2v2"/><path d="M9.4 19.6h5.2"/></svg></span>
+          <span class="ptxt"><span class="pname">마실한정식</span><span class="ptag">한정식 · 마곡</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#8a6418;--as:#fbf3e2">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4.2C20 13 14.4 19.2 5.6 19.2 5.6 10.2 11.2 4.2 20 4.2Z"/><path d="M4 20.6c3.4-5 7.4-8.6 12.4-11.2"/></svg></span>
+          <span class="ptxt"><span class="pname">연담채</span><span class="ptag">한정식 · 동탄</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#16503a;--as:#eaf4ee">
+          <span class="pmark" data-shape="arch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 11.6h17.2c0 4.6-3.9 8.2-8.6 8.2s-8.6-3.6-8.6-8.2Z"/><path d="M9.2 8.4c0-1.6 1.6-1.6 1.6-3.2M13.6 8.4c0-1.6 1.6-1.6 1.6-3.2"/><path d="M5.2 22h13.6"/></svg></span>
+          <span class="ptxt"><span class="pname">할머니밥상</span><span class="ptag">한식 · 마곡</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#126b62;--as:#e4f3f0">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4.2C20 13 14.4 19.2 5.6 19.2 5.6 10.2 11.2 4.2 20 4.2Z"/><path d="M4 20.6c3.4-5 7.4-8.6 12.4-11.2"/></svg></span>
+          <span class="ptxt"><span class="pname">정원보쌈</span><span class="ptag">보쌈 · 삼성</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#16503a;--as:#eaf4ee">
+          <span class="pmark" data-shape="arch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 11.6h17.2c0 4.6-3.9 8.2-8.6 8.2s-8.6-3.6-8.6-8.2Z"/><path d="M9.2 8.4c0-1.6 1.6-1.6 1.6-3.2M13.6 8.4c0-1.6 1.6-1.6 1.6-3.2"/><path d="M5.2 22h13.6"/></svg></span>
+          <span class="ptxt"><span class="pname">곤드레</span><span class="ptag">한식 · 신갈·천안</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#2b3f63;--as:#e9eef7">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.2 12.4 9.9M13.6 3.2l2.6 6.7"/><path d="M3.6 12.6h16.8c0 4.7-3.7 8.4-8.4 8.4s-8.4-3.7-8.4-8.4Z"/></svg></span>
+          <span class="ptxt"><span class="pname">진주산홍</span><span class="ptag">냉면 · 진주</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#b4481a;--as:#fceee6">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.2 12.4 9.9M13.6 3.2l2.6 6.7"/><path d="M3.6 12.6h16.8c0 4.7-3.7 8.4-8.4 8.4s-8.4-3.7-8.4-8.4Z"/></svg></span>
+          <span class="ptxt"><span class="pname">짬뽕지존</span><span class="ptag">중식 · 광교·처인</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#b4481a;--as:#fceee6">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c3.3 3.7 5.8 5.6 5.8 9.1A5.8 5.8 0 0 1 6.2 12.7c0-2.1 1.1-3.6 2.5-4.9.2 1.4.9 2.3 1.9 2.6-.8-2.6.1-5.1 1.4-7Z"/></svg></span>
+          <span class="ptxt"><span class="pname">오쭈꾸미</span><span class="ptag">쭈꾸미 · 홍대</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#2b3f63;--as:#e9eef7">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.2 12.4 9.9M13.6 3.2l2.6 6.7"/><path d="M3.6 12.6h16.8c0 4.7-3.7 8.4-8.4 8.4s-8.4-3.7-8.4-8.4Z"/></svg></span>
+          <span class="ptxt"><span class="pname">삼동소바</span><span class="ptag">메밀소바 · 죽전</span></span>
+        </li>
+        <li class="ptile" data-cat="han" style="--a:#8a6418;--as:#fbf3e2">
+          <span class="pmark" data-shape="arch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.2 12.4 9.9M13.6 3.2l2.6 6.7"/><path d="M3.6 12.6h16.8c0 4.7-3.7 8.4-8.4 8.4s-8.4-3.7-8.4-8.4Z"/></svg></span>
+          <span class="ptxt"><span class="pname">우동가조쿠</span><span class="ptag">우동 · 청주</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#b4481a;--as:#fceee6">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.4" width="18" height="11.2" rx="3"/><path d="M7.6 6.4v11.2M12 6.4v11.2M16.4 6.4v11.2"/><path d="M6.4 17.6v2.6M17.6 17.6v2.6"/></svg></span>
+          <span class="ptxt"><span class="pname">하남돼지집</span><span class="ptag">숯불 돼지구이</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#7c3350;--as:#f9eaf0">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="7.4" width="16.4" height="9.2" rx="2"/><path d="M7 7.9 8.7 16.2M11.2 7.9l1.7 8.3M15.4 7.9l1.7 8.3"/><path d="M6.6 16.6v3.2M17.4 16.6v3.2"/></svg></span>
+          <span class="ptxt"><span class="pname">고반식당</span><span class="ptag">한우 구이</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#2b3f63;--as:#e9eef7">
+          <span class="pmark" data-shape="arch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="7.4" width="16.4" height="9.2" rx="2"/><path d="M7 7.9 8.7 16.2M11.2 7.9l1.7 8.3M15.4 7.9l1.7 8.3"/><path d="M6.6 16.6v3.2M17.4 16.6v3.2"/></svg></span>
+          <span class="ptxt"><span class="pname">광평</span><span class="ptag">한우 · 삼성·강남</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#b4481a;--as:#fceee6">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="7.4" width="16.4" height="9.2" rx="2"/><path d="M7 7.9 8.7 16.2M11.2 7.9l1.7 8.3M15.4 7.9l1.7 8.3"/><path d="M6.6 16.6v3.2M17.4 16.6v3.2"/></svg></span>
+          <span class="ptxt"><span class="pname">강강술래</span><span class="ptag">고기 · 한우구이</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#7c3350;--as:#f9eaf0">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.4" width="18" height="11.2" rx="3"/><path d="M7.6 6.4v11.2M12 6.4v11.2M16.4 6.4v11.2"/><path d="M6.4 17.6v2.6M17.6 17.6v2.6"/></svg></span>
+          <span class="ptxt"><span class="pname">연성갈비</span><span class="ptag">갈비 · 동탄</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#b4481a;--as:#fceee6">
+          <span class="pmark" data-shape="arch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c3.3 3.7 5.8 5.6 5.8 9.1A5.8 5.8 0 0 1 6.2 12.7c0-2.1 1.1-3.6 2.5-4.9.2 1.4.9 2.3 1.9 2.6-.8-2.6.1-5.1 1.4-7Z"/></svg></span>
+          <span class="ptxt"><span class="pname">인생극장쪽갈비</span><span class="ptag">쪽갈비 · 전주·성남</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#2b3f63;--as:#e9eef7">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.4" width="18" height="11.2" rx="3"/><path d="M7.6 6.4v11.2M12 6.4v11.2M16.4 6.4v11.2"/><path d="M6.4 17.6v2.6M17.6 17.6v2.6"/></svg></span>
+          <span class="ptxt"><span class="pname">신촌고기창고</span><span class="ptag">돼지구이</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#7c3350;--as:#f9eaf0">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.4" width="18" height="11.2" rx="3"/><path d="M7.6 6.4v11.2M12 6.4v11.2M16.4 6.4v11.2"/><path d="M6.4 17.6v2.6M17.6 17.6v2.6"/></svg></span>
+          <span class="ptxt"><span class="pname">열문집</span><span class="ptag">고기 · 서현</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#b4481a;--as:#fceee6">
+          <span class="pmark" data-shape="arch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.4" width="18" height="11.2" rx="3"/><path d="M7.6 6.4v11.2M12 6.4v11.2M16.4 6.4v11.2"/><path d="M6.4 17.6v2.6M17.6 17.6v2.6"/></svg></span>
+          <span class="ptxt"><span class="pname">백년식당서서갈비</span><span class="ptag">서서갈비 · 신갈</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#2b3f63;--as:#e9eef7">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 11.6h17.2c0 4.6-3.9 8.2-8.6 8.2s-8.6-3.6-8.6-8.2Z"/><path d="M9.2 8.4c0-1.6 1.6-1.6 1.6-3.2M13.6 8.4c0-1.6 1.6-1.6 1.6-3.2"/><path d="M5.2 22h13.6"/></svg></span>
+          <span class="ptxt"><span class="pname">청화백돼지국밥</span><span class="ptag">돼지국밥 · 광안리</span></span>
+        </li>
+        <li class="ptile" data-cat="gogi" style="--a:#7c3350;--as:#f9eaf0">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 10.4h15.2v3.4a5.6 5.6 0 0 1-5.6 5.6h-4a5.6 5.6 0 0 1-5.6-5.6Z"/><path d="M2.8 21h18.4"/><path d="M7.6 10.4c0-1.8 1.3-2.8 2.7-2.8M16.4 10.4c0-1.8-1.3-2.8-2.7-2.8"/></svg></span>
+          <span class="ptxt"><span class="pname">백선당찜닭</span><span class="ptag">찜닭</span></span>
+        </li>
+        <li class="ptile" data-cat="bake" style="--a:#8a6418;--as:#fbf3e2">
+          <span class="pmark" data-shape="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9.6"/><path d="M12 13.4c-2.4 0-4.2-1.7-4.2-4.2 2.4 0 4.2 1.7 4.2 4.2Zm0 0c2.4 0 4.2-1.7 4.2-4.2-2.4 0-4.2 1.7-4.2 4.2Z"/><path d="M12 18c-2.4 0-4.2-1.7-4.2-4.2 2.4 0 4.2 1.7 4.2 4.2Zm0 0c2.4 0 4.2-1.7 4.2-4.2-2.4 0-4.2 1.7-4.2 4.2Z"/><path d="M12 6.6V3.6"/></svg></span>
+          <span class="ptxt"><span class="pname">김영모베이커리</span><span class="ptag">베이커리</span></span>
+        </li>
+        <li class="ptile" data-cat="bake" style="--a:#8a6418;--as:#fbf3e2">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 10.6c0-3 2.5-5.2 5.4-5.2h4c2.9 0 5.4 2.2 5.4 5.2 0 1.6-1.1 2.6-2.7 2.6H7.3c-1.6 0-2.7-1-2.7-2.6Z"/><path d="M6.6 13.2v4.2c0 .9.7 1.6 1.6 1.6h7.6c.9 0 1.6-.7 1.6-1.6v-4.2"/><path d="M9.4 8.4v4.2M13 8.4v4.2"/></svg></span>
+          <span class="ptxt"><span class="pname">코코로반</span><span class="ptag">베이커리 · 성수</span></span>
+        </li>
+        <li class="ptile" data-cat="bake" style="--a:#2b3f63;--as:#e9eef7">
+          <span class="pmark" data-shape="arch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 12c3.2-4.2 8.8-5 12.4-.6.4.5.4 1.2 0 1.7C12.4 17.5 6.8 16.6 3.6 12Z"/><path d="M16 11.4l4.2-3.2v7.6L16 12.6"/><circle cx="8.2" cy="11.4" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ptxt"><span class="pname">어다미</span><span class="ptag">횟집 · 교대</span></span>
+        </li>
+        <li class="ptile" data-cat="bake" style="--a:#b4481a;--as:#fceee6">
+          <span class="pmark" data-shape="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 20.4 19.4H3.6Z"/><circle cx="12" cy="12.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="9.8" cy="16.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.2" cy="16.4" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ptxt"><span class="pname">핏제리아오</span><span class="ptag">양식 · 동탄</span></span>
+        </li>
+      </ul>
+      <p class="pfoot">※ 브랜드 로고는 소개서용으로 제작한 심볼·워드마크이며, 업종·상권 표기는 대표 매장 기준입니다.</p>
+      <p class="sr-only" id="partnerLive" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -1102,7 +1280,29 @@ strong,b{font-weight:800}
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- 6. 모바일 하단 CTA (상담 카드가 보이면 숨김) ---------- */
+  /* ---------- 6. 파트너사 업종 필터 ---------- */
+  var pFilter = document.getElementById('partnerFilter');
+  if (pFilter) {
+    var pBtns = Array.prototype.slice.call(pFilter.querySelectorAll('button'));
+    var pTiles = Array.prototype.slice.call(document.querySelectorAll('#partnerGrid .ptile'));
+    var pLive = document.getElementById('partnerLive');
+    pBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-cat');
+        var label = btn.getAttribute('data-label') || '';
+        pBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        var shown = 0;
+        pTiles.forEach(function (t) {
+          var on = cat === 'all' || t.getAttribute('data-cat') === cat;
+          t.hidden = !on;
+          if (on) shown++;
+        });
+        if (pLive) pLive.textContent = label + ' 파트너사 ' + shown + '곳을 표시합니다.';
+      });
+    });
+  }
+
+  /* ---------- 7. 모바일 하단 CTA (상담 카드가 보이면 숨김) ---------- */
   var mobileCta = document.getElementById('mobileCta');
   var ctaCard = document.querySelector('.cta-card');
   if (mobileCta && ctaCard && 'IntersectionObserver' in window) {
