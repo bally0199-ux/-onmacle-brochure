@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청화백 돼지국밥 광안리본점 · 2030 타깃 광고 소재 Before/After</title>
+<meta name="description" content="청화백 돼지국밥 광안리본점 네이버 검색광고 2030 타깃 A/B 소재 등록 Before/After 비교 리포트 (2026-12-20)">
+<style>
+:root{
+  --green:#03C75A; --green-d:#02954a; --green-bg:#eafaf0;
+  --ink:#111827; --ink2:#374151; --gray:#6b7280; --line:#e5e8ec; --bg:#f4f6f8; --card:#fff;
+  --before:#e07b00; --before-bg:#fff4e3; --del:#d64545; --del-bg:#fdeeee; --keep:#5b6b7c; --keep-bg:#eef2f6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6;font-size:15px;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13px;font-weight:600}
+nav.top .brand{color:var(--green-d);margin-right:6px}
+nav.top a{color:var(--ink2);text-decoration:none}
+nav.top a:hover{color:var(--green-d)}
+header.hero{padding:44px 0 26px}
+.eyebrow{color:var(--green-d);font-weight:700;font-size:13px;letter-spacing:.02em;margin:0 0 10px}
+header.hero h1{font-size:34px;line-height:1.25;margin:0 0 12px;letter-spacing:-.02em}
+header.hero h1 span{color:var(--green-d)}
+header.hero .sub{color:var(--ink2);font-size:16px;margin:0 0 16px;max-width:760px}
+.metaline{display:flex;flex-wrap:wrap;gap:8px}
+.metaline span{font-size:12px;color:var(--gray);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+section.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 8px}
+.kpi-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.kpi-num{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.kpi-num small{font-size:15px;margin-left:2px;color:var(--gray);font-weight:700}
+.kpi-lab{font-size:13px;font-weight:700;margin-top:8px}
+.kpi-lab span{font-weight:500;color:var(--gray);font-size:12px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 28px 24px;margin-top:22px}
+.sec-sub{background:transparent;border:0;padding:0;margin-top:14px}
+.sec h2{font-size:23px;margin:0 0 12px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--green);color:#fff;font-size:14px;flex:none}
+.h3{font-size:17px;margin:26px 0 10px;letter-spacing:-.01em}
+.lead{font-size:15.5px;color:var(--ink2);margin:0 0 16px}
+.lead b{color:var(--ink)}
+.small{font-size:12.5px;color:var(--gray)}
+.src{font-size:12px;color:var(--gray);margin:8px 0 0}
+.note{font-size:12.5px;color:var(--gray);margin:14px 0 0;line-height:1.65}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tcard-k{font-size:12px;font-weight:800;color:var(--green-d);letter-spacing:.08em}
+.tcard h3{font-size:15.5px;margin:4px 0 10px;line-height:1.4}
+.bul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+.bul li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{display:inline-flex;align-items:baseline;gap:5px;font-size:12.5px;padding:4px 9px;border-radius:8px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.chip i{font-style:normal;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--gray)}
+.chip.old{color:var(--before);border-color:#f3c98b;background:var(--before-bg)}
+.chip.new{color:var(--green-d);border-color:#9ee2b8;background:var(--green-bg);font-weight:700}
+.chip.keep{color:var(--keep);background:var(--keep-bg);border-color:#d7dee6}
+.chip.del{color:var(--del);background:var(--del-bg);border-color:#f2c3c3;text-decoration:line-through}
+.arrow{color:var(--gray);text-align:center;font-size:16px;line-height:1}
+.mini{width:100%;border-collapse:collapse;font-size:13px}
+.mini th{text-align:left;width:96px;color:var(--green-d);vertical-align:top;padding:6px 8px 6px 0}
+.mini td{padding:6px 0;color:var(--ink2);border-top:1px solid var(--line)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.8px;min-width:760px}
+.tbl th{background:var(--bg);text-align:left;padding:9px 10px;font-size:12px;color:var(--gray);border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.row-new td{background:#f3fdf7}
+.tbl mark{background:#c9f3d8;color:var(--ink);padding:0 2px;border-radius:3px}
+.len{color:var(--gray);font-size:11px}
+.ok{color:var(--green-d);font-weight:700}
+.copybig{font-size:14px}
+.kw{font-size:12px;color:var(--green-d);font-weight:700}
+
+/* phone + place ad card */
+.hero-compare{display:flex;align-items:center;justify-content:center;gap:26px;padding:10px 0 6px;flex-wrap:wrap}
+.hero-side{flex:1 1 300px;max-width:340px}
+.side-head{font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.side-head span{font-weight:600;letter-spacing:0;font-size:12px;color:var(--gray)}
+.side-head.before{color:var(--before)}
+.side-head.after{color:var(--green-d)}
+.vs{font-weight:800;color:var(--gray);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:#fff}
+.phone{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.adcard{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;background:#fff}
+.adcard.is-before{border-color:#f3c98b;box-shadow:inset 3px 0 0 var(--before)}
+.adcard.is-after{border-color:#9ee2b8;box-shadow:inset 3px 0 0 var(--green)}
+.adcard-top{display:flex;align-items:center;gap:6px}
+.adbadge{font-size:10px;font-weight:700;border:1px solid #cbd2da;border-radius:4px;padding:1px 4px;color:var(--gray);line-height:1.3}
+.adcard-name{font-size:13px;font-weight:700}
+.adcard-sub{font-size:11.5px;color:var(--gray);margin-top:1px}
+.adcard-imgs{display:grid;gap:4px;margin:9px 0 8px;border-radius:9px;overflow:hidden}
+.adcard-imgs.n3{grid-template-columns:1fr 1fr 1fr}
+.adcard-imgs.n2{grid-template-columns:1fr 1fr}
+.adcard-imgs img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.adcard-imgs .noimg{grid-column:1/-1;background:var(--bg);border:1px dashed #cbd2da;border-radius:8px;padding:28px 10px;text-align:center;font-size:12px;color:var(--gray)}
+.adcard-copy{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:8px;padding:7px 9px}
+.adcard.is-after .adcard-copy{background:var(--green-bg)}
+.adcard.is-before .adcard-copy{background:var(--before-bg)}
+.copy-tag{font-size:10px;color:var(--gray);letter-spacing:.02em}
+.adcard-copy strong{font-size:15.5px;letter-spacing:-.01em}
+.adcard.is-before .adcard-copy strong{color:var(--before)}
+.adcard.is-after .adcard-copy strong{color:var(--green-d)}
+.adcard-meta{font-size:11px;color:var(--gray);margin-top:7px}
+.adcard-actions{display:flex;gap:6px;margin-top:8px}
+.adcard-actions span{flex:1;text-align:center;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:7px;padding:4px 0;color:var(--ink2)}
+.card-cap{font-size:11px;color:var(--gray);margin-top:7px;line-height:1.45;word-break:break-all}
+.gblock{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;background:#fff}
+.ghead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.ghead h3{font-size:18px;margin:0}
+.gid{font-size:11px;font-weight:500;color:var(--gray);font-family:ui-monospace,monospace;margin-left:6px}
+.gmeta{font-size:13px;margin:4px 0 0;color:var(--ink2)}
+.gtheme{font-size:12.5px;margin:2px 0 0;color:var(--gray)}
+.gcount{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tag.keep{background:var(--keep-bg);color:var(--keep)}
+.tag.new{background:var(--green-bg);color:var(--green-d)}
+.tag.del{background:var(--del-bg);color:var(--del)}
+.chiprows{margin:12px 0 6px;display:flex;flex-direction:column;gap:6px}
+.chiprow{display:flex;gap:8px;align-items:flex-start}
+.rowlab{flex:none;width:128px;font-size:11.5px;font-weight:700;color:var(--gray);padding-top:5px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.badge.b-ok{background:var(--green-bg);color:var(--green-d)}
+.badge.b-wait{background:#fff4d6;color:#a06a00}
+.badge.b-off{background:var(--del-bg);color:var(--del)}
+
+/* powerlink card */
+.plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:4px 0 20px}
+.plwrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.plwrap.is-before{border-left:3px solid var(--before)}
+.plwrap.is-after{border-left:3px solid var(--green)}
+.pl-head{display:flex;align-items:center;gap:6px}
+.pl-headtext{font-size:15.5px;font-weight:700;color:#1a56db}
+.plwrap.is-before .pl-headtext{color:var(--before)}
+.plwrap.is-after .pl-headtext{color:#1a56db}
+.pl-desc{font-size:13.5px;color:var(--ink2);margin-top:5px}
+.pl-url{font-size:12px;color:var(--green-d);margin-top:5px}
+.plwrap.is-before .pl-url{color:var(--gray)}
+.plwrap .card-cap{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.planbox{display:flex;flex-direction:column;gap:10px}
+.planrow{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.plab{flex:none;width:116px;font-size:12px;font-weight:800;color:var(--green-d);line-height:1.45}
+.planrow>div{font-size:13.5px;color:var(--ink2)}
+.planrow .chips{margin:0}
+.tl{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.tl b{font-size:12.5px;color:var(--green-d)}
+.tl span{font-size:12px;color:var(--ink2)}
+
+footer.foot{margin-top:26px;font-size:12px;color:var(--gray);text-align:center;line-height:1.8}
+
+@media (max-width:860px){
+  .three{grid-template-columns:1fr}
+  section.kpi{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  header.hero h1{font-size:27px}
+  .sec{padding:20px 16px}
+  .rowlab{width:104px}
+}
+</style>
+</head>
+<body>
+<nav class="top"><div class="in">
+  <span class="brand">청화백 2030 광고 소재</span>
+  <a href="#why">1 배경</a><a href="#place">2 플레이스 카드</a><a href="#power">3 파워링크 카드</a><a href="#data">4 전체 데이터</a><a href="#menu">5 메뉴 매핑</a><a href="#plan">6 운영 계획</a><a href="#status">8 상태·일정</a>
+</div></nav>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">청화백 돼지국밥 광안리본점 · 네이버 검색광고 2030 타깃 A/B 리포트</p>
+  <h1>광고 소재 <span>Before → After</span><br>2030 손님이 읽는 식재료 언어로</h1>
+  <p class="sub">4060 권위 표현을 걷어내고, 플레이스 메뉴에 실제로 적힌 <b>가브리살·항정살·비계 뺀 순살·매일 끓인 사골</b>로 바꿨습니다.
+  기존 활성 소재(A)는 그대로 두고 신규 소재(B)만 추가한 4주 A/B 테스트입니다.</p>
+  <div class="metaline"><span>기준 시각 2026-12-20 (일) 09:50 KST</span><span>네이버 검색광고 API 실측 (CUSTOMER_ID 2754362)</span><span>플레이스 6개 그룹 + 파워링크 1개 그룹</span></div>
+</header>
+
+<section class="kpi">
+  <div class="kpi-item"><div class="kpi-num">8<small>건</small></div><div class="kpi-lab">정리한 꺼진 구소재<br><span>PAUSED 상태였던 소재만 삭제</span></div></div>
+  <div class="kpi-item"><div class="kpi-num">11<small>종</small></div><div class="kpi-lab">신규 2030 소재 등록<br><span>플레이스 8종 · 파워링크 3종</span></div></div>
+  <div class="kpi-item"><div class="kpi-num">24<small>종</small></div><div class="kpi-lab">유지한 기존 활성 소재 (대조군)<br><span>플레이스 22 · 파워링크 2</span></div></div>
+  <div class="kpi-item"><div class="kpi-num">4<small>주</small></div><div class="kpi-lab">A/B 테스트 기간<br><span>12/20 ~ 1/17 · 매주 일요일 주간 보고</span></div></div>
+</section>
+
+<section id="why" class="sec">
+  <h2><span class="no">1</span>왜 바꿨나 — 변경 배경 요약</h2>
+  <p class="lead">바로 앞 <b>1953형제돼지국밥 광안리점</b>에는 2030 손님이 몰리는데 청화백에는 상대적으로 덜 몰리는 원인은 <b>첫 화면에 보이는 말</b>이었습니다.
+  백반기행·식객 허영만·현지인 인정 같은 <b>4060 권위 표현</b>을 걷어내고, 네이버 플레이스 메뉴판에 실제로 적힌 <b>식재료·식감 언어</b>로 바꿨습니다.
+  기존에 돌고 있던 활성 소재(A)는 그대로 두고, 신규 소재(B)만 옆에 추가해 <b>4주 A/B 테스트</b>를 시작합니다.</p>
+
+  <div class="three">
+    <div class="tcard">
+      <div class="tcard-k">01</div>
+      <h3>4060 권위 표현 → 2030 식재료·식감 언어</h3>
+      <div class="chips muted"><span class="chip old">백반기행</span><span class="chip old">식객 허영만</span><span class="chip old">현지인이 인정하는 맛집</span><span class="chip old">먹어본 국밥 중 젤 맛있는 집</span><span class="chip old">광안리 해변 가는길목 국밥집</span></div>
+      <div class="arrow">↓</div>
+      <div class="chips"><span class="chip new">가브리살</span><span class="chip new">항정살</span><span class="chip new">비계 뺀 순살</span><span class="chip new">매일 끓인 사골</span><span class="chip new">1798 흑돼지</span><span class="chip new">마라국밥</span><span class="chip new">1인상 1만6천</span><span class="chip new">2인상 2만9천</span></div>
+      <p class="small">모두 플레이스 메뉴 설명에 실제로 존재하는 단어만 사용했습니다. <a href="#menu">메뉴 매핑 보기</a></p>
+    </div>
+    <div class="tcard">
+      <div class="tcard-k">02</div>
+      <h3>평일 = 부산 2030 현지인 / 주말 = 광안리 2030 관광객</h3>
+      <table class="mini">
+        <tr><th>평일 (현지인)</th><td>‘광안리·여행’ 단어를 빼고, 매일 먹어도 질리지 않는 <b>비계 뺀 순살·매일 끓인 사골</b>, <b>혼밥 1인상 16,000원</b>, <b>흑돼지·마라</b> 별미로 실속 있게</td></tr>
+        <tr><th>주말 (관광객)</th><td>“부산 와서 먹는 특별한 한 끼” — <b>아삭 항정살·야들 가브리살</b> 특수부위, <b>수육 3종 2인상 29,000원</b>, <b>광안리 해장</b></td></tr>
+      </table>
+    </div>
+    <div class="tcard">
+      <div class="tcard-k">03</div>
+      <h3>기존 소재(A) 유지 + 신규 소재(B) 추가 — A/B 테스트</h3>
+      <ul class="bul">
+        <li>플레이스 광고 6개 그룹 모두 <b>균등 노출(ROUND_ROBIN)</b> → 같은 이미지·업체정보로 <b>문구만</b> 비교</li>
+        <li>자리를 만들기 위해 <b>이미 꺼져 있던(PAUSED) 구소재 8건만</b> 삭제 — 노출 중이던 소재는 <b>1건도 건드리지 않음(노출 손실 0)</b></li>
+        <li>기간: 2026-12-20 ~ 2027-01-17 (4주), 매주 일요일 오전 10시 주간 분석 보고</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="h3">형제돼지국밥과 무엇이 달랐나 (2026-12-19 실측 분석 요약)</h3>
+  <div class="tablewrap">
+  <table class="tbl">
+    <thead><tr><th>항목</th><th>청화백 광안리본점</th><th>1953형제 광안리점</th><th>이번 소재에 반영한 점</th></tr></thead>
+    <tbody>
+      <tr><td>방문자 리뷰</td><td><b>3,700</b> (전체 5,132)</td><td>3,353 (전체 4,659 · 별점 4.9)</td><td>리뷰 모수는 청화백이 더 많음 → 부족한 건 ‘첫 화면의 언어’</td></tr>
+      <tr><td>메뉴 키워드 특징</td><td><b>수육 234 · 항정살 92 · 가브리살 67</b></td><td>우동 153 · 누룽지 52 · 막걸리 51</td><td>청화백의 무기는 특수부위 → 가브리살·항정살을 전면에</td></tr>
+      <tr><td>세트 가격</td><td>1인상 16,000 / 2인상 29,000 / 3인상 43,000 / 4인상 57,000</td><td><b>동일</b></td><td>가격으로는 못 이김 → “같은 값에 무엇이 들어 있나(수육 3종)”로</td></tr>
+      <tr><td>영업시간</td><td>08:00~22:00 · <b>라스트오더 21:20</b></td><td>07:00~22:00 · 라스트오더 20:30</td><td>저녁 20:30~21:20은 청화백만 가능 → 주말 ‘해장’·야간 소재</td></tr>
+      <tr><td>무료 제공</td><td>(확인 안 됨)</td><td>솥밥 무료 · 셀프바 · 평일 웰컴 막걸리</td><td>형제의 ‘덤’보다 청화백 특수부위 ‘본체’를 강조</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">출처: 청화백·형제돼지국밥 네이버 플레이스 방문자 리뷰 80건씩 분석(2026-12-19) · 플레이스 메뉴판 기준 · 세부 수치는 변동될 수 있음</p>
+</section>
+
+<section id="place" class="sec">
+  <h2><span class="no">2</span>모바일 플레이스 광고 — Before / After 카드</h2>
+  <p class="lead">같은 그룹(<b>9-15_평일</b>)에서 실제로 노출되던 문구와 새로 등록한 문구를 나란히 놓았습니다. 카드는 네이버 검색광고에 등록된
+  <b>실제 이미지·업체정보·문구</b>로 모바일 노출 형태를 재현한 것입니다.</p>
+  <div class="hero-compare">
+    <div class="hero-side">
+      <div class="side-head before">BEFORE <span>기존 문구 (4060 권위 표현)</span></div>
+      
+    <div class="phone">
+      <div class="adcard is-before">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_d262ab0fd9.jpg" alt=""><img src="assets/img/img_142d0ad398.jpg" alt=""><img src="assets/img/img_a563006076.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>백반기행 나온 광안리 아침국밥</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">그룹 9-15_평일 · 기존 노출 소재 nad-a001-06-000000636289744 · 노출중(ELIGIBLE·APPROVED)</div>
+    </div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="hero-side">
+      <div class="side-head after">AFTER <span>신규 2030 문구 (식재료·식감)</span></div>
+      
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_d262ab0fd9.jpg" alt=""><img src="assets/img/img_142d0ad398.jpg" alt=""><img src="assets/img/img_a563006076.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>매일끓인 사골 비계뺀 순살국밥</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">그룹 9-15_평일 · 신규 소재 nad-a001-06-000000642878973 · 검수중(UNDER_REVIEW)</div>
+    </div>
+    </div>
+  </div>
+  <p class="note">※ Before 카드와 After 카드는 <b>같은 그룹 안에서 함께 번갈아 노출</b>됩니다(ROUND_ROBIN). 기존 활성 소재(A)는 그대로 유지되고 신규 소재(B)가 추가된 구조입니다.
+  실제 화면의 배치·순서는 검색어·기기·시간대에 따라 달라질 수 있습니다.</p>
+</section>
+
+<section class="sec sec-sub">
+  <h3 class="h3">그룹별 6개 시간대 — 문구 구성 Before → After</h3>
+  <p class="small">각 그룹은 플레이스 광고 소재 5개 한도입니다. 꺼져 있던 구소재만 빼고, 남은 기존 활성 소재(A) 옆에 신규 2030 소재(B)를 넣었습니다.</p>
+  
+  <div class="gblock" id="g-410954">
+    <div class="ghead">
+      <div>
+        <h3>9-15_평일 <span class="gid">그룹 ID grp-a001-06-000000055410954</span></h3>
+        <p class="gmeta">평일 09:00~15:00 · <b>평일 점심 · 2030 부산 현지인 (직장인·동네 단골)</b></p>
+        <p class="gtheme">이번 소재 콘셉트: 매일 먹어도 질리지 않는 깔끔한 순살 + 매일 끓인 사골</p>
+      </div>
+      <div class="gcount"><span class="tag keep">기존 활성 유지 4</span><span class="tag new">신규 B 1</span><span class="tag del">꺼진 구소재 삭제 1</span></div>
+    </div>
+    <div class="chiprows">
+      <div class="chiprow"><span class="rowlab">Before · 꺼짐(PAUSED)</span><span class="chip del">국밥 먹고 광안리 드론쇼 보러</span></div>
+      <div class="chiprow"><span class="rowlab">After · 유지(A)</span><span class="chip keep">현지인이 찐으로 애정하는 맛집 <i>484594167</i></span><span class="chip keep">광안리 해변 가는길목 국밥집 <i>421740810</i></span><span class="chip keep">가브리살 맑은국밥 08시 오픈 <i>636289742</i></span><span class="chip keep">백반기행 나온 광안리 아침국밥 <i>636289744</i></span></div>
+      <div class="chiprow"><span class="rowlab">After · 신규(B)</span><span class="chip new">매일끓인 사골 비계뺀 순살국밥 <i>642878973</i></span></div>
+    </div>
+    <div class="cardgrid">
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_d262ab0fd9.jpg" alt=""><img src="assets/img/img_142d0ad398.jpg" alt=""><img src="assets/img/img_a563006076.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>매일끓인 사골 비계뺀 순살국밥</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">9-15_평일 · nad-a001-06-000000642878973 · <span class="badge b-wait">중지·검수중 · 검수중</span></div>
+    </div></div>
+  </div>
+  <div class="gblock" id="g-410955">
+    <div class="ghead">
+      <div>
+        <h3>15-21_평일 <span class="gid">그룹 ID grp-a001-06-000000055410955</span></h3>
+        <p class="gmeta">평일 15:00~21:00 · <b>평일 저녁 · 2030 부산 현지인 (퇴근 후 혼밥·별미)</b></p>
+        <p class="gtheme">이번 소재 콘셉트: 혼밥 1인상(16,000원) · 흑돼지·마라 별미</p>
+      </div>
+      <div class="gcount"><span class="tag keep">기존 활성 유지 3</span><span class="tag new">신규 B 2</span><span class="tag del">꺼진 구소재 삭제 2</span></div>
+    </div>
+    <div class="chiprows">
+      <div class="chiprow"><span class="rowlab">Before · 꺼짐(PAUSED)</span><span class="chip del">국밥 먹고 광안리 드론쇼 보러</span><span class="chip del">여친이 더 좋아하는 깔끔한국밥</span></div>
+      <div class="chiprow"><span class="rowlab">After · 유지(A)</span><span class="chip keep">먹어본 국밥 중 젤 맛있는 집 <i>470302235</i></span><span class="chip keep">광안리 해변 가는길목 국밥집 <i>421740836</i></span><span class="chip keep">식객허영만의 백반기행 출연맛집 <i>421740839</i></span></div>
+      <div class="chiprow"><span class="rowlab">After · 신규(B)</span><span class="chip new">혼밥 항정수육 1인상 1만6천 <i>642878987</i></span><span class="chip new">토종 흑돼지사골 얼얼 마라국밥 <i>642878991</i></span></div>
+    </div>
+    <div class="cardgrid">
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_7601ff6161.jpg" alt=""><img src="assets/img/img_2a00ea88ab.jpg" alt=""><img src="assets/img/img_e12ccfe29d.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>혼밥 항정수육 1인상 1만6천</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">15-21_평일 · nad-a001-06-000000642878987 · <span class="badge b-wait">중지·검수중 · 검수중</span></div>
+    </div>
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_7601ff6161.jpg" alt=""><img src="assets/img/img_2a00ea88ab.jpg" alt=""><img src="assets/img/img_e12ccfe29d.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>토종 흑돼지사골 얼얼 마라국밥</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">15-21_평일 · nad-a001-06-000000642878991 · <span class="badge b-wait">중지·검수중 · 검수중</span></div>
+    </div></div>
+  </div>
+  <div class="gblock" id="g-410952">
+    <div class="ghead">
+      <div>
+        <h3>21-9_평일 <span class="gid">그룹 ID grp-a001-06-000000055410952</span></h3>
+        <p class="gmeta">평일 21:00~09:00 · <b>평일 야간·아침 오픈 · 2030 부산 현지인</b></p>
+        <p class="gtheme">이번 소재 콘셉트: 혼밥 1인상(16,000원)</p>
+      </div>
+      <div class="gcount"><span class="tag keep">기존 활성 유지 4</span><span class="tag new">신규 B 1</span><span class="tag del">꺼진 구소재 삭제 1</span></div>
+    </div>
+    <div class="chiprows">
+      <div class="chiprow"><span class="rowlab">Before · 꺼짐(PAUSED)</span><span class="chip del">국밥 먹고 광안리 드론쇼 보러</span></div>
+      <div class="chiprow"><span class="rowlab">After · 유지(A)</span><span class="chip keep">먹어본 국밥 중 젤 맛있는 집 <i>470879835</i></span><span class="chip keep">현지인이 찐으로 애정하는 맛집 <i>484600319</i></span><span class="chip keep">광안리 해변 가는길목 국밥집 <i>421740802</i></span><span class="chip keep">08시 오픈 광안리 해변 3분 <i>636289746</i></span></div>
+      <div class="chiprow"><span class="rowlab">After · 신규(B)</span><span class="chip new">혼밥 항정수육 1인상 1만6천 <i>642879000</i></span></div>
+    </div>
+    <div class="cardgrid">
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_c91a480c42.jpg" alt=""><img src="assets/img/img_fed16d22bf.jpg" alt=""><img src="assets/img/img_26e8fc2adb.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>혼밥 항정수육 1인상 1만6천</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">21-9_평일 · nad-a001-06-000000642879000 · <span class="badge b-wait">중지·검수중 · 검수중</span></div>
+    </div></div>
+  </div>
+  <div class="gblock" id="g-680626">
+    <div class="ghead">
+      <div>
+        <h3>9-15_주말 <span class="gid">그룹 ID grp-a001-06-000000048680626</span></h3>
+        <p class="gmeta">주말 09:00~15:00 · <b>주말 낮 · 2030 광안리 관광객 (커플·친구)</b></p>
+        <p class="gtheme">이번 소재 콘셉트: 광안리 해장 · 매일 고운 사골국밥</p>
+      </div>
+      <div class="gcount"><span class="tag keep">기존 활성 유지 4</span><span class="tag new">신규 B 1</span><span class="tag del">꺼진 구소재 삭제 1</span></div>
+    </div>
+    <div class="chiprows">
+      <div class="chiprow"><span class="rowlab">Before · 꺼짐(PAUSED)</span><span class="chip del">국밥 먹고 광안리 드론쇼 보러</span></div>
+      <div class="chiprow"><span class="rowlab">After · 유지(A)</span><span class="chip keep">먹어본 국밥 중 젤 맛있는 집 <i>470510310</i></span><span class="chip keep">현지인이 찐으로 인정하는 맛집 <i>484582402</i></span><span class="chip keep">광안리 해변 가는길목 국밥집 <i>377586303</i></span><span class="chip keep">허영만 백반기행 주말 아침국밥 <i>636289749</i></span></div>
+      <div class="chiprow"><span class="rowlab">After · 신규(B)</span><span class="chip new">광안리 해장 매일고운 사골국밥 <i>642879021</i></span></div>
+    </div>
+    <div class="cardgrid">
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_e36d29587f.jpg" alt=""><img src="assets/img/img_be1f0f4aad.jpg" alt=""><img src="assets/img/img_449c1d5ac5.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>광안리 해장 매일고운 사골국밥</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">9-15_주말 · nad-a001-06-000000642879021 · <span class="badge b-wait">중지·검수중 · 검수중</span></div>
+    </div></div>
+  </div>
+  <div class="gblock" id="g-826611">
+    <div class="ghead">
+      <div>
+        <h3>15-21_주말 <span class="gid">그룹 ID grp-a001-06-000000049826611</span></h3>
+        <p class="gmeta">주말 15:00~21:00 · <b>주말 오후·저녁 · 2030 광안리 관광객</b></p>
+        <p class="gtheme">이번 소재 콘셉트: 여행 2인상 수육 3종 29,000원</p>
+      </div>
+      <div class="gcount"><span class="tag keep">기존 활성 유지 4</span><span class="tag new">신규 B 1</span><span class="tag del">꺼진 구소재 삭제 1</span></div>
+    </div>
+    <div class="chiprows">
+      <div class="chiprow"><span class="rowlab">Before · 꺼짐(PAUSED)</span><span class="chip del">현지인이 최고로 인정하는 맛집</span></div>
+      <div class="chiprow"><span class="rowlab">After · 유지(A)</span><span class="chip keep">광안리 해변 가는길목 국밥집 <i>377587209</i></span><span class="chip keep">식객허영만의 백반기행 출연맛집 <i>380310511</i></span><span class="chip keep">먹어본 국밥 중 젤 맛있는 집 <i>470883804</i></span><span class="chip keep">광안리해변 앞 가브리살 국밥 <i>636289791</i></span></div>
+      <div class="chiprow"><span class="rowlab">After · 신규(B)</span><span class="chip new">여행 2인상 수육3종 2만9천 <i>642879030</i></span></div>
+    </div>
+    <div class="cardgrid">
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_0596d12877.jpg" alt=""><img src="assets/img/img_8e1d9125ae.jpg" alt=""><img src="assets/img/img_f868067b77.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>여행 2인상 수육3종 2만9천</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">15-21_주말 · nad-a001-06-000000642879030 · <span class="badge b-wait">중지·검수중 · 검수중</span></div>
+    </div></div>
+  </div>
+  <div class="gblock" id="g-826709">
+    <div class="ghead">
+      <div>
+        <h3>21-9_주말 <span class="gid">그룹 ID grp-a001-06-000000049826709</span></h3>
+        <p class="gmeta">주말 21:00~09:00 · <b>주말 야간·아침 · 2030 광안리 관광객</b></p>
+        <p class="gtheme">이번 소재 콘셉트: 아삭 항정살·야들 가브리살 시그니처 + 해장</p>
+      </div>
+      <div class="gcount"><span class="tag keep">기존 활성 유지 3</span><span class="tag new">신규 B 2</span><span class="tag del">꺼진 구소재 삭제 2</span></div>
+    </div>
+    <div class="chiprows">
+      <div class="chiprow"><span class="rowlab">Before · 꺼짐(PAUSED)</span><span class="chip del">현지인이 최고로 인정하는 맛집</span><span class="chip del">국밥 먹고 광안리 드론쇼 보러</span></div>
+      <div class="chiprow"><span class="rowlab">After · 유지(A)</span><span class="chip keep">먹어본 국밥 중 젤 맛있는 집 <i>470889340</i></span><span class="chip keep">광안리 해변 가는길목 국밥집 <i>377587440</i></span><span class="chip keep">주말 08시 해장 광안리 해변 <i>636289795</i></span></div>
+      <div class="chiprow"><span class="rowlab">After · 신규(B)</span><span class="chip new">아삭 항정살 야들 가브리살국밥 <i>642879034</i></span><span class="chip new">광안리 해장 매일고운 사골국밥 <i>642879041</i></span></div>
+    </div>
+    <div class="cardgrid">
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_e382a0b811.jpg" alt=""><img src="assets/img/img_b1ea375b49.jpg" alt=""><img src="assets/img/img_2ebd3af361.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>아삭 항정살 야들 가브리살국밥</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">21-9_주말 · nad-a001-06-000000642879034 · <span class="badge b-wait">중지·검수중 · 검수중</span></div>
+    </div>
+    <div class="phone">
+      <div class="adcard is-after">
+        <div class="adcard-top"><span class="adbadge">광고</span><span class="adcard-name">청화백 돼지국밥 광안리본점</span></div>
+        <div class="adcard-sub">국밥 · 부산 수영구 남천바다로 18</div>
+        <div class="adcard-imgs n3"><img src="assets/img/img_e382a0b811.jpg" alt=""><img src="assets/img/img_b1ea375b49.jpg" alt=""><img src="assets/img/img_2ebd3af361.jpg" alt=""></div>
+        <div class="adcard-copy"><span class="copy-tag">홍보문구 16자</span><strong>광안리 해장 매일고운 사골국밥</strong></div>
+        <div class="adcard-meta">영업 중 · 21:20 라스트오더 · 리뷰 5,142</div>
+        <div class="adcard-actions"><span>저장</span><span>길찾기</span><span>톡톡</span></div>
+      </div>
+      <div class="card-cap">21-9_주말 · nad-a001-06-000000642879041 · <span class="badge b-wait">중지·검수중 · 검수중</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="power" class="sec">
+  <h2><span class="no">3</span>파워링크(WEB_SITE) — Before / After 카드</h2>
+  <p class="lead">파워링크 그룹 <b>청화백광안점_파워링크#1_광고그룹#1</b>(<span class="mono">grp-a001-01-000000053346978</span>)은 기존 소재 2종을 그대로 두고
+  신규 3종만 추가했습니다. 기존 소재의 PC·모바일 주소(<span class="mono">https://m.place.naver.com/restaurant/1587893210</span>)를 그대로 사용합니다.</p>
+
+  <div class="side-head before">BEFORE <span>기존 2종 유지 (4060 표현)</span></div>
+  <div class="plgrid">
+    <div class="plwrap is-before">
+      <div class="plcard">
+        <div class="pl-head"><span class="adbadge">광고</span><span class="pl-headtext">식객 허영만픽 부산돼지국밥은</span></div>
+        <div class="pl-desc">가브리살 들어간 돼지국밥 드셔보셨나요? 청화백돼지국밥이 다른 이유! 꼭 드셔보세요</div>
+        <div class="pl-url">m.place.naver.com/restaurant/1587893210</div>
+      </div>
+      <div class="card-cap">기존 단일형(TEXT_45) 소재 nad-a001-01-000000404888635 · 노출중(ELIGIBLE·APPROVED)</div>
+    </div>
+    <div class="plwrap is-before">
+      <div class="plcard">
+        <div class="pl-head"><span class="adbadge">광고</span><span class="pl-headtext">(반응형 · 제목 자산 사용)</span></div>
+        <div class="pl-desc">반응형(RSA_AD) 소재 — 등록된 제목 14종·설명 4종을 네이버가 조합해 노출</div>
+        <div class="pl-url">m.place.naver.com/restaurant/1587893210</div>
+      </div>
+      <div class="card-cap">기존 반응형(RSA_AD) 소재 nad-a001-01-000000404891433 · 제목 14종·설명 4종 자산 유지</div>
+    </div></div>
+
+  <div class="side-head after">AFTER <span>신규 3종 추가 — 이미 검수 승인 완료(ELIGIBLE·APPROVED)되어 바로 노출됩니다</span></div>
+  <div class="plgrid">
+    <div class="plwrap is-after">
+      <div class="plcard">
+        <div class="pl-head"><span class="adbadge">광고</span><span class="pl-headtext">토종 흑돼지 사골에 마라국밥</span></div>
+        <div class="pl-desc">매일 끓인 사골에 아삭 항정살, 야들 가브리살, 1798 흑돼지, 마라국밥까지</div>
+        <div class="pl-url">m.place.naver.com/restaurant/1587893210</div>
+      </div>
+      <div class="card-cap">공통·차별화용 · nad-a001-01-000000642879070 · 노출중(ELIGIBLE·APPROVED)</div>
+    </div>
+    <div class="plwrap is-after">
+      <div class="plcard">
+        <div class="pl-head"><span class="adbadge">광고</span><span class="pl-headtext">매일 끓인 사골 특수부위국밥</span></div>
+        <div class="pl-desc">비계 뺀 순살부터 아삭 항정살, 야들 가브리살까지! 1인 항정수육 상도 가능</div>
+        <div class="pl-url">m.place.naver.com/restaurant/1587893210</div>
+      </div>
+      <div class="card-cap">평일·현지인용 · nad-a001-01-000000642879048 · 노출중(ELIGIBLE·APPROVED)</div>
+    </div>
+    <div class="plwrap is-after">
+      <div class="plcard">
+        <div class="pl-head"><span class="adbadge">광고</span><span class="pl-headtext">광안리 항정살 가브리살국밥</span></div>
+        <div class="pl-desc">매일 끓인 국내산 사골에 특수부위 2종! 수육3종+국밥 2인상 29,000원</div>
+        <div class="pl-url">m.place.naver.com/restaurant/1587893210</div>
+      </div>
+      <div class="card-cap">주말·관광객용 · nad-a001-01-000000642879055 · 노출중(ELIGIBLE·APPROVED)</div>
+    </div></div>
+
+  <p class="note">※ 파워링크는 광고그룹 소재 편성 방식이 <span class="mono">PERFORMANCE</span>라 성과가 좋은 소재가 더 자주 노출됩니다. 신규 3종은 등록 직후 검수승인·노출가능 상태로 확인됐습니다.</p>
+</section>
+
+<section id="data" class="sec">
+  <h2><span class="no">4</span>그룹별 실제 등록 데이터 — Before / After 전체 표</h2>
+  <p class="lead">2026-12-20 09:4x KST 네이버 검색광고 API <span class="mono">GET /ncc/ads</span> 실측값입니다. 상태 코드: <span class="mono">ELIGIBLE</span>=노출 가능 · <span class="mono">PAUSED</span>=중지(검수중 포함) · <span class="mono">UNDER_REVIEW</span>=검수중 · <span class="mono">APPROVED</span>=검수승인.</p>
+
+  <h3 class="h3">4-1. 삭제한 꺼진 구소재 8건 (Before → 삭제)</h3>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>그룹</th><th>소재 ID</th><th>문구</th><th>삭제 전 상태</th><th>조치</th></tr></thead><tbody><tr><td>9-15_평일</td><td class="mono">nad-a001-06-000000421740807</td><td>국밥 먹고 광안리 드론쇼 보러</td><td>PAUSED · APPROVED</td><td class="ok">삭제 완료 (HTTP 204)</td></tr><tr><td>15-21_평일</td><td class="mono">nad-a001-06-000000421740834</td><td>국밥 먹고 광안리 드론쇼 보러</td><td>PAUSED · APPROVED</td><td class="ok">삭제 완료 (HTTP 204)</td></tr><tr><td>15-21_평일</td><td class="mono">nad-a001-06-000000421740837</td><td>여친이 더 좋아하는 깔끔한국밥</td><td>PAUSED · APPROVED</td><td class="ok">삭제 완료 (HTTP 204)</td></tr><tr><td>21-9_평일</td><td class="mono">nad-a001-06-000000421740803</td><td>국밥 먹고 광안리 드론쇼 보러</td><td>PAUSED · APPROVED</td><td class="ok">삭제 완료 (HTTP 204)</td></tr><tr><td>9-15_주말</td><td class="mono">nad-a001-06-000000377586015</td><td>국밥 먹고 광안리 드론쇼 보러</td><td>PAUSED · APPROVED</td><td class="ok">삭제 완료 (HTTP 204)</td></tr><tr><td>15-21_주말</td><td class="mono">nad-a001-06-000000470885432</td><td>현지인이 최고로 인정하는 맛집</td><td>PAUSED · PENDING</td><td class="ok">삭제 완료 (HTTP 204)</td></tr><tr><td>21-9_주말</td><td class="mono">nad-a001-06-000000470890179</td><td>현지인이 최고로 인정하는 맛집</td><td>PAUSED · PENDING</td><td class="ok">삭제 완료 (HTTP 204)</td></tr><tr><td>21-9_주말</td><td class="mono">nad-a001-06-000000377587410</td><td>국밥 먹고 광안리 드론쇼 보러</td><td>PAUSED · APPROVED</td><td class="ok">삭제 완료 (HTTP 204)</td></tr></tbody></table></div>
+
+  <h3 class="h3">4-2. 플레이스 광고 6개 그룹 — After 전체 30건</h3>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>그룹</th><th>구분</th><th>소재 ID</th><th>문구 (글자수)</th><th>상태</th><th>검수상태</th></tr></thead><tbody><tr class=""><td>9-15_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000484594167</td><td>현지인이 찐으로 애정하는 맛집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>9-15_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000421740810</td><td>광안리 해변 가는길목 국밥집 <span class="len">(15)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td>9-15_평일</td><td><span class="tag new">신규 B</span></td><td class="mono">nad-a001-06-000000642878973</td><td>매일끓인 사골 비계뺀 순살국밥 <span class="len">(16)</span></td><td>PAUSED</td><td>UNDER_REVIEW</td></tr><tr class=""><td>9-15_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000636289742</td><td>가브리살 맑은국밥 08시 오픈 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>9-15_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000636289744</td><td>백반기행 나온 광안리 아침국밥 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>15-21_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000470302235</td><td>먹어본 국밥 중 젤 맛있는 집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>15-21_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000421740836</td><td>광안리 해변 가는길목 국밥집 <span class="len">(15)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>15-21_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000421740839</td><td>식객허영만의 백반기행 출연맛집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td>15-21_평일</td><td><span class="tag new">신규 B</span></td><td class="mono">nad-a001-06-000000642878987</td><td>혼밥 항정수육 1인상 1만6천 <span class="len">(16)</span></td><td>PAUSED</td><td>UNDER_REVIEW</td></tr><tr class="row-new"><td>15-21_평일</td><td><span class="tag new">신규 B</span></td><td class="mono">nad-a001-06-000000642878991</td><td>토종 흑돼지사골 얼얼 마라국밥 <span class="len">(16)</span></td><td>PAUSED</td><td>UNDER_REVIEW</td></tr><tr class=""><td>21-9_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000470879835</td><td>먹어본 국밥 중 젤 맛있는 집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>21-9_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000484600319</td><td>현지인이 찐으로 애정하는 맛집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>21-9_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000421740802</td><td>광안리 해변 가는길목 국밥집 <span class="len">(15)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td>21-9_평일</td><td><span class="tag new">신규 B</span></td><td class="mono">nad-a001-06-000000642879000</td><td>혼밥 항정수육 1인상 1만6천 <span class="len">(16)</span></td><td>PAUSED</td><td>UNDER_REVIEW</td></tr><tr class=""><td>21-9_평일</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000636289746</td><td>08시 오픈 광안리 해변 3분 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>9-15_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000470510310</td><td>먹어본 국밥 중 젤 맛있는 집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>9-15_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000484582402</td><td>현지인이 찐으로 인정하는 맛집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>9-15_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000377586303</td><td>광안리 해변 가는길목 국밥집 <span class="len">(15)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td>9-15_주말</td><td><span class="tag new">신규 B</span></td><td class="mono">nad-a001-06-000000642879021</td><td>광안리 해장 매일고운 사골국밥 <span class="len">(16)</span></td><td>PAUSED</td><td>UNDER_REVIEW</td></tr><tr class=""><td>9-15_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000636289749</td><td>허영만 백반기행 주말 아침국밥 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>15-21_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000377587209</td><td>광안리 해변 가는길목 국밥집 <span class="len">(15)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>15-21_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000380310511</td><td>식객허영만의 백반기행 출연맛집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>15-21_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000470883804</td><td>먹어본 국밥 중 젤 맛있는 집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td>15-21_주말</td><td><span class="tag new">신규 B</span></td><td class="mono">nad-a001-06-000000642879030</td><td>여행 2인상 수육3종 2만9천 <span class="len">(16)</span></td><td>PAUSED</td><td>UNDER_REVIEW</td></tr><tr class=""><td>15-21_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000636289791</td><td>광안리해변 앞 가브리살 국밥 <span class="len">(15)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>21-9_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000470889340</td><td>먹어본 국밥 중 젤 맛있는 집 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td>21-9_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000377587440</td><td>광안리 해변 가는길목 국밥집 <span class="len">(15)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td>21-9_주말</td><td><span class="tag new">신규 B</span></td><td class="mono">nad-a001-06-000000642879034</td><td>아삭 항정살 야들 가브리살국밥 <span class="len">(16)</span></td><td>PAUSED</td><td>UNDER_REVIEW</td></tr><tr class="row-new"><td>21-9_주말</td><td><span class="tag new">신규 B</span></td><td class="mono">nad-a001-06-000000642879041</td><td>광안리 해장 매일고운 사골국밥 <span class="len">(16)</span></td><td>PAUSED</td><td>UNDER_REVIEW</td></tr><tr class=""><td>21-9_주말</td><td><span class="tag keep">기존 A 유지</span></td><td class="mono">nad-a001-06-000000636289795</td><td>주말 08시 해장 광안리 해변 <span class="len">(16)</span></td><td>ELIGIBLE</td><td>APPROVED</td></tr></tbody></table></div>
+
+  <h3 class="h3">4-3. 파워링크 그룹 — After 전체 5건</h3>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>구분</th><th>소재 ID</th><th>제목 / 설명</th><th>연결 URL</th><th>상태</th><th>검수상태</th></tr></thead><tbody><tr><td>기존 · 반응형</td><td class="mono">nad-a001-01-000000404891433</td><td>제목 자산 14종 · 설명 자산 4종 (네이버가 조합 노출)</td><td>-</td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class=""><td><span class="tag keep">기존 유지</span></td><td class="mono">nad-a001-01-000000404888635</td><td><b>식객 허영만픽 부산돼지국밥은</b> <span class="len">(15)</span><br>가브리살 들어간 돼지국밥 드셔보셨나요? 청화백돼지국밥이 다른 이유! 꼭 드셔보세요 <span class="len">(45)</span></td><td class="mono">place.naver.com/restaurant/1587893210</td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td><span class="tag new">신규</span></td><td class="mono">nad-a001-01-000000642879070</td><td><b>토종 흑돼지 사골에 마라국밥</b> <span class="len">(15)</span><br>매일 끓인 사골에 아삭 항정살, 야들 가브리살, 1798 흑돼지, 마라국밥까지 <span class="len">(43)</span></td><td class="mono">place.naver.com/restaurant/1587893210</td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td><span class="tag new">신규</span></td><td class="mono">nad-a001-01-000000642879048</td><td><b>매일 끓인 사골 특수부위국밥</b> <span class="len">(15)</span><br>비계 뺀 순살부터 아삭 항정살, 야들 가브리살까지! 1인 항정수육 상도 가능 <span class="len">(42)</span></td><td class="mono">place.naver.com/restaurant/1587893210</td><td>ELIGIBLE</td><td>APPROVED</td></tr><tr class="row-new"><td><span class="tag new">신규</span></td><td class="mono">nad-a001-01-000000642879055</td><td><b>광안리 항정살 가브리살국밥</b> <span class="len">(14)</span><br>매일 끓인 국내산 사골에 특수부위 2종! 수육3종+국밥 2인상 29,000원 <span class="len">(42)</span></td><td class="mono">place.naver.com/restaurant/1587893210</td><td>ELIGIBLE</td><td>APPROVED</td></tr></tbody></table></div>
+</section>
+
+<section id="menu" class="sec">
+  <h2><span class="no">5</span>플레이스 메뉴 식재료 매핑 — 문구는 어디서 나왔나</h2>
+  <p class="lead">모든 문구는 청화백 네이버 플레이스 <b>메뉴 탭</b>(2026-12-20 조회 · 최근 업데이트 26.12.19)의 <b>실제 메뉴 설명</b>에서 뽑았습니다. 메뉴판에 없는 말은 넣지 않았습니다.</p>
+
+  <h3 class="h3">5-1. 플레이스 광고 16자 문구 6종</h3>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>신규 문구</th><th>타깃 · 그룹</th><th>근거 메뉴(가격)</th><th>메뉴 설명 원문 발췌</th><th>뽑은 표현</th></tr></thead><tbody><tr><td><b class="copybig">매일끓인 사골 비계뺀 순살국밥</b><div class="len">16자</div></td><td>9-15_평일 (평일 점심·현지인)</td><td>순살국밥 10,000원</td><td>“비계 없이 살코기만 듬뿍 담았습니다. 담백한 고기와 <mark>매일 직접 끓인 사골</mark>국물을 즐겨보세요.”</td><td><span class="kw">매일끓인 사골 / 비계뺀 순살</span></td></tr><tr><td><b class="copybig">혼밥 항정수육 1인상 1만6천</b><div class="len">16자</div></td><td>15-21_평일 · 21-9_평일 (평일 저녁·야간)</td><td>청화백명품 1인상 16,000원</td><td>“<mark>혼자서도</mark> 국밥과 <mark>항정살 수육</mark>을 함께 즐겨보세요. 순대, 보쌈김치, 공깃밥 한 공기까지 차려드립니다.”</td><td><span class="kw">혼밥 / 항정수육 / 1인상 / 1만6천</span></td></tr><tr><td><b class="copybig">토종 흑돼지사골 얼얼 마라국밥</b><div class="len">16자</div></td><td>15-21_평일 (평일 저녁·현지인 별미)</td><td>1798흑돼지국밥 12,000원 + 마라국밥 13,000원</td><td>“<mark>토종 재래 흑돼지</mark> 특유의 고소한 풍미와 감칠맛…” + “매장에서 끓인 진한 <mark>사골 육수</mark>에 맵고 <mark>얼얼한 마라</mark>의 맛을 더했습니다.”</td><td><span class="kw">토종 흑돼지 / 사골 / 얼얼 / 마라국밥</span></td></tr><tr><td><b class="copybig">광안리 해장 매일고운 사골국밥</b><div class="len">16자</div></td><td>9-15_주말 · 21-9_주말 (주말 아침·해장)</td><td>순대국밥·어린이 국밥·순살국밥 설명</td><td>“국내산 돼지뼈를 <mark>오래 고아 낸 국물</mark>…” / “국내산 돼지뼈를 <mark>오래 끓인 사골국물</mark>…” / “매일 직접 끓인 사골”</td><td><span class="kw">매일 고운 사골 + 광안리 해장(상황)</span></td></tr><tr><td><b class="copybig">여행 2인상 수육3종 2만9천</b><div class="len">16자</div></td><td>15-21_주말 (주말 오후·저녁 관광객)</td><td>청화백명품 2인상 29,000원</td><td>“둘이서 <mark>항정살, 가브리살, 삼겹살 수육</mark>을 나눠 드세요. 국밥 두 그릇에 순대, 보쌈김치, 공깃밥 두 공기가 함께 나옵니다.”</td><td><span class="kw">여행(관광객) / 2인상 / 수육 3종 / 2만9천</span></td></tr><tr><td><b class="copybig">아삭 항정살 야들 가브리살국밥</b><div class="len">16자</div></td><td>21-9_주말 (주말 야간·아침 관광객)</td><td>청화백명품국밥 13,000원</td><td>“<mark>야들야들한 가브리살</mark>과 <mark>아삭하게 씹히는 항정살</mark>을 한 그릇에 담았습니다…”</td><td><span class="kw">야들 가브리살 / 아삭 항정살</span></td></tr></tbody></table></div>
+
+  <h3 class="h3">5-2. 파워링크 제목·설명 3종</h3>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>제목 / 설명</th><th>구분</th><th>근거 메뉴</th></tr></thead><tbody><tr><td><b>매일 끓인 사골 특수부위국밥</b><div class="small">비계 뺀 순살부터 아삭 항정살, 야들 가브리살까지! 1인 항정수육 상도 가능</div></td><td>평일 · 현지인용</td><td>청화백명품국밥(가브리살+항정살) + 순살국밥(비계 없이 살코기) + 청화백명품 1인상(항정살 수육)</td></tr><tr><td><b>광안리 항정살 가브리살국밥</b><div class="small">매일 끓인 국내산 사골에 특수부위 2종! 수육3종+국밥 2인상 29,000원</div></td><td>주말 · 관광객용</td><td>청화백명품국밥(두 가지 특수부위) + 청화백명품 2인상 29,000원(항정살·가브리살·삼겹살 수육 3종, 국밥 2그릇) + 순대국밥(국내산 돼지뼈)</td></tr><tr><td><b>토종 흑돼지 사골에 마라국밥</b><div class="small">매일 끓인 사골에 아삭 항정살, 야들 가브리살, 1798 흑돼지, 마라국밥까지</div></td><td>공통 · 차별화용</td><td>1798흑돼지국밥(토종 재래 흑돼지) + 마라국밥(사골 육수+얼얼한 마라) + 청화백명품국밥(아삭 항정살·야들 가브리살)</td></tr></tbody></table></div>
+
+  <h3 class="h3">5-3. 근거가 된 플레이스 메뉴 설명 원문 (발췌)</h3>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>메뉴</th><th>가격</th><th>플레이스 메뉴 설명 (원문)</th></tr></thead><tbody><tr><td><b>청화백명품국밥</b></td><td>13,000원</td><td>야들야들한 가브리살과 아삭하게 씹히는 항정살을 한 그릇에 담았습니다. 매일 직접 끓인 사골 육수에 두 가지 특수부위를 곁들인 청화백 대표 국밥입니다.</td></tr><tr><td><b>순살국밥</b></td><td>10,000원</td><td>비계 없이 살코기만 듬뿍 담았습니다. 담백한 고기와 매일 직접 끓인 사골국물을 즐겨보세요.</td></tr><tr><td><b>청화백명품 1인상</b></td><td>16,000원</td><td>혼자서도 국밥과 항정살 수육을 함께 즐겨보세요. 순대, 보쌈김치, 공깃밥 한 공기까지 차려드립니다.</td></tr><tr><td><b>청화백명품 2인상</b></td><td>29,000원</td><td>둘이서 항정살, 가브리살, 삼겹살 수육을 나눠 드세요. 국밥 두 그릇에 순대, 보쌈김치, 공깃밥 두 공기가 함께 나옵니다.</td></tr><tr><td><b>1798흑돼지국밥</b></td><td>12,000원</td><td>토종 재래 흑돼지 특유의 고소한 풍미와 감칠맛을 느낄 수 있는 국밥입니다.</td></tr><tr><td><b>마라국밥</b></td><td>13,000원</td><td>매장에서 끓인 진한 사골 육수에 맵고 얼얼한 마라의 맛을 더했습니다.</td></tr><tr><td><b>순대국밥</b></td><td>10,000원</td><td>국내산 돼지뼈를 오래 고아 낸 국물에 쫄깃한 순대를 담았습니다.</td></tr><tr><td><b>어린이 국밥</b></td><td>5,000원</td><td>국내산 돼지뼈를 오래 끓인 사골국물에 아이가 먹기 좋은 담백한 고기를 담았습니다.</td></tr><tr><td><b>맛보기 수육</b></td><td>15,000원</td><td>부드러운 가브리살과 아삭한 항정살을 한 접시에 담았습니다. 국밥에 곁들여 두 가지 수육을 비교해 보세요.</td></tr><tr><td><b>명품수육백반</b></td><td>15,000원</td><td>부드러운 가브리살 수육과 뜨끈한 사골국물을 함께 즐기는 한 상입니다. 백반기행에 소개된 수육을 맛보세요.</td></tr><tr><td><b>1950국밥</b></td><td>11,000원</td><td>씹을수록 고소한 앞다리살을 넣은 부산식 돼지국밥입니다.</td></tr><tr><td><b>내장 국밥</b></td><td>10,000원</td><td>정성껏 손질한 내장을 듬뿍 넣었습니다. 진한 사골국물과 쫄깃한 식감을 함께 즐겨보세요.</td></tr></tbody></table></div>
+  <p class="src">출처: 네이버 플레이스 청화백돼지국밥 광안리본점(place id 1587893210) 메뉴 탭, 2026-12-20 조회. 가격·메뉴는 매장 사정에 따라 달라질 수 있습니다.</p>
+</section>
+
+<section id="plan" class="sec">
+  <h2><span class="no">6</span>운영 계획 — 주간 A/B 분석 & 1월 1일 해돋이 시즌 전환</h2>
+  <p class="lead">등록한 2030 소재는 <b>4주간 매주 일요일 오전 10시</b> 성과를 비교해 보고드리고, <b>12/30 18:00 ~ 1/1 15:00(45시간)</b>은 광안리 해돋이 수요에 맞춘 전용 소재로 일시 전환합니다.</p>
+
+  <h3 class="h3">6-1. 1개월 주간 A/B 테스트 분석 일정 — 매주 일요일 10:00</h3>
+  <div class="tablewrap"><table class="tbl" style="min-width:560px">
+    <thead><tr><th>회차</th><th>보고일 (일 10:00)</th><th>비교 항목</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td>1주차</td><td><b>2026-12-27</b></td><td rowspan="4">그룹별 · 소재별 <b>노출수(impCnt) · 클릭수(clkCnt) · CTR · CPC</b> — 기존 소재(A) vs 신규 2030 소재(B)</td><td>검수 통과 후 첫 1주 데이터</td></tr>
+      <tr><td>2주차</td><td><b>2027-01-03</b></td><td>해돋이 시즌(12/30~1/1) 특수는 따로 구분해 해석</td></tr>
+      <tr><td>3주차</td><td><b>2027-01-10</b></td><td>중간 우세 소재 점검</td></tr>
+      <tr><td>4주차</td><td><b>2027-01-17</b></td><td><b>최종 보고</b> — 4주 누적 승자 소재 정리 · 구소재 중지 여부 제안</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">매주 일요일 오전 10:00에 소재별 통계를 조회해 주간 보고를 드립니다. 4주차에는 누적 승자와 정리안을 함께 제안드립니다.</p>
+
+  <h3 class="h3">6-2. 1월 1일 광안리 해돋이 시즌 — 일시 광고 계획 (12/30 18:00 ~ 1/1 15:00 · 45시간 집중 전환)</h3>
+  <div class="planbox">
+    <div class="planrow"><span class="plab">전환 기간</span><div><b>2026-12-30 (수) 18:00 ~ 2027-01-01 (목) 15:00</b> · <b>45시간</b> 한시 운영 후 <b>기존 2030 A/B 소재로 즉시 원복</b></div></div>
+    <div class="planrow"><span class="plab">공략 포인트</span><div>부산 1월 1일 <b>일출 07:32경</b> 직후 — <b>광안리 해변 도보 3분 + 08:00 오픈</b> 동선. 해돋이를 보고 바로 뜨끈한 국밥 한 그릇 먹고 돌아가는 아침 수요를 겨냥합니다.</div></div>
+    <div class="planrow"><span class="plab">해돋이 전용<br>플레이스 16자 소재</span><div class="chips"><span class="chip new">광안리 일출후 뜨끈한 사골국밥 <i>16자</i></span><span class="chip new">새해첫끼 광안리해변 3분 국밥 <i>16자</i></span><span class="chip new">1월1일 08시오픈 광안리국밥 <i>16자</i></span></div></div>
+    <div class="planrow"><span class="plab">파워링크<br>해돋이 시즌 키워드</span><div class="chips"><span class="chip new">광안리 해돋이 맛집</span><span class="chip new">광안리 해돋이 아침</span><span class="chip new">광안리 1월1일 식당</span><span class="chip new">광안리 08시 오픈</span></div></div>
+    <div class="planrow"><span class="plab">원복</span><div><b>1/1 15:00 이후</b>는 일반 연휴 수요로 돌아오므로 해돋이 소재를 내리고 <b>기존 2030 A/B 소재로 즉시 원복</b>합니다.</div></div>
+  </div>
+  <p class="note">※ 위 해돋이 시즌 소재·키워드는 <b>운영 계획(예정)</b>이며, 전환 시점에 별도로 등록·검수 상태를 확인합니다. 2주차 주간 분석에서는 해돋이 시즌 특수 구간을 따로 구분해 해석합니다.</p>
+</section>
+
+<section id="status" class="sec">
+  <h2><span class="no">7</span>등록 직후 상태 · 앞으로의 일정</h2>
+  <div class="tablewrap"><table class="tbl">
+    <thead><tr><th>구분</th><th>건수</th><th>등록 직후 상태</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td>플레이스 광고 신규 8종</td><td>8</td><td><span class="badge b-wait">중지 · 검수중</span> <span class="mono">UNDER_REVIEW</span></td><td>네이버 검수 통과까지 보통 영업일 1~2일. 통과되면 자동으로 노출(<span class="mono">ELIGIBLE</span>)로 바뀝니다. 일시중지 설정(<span class="mono">userLock</span>)은 <span class="mono">false</span>로 해제되어 있어, 검수 통과 시 자동으로 노출됩니다.</td></tr>
+      <tr><td>파워링크 신규 3종</td><td>3</td><td><span class="badge b-ok">노출중 · 검수승인</span> <span class="mono">ELIGIBLE · APPROVED</span></td><td>등록 직후 바로 검수 승인되어 즉시 노출 가능한 상태로 확인됐습니다.</td></tr>
+      <tr><td>기존 활성 소재(대조군 A)</td><td>24</td><td><span class="badge b-ok">노출중 · 검수승인</span></td><td>플레이스 22종 + 파워링크 2종. 한 건도 끄거나 지우지 않았습니다.</td></tr>
+      <tr><td>삭제한 꺼진 구소재</td><td>8</td><td><span class="badge b-off">삭제 완료</span></td><td>모두 삭제 전 이미 <span class="mono">PAUSED</span>(꺼짐)였던 소재. 원본 JSON은 백업해 두었습니다.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="timeline">
+    <div class="tl"><b>12/20 (일)</b><span>신규 11종 등록 · A/B 테스트 시작</span></div>
+    <div class="tl"><b>12/27 (일)</b><span>1주차 주간 분석 보고</span></div>
+    <div class="tl"><b>12/30 18:00 ~ 1/1 15:00</b><span>해돋이 시즌 전용 소재 일시 전환(45시간)</span></div>
+    <div class="tl"><b>1/3 (일)</b><span>2주차 주간 분석 보고</span></div>
+    <div class="tl"><b>1/10 (일)</b><span>3주차 주간 분석 보고</span></div>
+    <div class="tl"><b>1/17 (일)</b><span>4주차 최종 보고 — 승자 소재 정리</span></div>
+  </div>
+  <p class="note">※ 12/30 18:00 ~ 1/1 15:00 해돋이 시즌에는 해돋이 전용 소재로 일시 전환한 뒤 1/1 15:00에 기존 2030 A/B 소재로 즉시 원복합니다(자세한 내용은 6-2 참고). 해당 기간 성과는 주간 분석에서 따로 구분해 해석합니다.</p>
+</section>
+<footer class="foot">청화백 돼지국밥 광안리본점 네이버 검색광고 · 2026-12-20 작성<br>문의: 온마클컴퍼니</footer>
+</div>
+</body>
+</html>
