@@ -66,6 +66,7 @@ section.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px
 .tbl th{background:var(--bg);text-align:left;padding:9px 10px;font-size:12px;color:var(--gray);border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
 .tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl tr:last-child td{border-bottom:0}
+.tbl.nowrap1 td:first-child{white-space:nowrap}
 .tbl tr.row-new td{background:#f3fdf7}
 .tbl mark{background:#c9f3d8;color:var(--ink);padding:0 2px;border-radius:3px}
 .len{color:var(--gray);font-size:11px}
@@ -85,7 +86,8 @@ section.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px
 .adcard{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;background:#fff}
 .adcard.is-before{border-color:#f3c98b;box-shadow:inset 3px 0 0 var(--before)}
 .adcard.is-after{border-color:#9ee2b8;box-shadow:inset 3px 0 0 var(--green)}
-.adcard-top{display:flex;align-items:center;gap:6px}
+.adcard-top{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.adbadge{flex:none}
 .adbadge{font-size:10px;font-weight:700;border:1px solid #cbd2da;border-radius:4px;padding:1px 4px;color:var(--gray);line-height:1.3}
 .adcard-name{font-size:13px;font-weight:700}
 .adcard-sub{font-size:11.5px;color:var(--gray);margin-top:1px}
@@ -119,7 +121,7 @@ section.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px
 .chiprows{margin:12px 0 6px;display:flex;flex-direction:column;gap:6px}
 .chiprow{display:flex;gap:8px;align-items:flex-start}
 .rowlab{flex:none;width:128px;font-size:11.5px;font-weight:700;color:var(--gray);padding-top:5px}
-.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px;margin-top:14px}
 .badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap}
 .badge.b-ok{background:var(--green-bg);color:var(--green-d)}
 .badge.b-wait{background:#fff4d6;color:#a06a00}
@@ -551,7 +553,7 @@ footer.foot{margin-top:26px;font-size:12px;color:var(--gray);text-align:center;l
   <p class="lead">등록한 2030 소재는 <b>4주간 매주 일요일 오전 10시</b> 성과를 비교해 보고드리고, <b>12/30 18:00 ~ 1/1 15:00(45시간)</b>은 광안리 해돋이 수요에 맞춘 전용 소재로 일시 전환합니다.</p>
 
   <h3 class="h3">6-1. 1개월 주간 A/B 테스트 분석 일정 — 매주 일요일 10:00</h3>
-  <div class="tablewrap"><table class="tbl" style="min-width:560px">
+  <div class="tablewrap"><table class="tbl nowrap1" style="min-width:560px">
     <thead><tr><th>회차</th><th>보고일 (일 10:00)</th><th>비교 항목</th><th>비고</th></tr></thead>
     <tbody>
       <tr><td>1주차</td><td><b>2026-12-27</b></td><td rowspan="4">그룹별 · 소재별 <b>노출수(impCnt) · 클릭수(clkCnt) · CTR · CPC</b> — 기존 소재(A) vs 신규 2030 소재(B)</td><td>검수 통과 후 첫 1주 데이터</td></tr>
