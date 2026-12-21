@@ -349,6 +349,10 @@
 body.show-notes .notes-btn{background:#eaff00;color:#111}
 .notes-full-link{margin-left:auto;color:#eaff00;font-size:.82rem;text-decoration:underline;font-weight:700}
 
+
+.shot.doc{aspect-ratio:auto!important;height:auto!important;max-height:70vh!important;overflow:visible!important}
+.shot.doc img{height:auto!important;max-height:64vh!important;width:100%!important;object-fit:contain!important;background:#fff!important;border-radius:12px}
+
 </style>
 </head>
 <body>
@@ -1349,6 +1353,7 @@ body.show-notes .notes-btn{background:#eaff00;color:#111}
 </div><!-- /deck -->
 
 <div class="nav">
+  <button type="button" id="toggleNotes" class="notes-btn" title="발표자 대본 보기 (N)">📝 대본</button>
   <button type="button" id="prev" aria-label="이전 장">‹</button>
   <button type="button" id="next" aria-label="다음 장">›</button>
 </div>
