@@ -369,6 +369,26 @@ body.show-grid #gridOverlay{display:block}
 .grid-item .gtit{color:#fff;font-weight:700;font-size:.98rem;margin-bottom:6px;line-height:1.35}
 .grid-item .gnot{color:#a8a8a0;font-size:.82rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
+
+#presenterView{display:none;position:fixed;inset:0;z-index:2000;background:#111110;color:#fff;padding:24px 28px;font-family:inherit;flex-direction:column;gap:16px}
+body.is-presenter #presenterView{display:flex}
+body.is-presenter .deck,body.is-presenter .nav,body.is-presenter .hint,body.is-presenter #notes{display:none!important}
+.pv-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:12px}
+.pv-top .pv-page{font-size:1.3rem;font-weight:800;color:#eaff00}
+.pv-top .pv-timer{font-size:1.15rem;color:#c8c8c0;font-variant-numeric:tabular-nums}
+.pv-main{display:grid;grid-template-columns:1.05fr 1.25fr;gap:22px;flex:1;min-height:0}
+.pv-left{display:flex;flex-direction:column;gap:14px;min-height:0}
+.pv-box{background:#1a1a18;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pv-box .lbl{font-size:.86rem;font-weight:800;color:#eaff00;text-transform:uppercase}
+.pv-box .tit{font-size:1.18rem;font-weight:800;color:#fff;line-height:1.35}
+.pv-box .sub{font-size:.98rem;color:#b8b8b0;line-height:1.45}
+.pv-notes-box{background:#181816;border:1px solid rgba(234,255,0,.28);border-radius:16px;padding:20px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.pv-notes-box .lbl{font-size:.95rem;font-weight:800;color:#eaff00}
+.pv-notes-body{font-size:1.38rem;line-height:1.68;color:#f4f4ee;white-space:pre-wrap}
+.pv-ctrl{display:flex;gap:12px;align-items:center}
+.pv-btn{padding:10px 20px;border-radius:999px;border:1px solid rgba(234,255,0,.45);background:#20201d;color:#eaff00;font-weight:800;font-size:1rem;cursor:pointer}
+.pv-btn:hover{background:rgba(234,255,0,.18)}
+
 </style>
 </head>
 <body>
@@ -1369,6 +1389,7 @@ body.show-grid #gridOverlay{display:block}
 </div><!-- /deck -->
 
 <div class="nav">
+  <button type="button" id="togglePresenter" class="nav-pill" title="발표자 미리보기 창 열기 (P)">🎤 발표자 창</button>
   <button type="button" id="toggleGrid" class="nav-pill" title="전체 슬라이드 · 대본 미리보기 (G)">☰ 전체보기</button>
   <button type="button" id="toggleFs" class="nav-pill" title="전체화면 (F)">⛶ 전체화면</button>
   <button type="button" id="toggleNotes" class="nav-pill" title="발표자 대본 보기 (N)">📝 대본</button>
@@ -1378,6 +1399,34 @@ body.show-grid #gridOverlay{display:block}
 <div class="hint" id="hint">← → 넘기기 · N 메모 · F 전체 화면</div>
 <div id="notes"><b>발표자 메모</b><span id="notesText"></span></div>
 
+<div id="presenterView">
+  <div class="pv-top">
+    <div class="pv-page" id="pvPage">01 / 48</div>
+    <div class="pv-ctrl">
+      <button type="button" class="pv-btn" id="pvPrev">‹ 이전</button>
+      <button type="button" class="pv-btn" id="pvNext">다음 ›</button>
+    </div>
+    <div class="pv-timer" id="pvTimer">00:00</div>
+  </div>
+  <div class="pv-main">
+    <div class="pv-left">
+      <div class="pv-box" style="flex:1.2">
+        <span class="lbl">현재 슬라이드 (청중 화면)</span>
+        <div class="tit" id="pvCurTitle"></div>
+        <div class="sub" id="pvCurSub"></div>
+      </div>
+      <div class="pv-box" style="flex:1">
+        <span class="lbl" style="color:#a8a8a0">다음 슬라이드 미리보기</span>
+        <div class="tit" id="pvNextTitle" style="color:#d8d8d0"></div>
+        <div class="sub" id="pvNextSub"></div>
+      </div>
+    </div>
+    <div class="pv-notes-box">
+      <span class="lbl">발표자 대본 (지금 읽을 내용)</span>
+      <div class="pv-notes-body" id="pvNotesBody"></div>
+    </div>
+  </div>
+</div>
 <div id="gridOverlay"><div class="grid-head"><h2>전체 슬라이드 · 대본 미리보기 (클릭하면 이동)</h2><button type="button" class="grid-close" id="closeGrid">닫기 (ESC)</button></div><div class="grid-list" id="gridList"></div></div>
 <script>
 (function () {
@@ -1393,7 +1442,7 @@ body.show-grid #gridOverlay{display:block}
     var m = /^#(\d+)$/.exec(location.hash || '');
     if (m) { var n = parseInt(m[1], 10) - 1; if (n >= 0 && n < total) idx = n; }
   }
-  function show(n) {
+  function show(n, fromSync) {
     if (n < 0) n = 0;
     if (n > total - 1) n = total - 1;
     idx = n;
@@ -1401,7 +1450,9 @@ body.show-grid #gridOverlay{display:block}
     pbar.style.width = ((idx + 1) / total * 100) + '%';
     var s = slides[idx];
     notesText.textContent = s.getAttribute('data-notes') || '(메모 없음)';
-    try { history.replaceState(null, '', '#' + (idx + 1)); } catch (e) { /* file:// 등에서 막히면 무시 */ }
+    try { history.replaceState(null, '', '#' + (idx + 1)); } catch (e) {}
+    if (!fromSync && ch) ch.postMessage({ idx: idx });
+    updatePresenterUI();
   }
   function next() { show(idx + 1); }
   function prev() { show(idx - 1); }
@@ -1427,6 +1478,53 @@ body.show-grid #gridOverlay{display:block}
       gridList.appendChild(btn);
     });
   }
+  
+  var ch = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('secret-sharing-2nd-sync') : null;
+  var isPresenter = new URLSearchParams(location.search).get('presenter') === '1';
+  if (isPresenter) document.body.classList.add('is-presenter');
+  var pvStart = Date.now();
+  function updatePresenterUI() {
+    if (!isPresenter) return;
+    var cur = slides[idx];
+    var nxt = slides[idx + 1];
+    document.getElementById('pvPage').textContent = String(idx + 1).padStart(2,'0') + ' / ' + total;
+    var cTit = cur.querySelector('.title, .cover-title');
+    document.getElementById('pvCurTitle').textContent = cTit ? cTit.textContent.trim() : '';
+    var cSub = cur.querySelector('.lead, .cover-sub, .def, .quote');
+    document.getElementById('pvCurSub').textContent = cSub ? cSub.textContent.trim() : '';
+    if (nxt) {
+      var nTit = nxt.querySelector('.title, .cover-title');
+      document.getElementById('pvNextTitle').textContent = String(idx + 2).padStart(2,'0') + '. ' + (nTit ? nTit.textContent.trim() : '');
+      var nSub = nxt.querySelector('.lead, .cover-sub, .def, .quote');
+      document.getElementById('pvNextSub').textContent = nSub ? nSub.textContent.trim() : '';
+    } else {
+      document.getElementById('pvNextTitle').textContent = '마지막 슬라이드입니다';
+      document.getElementById('pvNextSub').textContent = '';
+    }
+    document.getElementById('pvNotesBody').textContent = cur.getAttribute('data-notes') || '(메모 없음)';
+  }
+  if (isPresenter) {
+    setInterval(function () {
+      var sec = Math.floor((Date.now() - pvStart) / 1000);
+      var m = String(Math.floor(sec / 60)).padStart(2,'0');
+      var ss = String(sec % 60).padStart(2,'0');
+      document.getElementById('pvTimer').textContent = m + ':' + ss;
+    }, 1000);
+    document.getElementById('pvPrev').addEventListener('click', prev);
+    document.getElementById('pvNext').addEventListener('click', next);
+  }
+  if (ch) {
+    ch.onmessage = function (ev) {
+      if (ev.data && typeof ev.data.idx === 'number' && ev.data.idx !== idx) {
+        show(ev.data.idx, true);
+      }
+    };
+  }
+  document.getElementById('togglePresenter').addEventListener('click', function () {
+    var url = location.href.split('#')[0].split('?')[0] + '?presenter=1#' + (idx + 1);
+    window.open(url, 'presenterWindow', 'width=1100,height=720');
+  });
+
   document.getElementById('toggleGrid').addEventListener('click', function () {
     document.body.classList.toggle('show-grid');
     if (document.body.classList.contains('show-grid')) renderGrid();
@@ -1449,6 +1547,7 @@ body.show-grid #gridOverlay{display:block}
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
     else if (k === 'Home') { e.preventDefault(); show(0); }
     else if (k === 'End') { e.preventDefault(); show(total - 1); }
+    else if (k === 'p' || k === 'P') { e.preventDefault(); document.getElementById('togglePresenter').click(); }
     else if (k === 'g' || k === 'G') { e.preventDefault(); document.body.classList.toggle('show-grid'); if (document.body.classList.contains('show-grid')) renderGrid(); }
     else if (k === 'n' || k === 'N') { e.preventDefault(); document.body.classList.toggle('show-notes'); }
     else if (k === 'f' || k === 'F') {
