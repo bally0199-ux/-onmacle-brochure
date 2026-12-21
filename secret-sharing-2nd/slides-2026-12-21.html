@@ -343,6 +343,12 @@
 .moat-card h3{margin:0 0 .55rem;font-size:1.3rem;color:#fff}
 .moat-card p{margin:0;font-size:1.05rem;line-height:1.55;color:#d6d6ce}
 
+
+.notes-btn{height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(234,255,0,.35);background:rgba(20,20,18,.88);color:#eaff00;font-weight:800;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.notes-btn:hover{background:rgba(234,255,0,.15)}
+body.show-notes .notes-btn{background:#eaff00;color:#111}
+.notes-full-link{margin-left:auto;color:#eaff00;font-size:.82rem;text-decoration:underline;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -1376,6 +1382,7 @@
   function next() { show(idx + 1); }
   function prev() { show(idx - 1); }
 
+  document.getElementById('toggleNotes').addEventListener('click', function(){ document.body.classList.toggle('show-notes'); });
   document.getElementById('next').addEventListener('click', next);
   document.getElementById('prev').addEventListener('click', prev);
 
