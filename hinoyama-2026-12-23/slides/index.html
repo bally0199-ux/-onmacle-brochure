@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241509">
+<meta name="description" content="히노야마 네이버 플레이스 3개월 리뷰 분석 & 2027 대응 전략 — 강의 교안 슬라이드 (자료 기준일 2026-12-23 · 온마클컴퍼니)">
+<title>히노야마 · 네이버 플레이스 3개월 리뷰 분석 | 강의 교안 · 온마클컴퍼니</title>
+<style>
+/* ============================================================
+   히노야마 · 네이버 플레이스 3개월 리뷰 분석 — 강의 교안 슬라이드 덱
+   자기완결형 단일 HTML · 외부 CSS/JS/폰트/이미지 의존 0
+   ============================================================ */
+:root{
+  --bg:#f8f1e4;
+  --bg-2:#f2e7d3;
+  --surface:#fffdf8;
+  --surface-2:#fdf7ec;
+  --ink:#281a10;
+  --ink-2:#463425;
+  --muted:#7a6754;
+  --line:#e6d8c1;
+  --line-2:#f0e7d7;
+  --accent:#c0561a;
+  --accent-deep:#8f3d10;
+  --accent-soft:#fae7d4;
+  --gold:#a9853a;
+  --gold-soft:#f4e9cc;
+  --green:#2e6a50;
+  --green-soft:#e2efe8;
+  --red:#ad3628;
+  --red-soft:#f9e2dc;
+  --brown-900:#241509;
+  --brown-800:#33200f;
+  --brown-700:#4a2f16;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕","Segoe UI",sans-serif;
+  --top-h:46px;
+  --nav-h:54px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-2);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,p,ul,ol,li,figure,blockquote,dl,dt,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+strong,b{font-weight:800}
+em{font-style:normal}
+::selection{background:#f3c56b;color:var(--brown-900)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* ---------- progress + topbar ---------- */
+.progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;pointer-events:none;background:rgba(255,255,255,.06)}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#f0bf6f);transition:width .25s ease}
+.topbar{position:fixed;left:0;right:0;top:0;height:var(--top-h);z-index:70;background:rgba(36,21,9,.97);color:#f8ecdc;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 clamp(10px,1.6vw,20px)}
+.brand{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:800;letter-spacing:-.01em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand svg{width:20px;height:20px;flex:none;color:#f0bf6f}
+.brand i{font-style:normal;color:#a67c4f;font-weight:600;margin:0 5px}
+.brand .b-short{display:none}
+.tb-label{display:inline}
+.top-actions{display:flex;gap:6px;flex:none}
+.tbtn{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;color:#f8ecdc;border:1px solid rgba(255,255,255,.24);padding:5px 10px;border-radius:99px;transition:background .2s,border-color .2s;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.42)}
+.tbtn svg{width:13px;height:13px;flex:none}
+
+/* ---------- stage / slide ---------- */
+.stage{position:fixed;left:0;right:0;top:var(--top-h);bottom:var(--nav-h);display:flex;align-items:center;justify-content:center;padding:clamp(8px,1.5vmin,18px);overflow:hidden;background:radial-gradient(1200px 700px at 50% 40%,#f6eddc 0%,var(--bg-2) 60%,#ecdfc7 100%)}
+.slide{display:none;position:relative;width:min(100%,calc((100vh - var(--top-h) - var(--nav-h) - 44px) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;background:var(--bg);border-radius:14px;box-shadow:0 30px 70px -40px rgba(40,26,16,.55),0 2px 10px rgba(40,26,16,.06);overflow:hidden;isolation:isolate}
+@supports (height:100svh){.slide{width:min(100%,calc((100svh - var(--top-h) - var(--nav-h) - 44px) * 16 / 9))}}
+.slide.active{display:block}
+.slide .inner{position:absolute;inset:0;display:flex;flex-direction:column;padding:2.25em 2.9em 1.05em;font-size:15px;line-height:1.45;overflow:hidden}
+@container (min-width:760px){.slide .inner{font-size:calc(100cqw / 62)}}
+
+/* ---------- slide header / footer ---------- */
+.s-head{margin-bottom:.72em;flex:none}
+.s-kick{display:flex;align-items:center;gap:.5em;font-size:.66em;font-weight:800;color:var(--accent-deep);letter-spacing:.03em;line-height:1.2}
+.s-kick .part{display:inline-block;padding:.22em .62em;border-radius:99px;background:var(--accent-soft);color:var(--accent-deep);letter-spacing:.02em}
+.s-head h2{margin-top:.24em;font-size:1.78em;font-weight:900;line-height:1.14;letter-spacing:-.035em;color:var(--ink)}
+.s-lead{margin-top:.28em;font-size:.86em;font-weight:600;color:var(--ink-2);line-height:1.45}
+.s-lead b{color:var(--accent-deep)}
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:.6em}
+.s-foot{margin-top:auto;flex:none;display:flex;align-items:center;gap:.55em;font-size:.58em;font-weight:700;color:var(--muted);border-top:1px solid var(--line);padding-top:.55em;letter-spacing:.01em;line-height:1.2}
+.s-foot .f-sep{color:var(--line)}
+.s-foot .f-pg{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--accent-deep);font-weight:800;font-size:1.02em}
+.s-foot.dark{color:rgba(251,242,227,.62);border-top-color:rgba(255,255,255,.14)}
+.s-foot.dark .f-sep{color:rgba(255,255,255,.2)}
+.s-foot.dark .f-pg{color:#f0bf6f}
+
+/* ---------- common pieces ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.62em;padding:.7em .85em;min-width:0}
+.card.tint{background:var(--accent-soft);border-color:#efcfad}
+.card.soft{background:var(--surface-2)}
+.ct{display:flex;align-items:baseline;gap:.5em;font-size:.74em;font-weight:900;color:var(--ink);margin-bottom:.42em;line-height:1.25}
+.ct em{font-size:.82em;font-weight:700;color:var(--muted);letter-spacing:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55em}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5em}
+
+.tg{display:inline-block;font-size:.86em;font-weight:800;padding:.08em .42em;border-radius:.36em;letter-spacing:.01em;vertical-align:.06em;white-space:nowrap}
+.tg.fact{background:var(--green-soft);color:#235540}
+.tg.rep{background:var(--gold-soft);color:#775a1a}
+.tg.out{background:#efe7da;color:#6d5b48}
+.tg.est{background:var(--accent-soft);color:var(--accent-deep)}
+
+/* bars (horizontal) */
+.bars{display:flex;flex-direction:column;gap:.34em}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;align-items:center;gap:.45em;font-size:.68em;line-height:1.25}
+.bar .bl{font-weight:800;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{height:.9em;background:var(--line-2);border-radius:99px;overflow:hidden}
+.bar .bf{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#e0904a);min-width:3px}
+.bar .bv{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.bar.gold .bf{background:linear-gradient(90deg,var(--gold),#d9b25e)}
+.bar.green .bf{background:linear-gradient(90deg,var(--green),#4d9a76)}
+.bar.red .bf{background:linear-gradient(90deg,var(--red),#d8652a)}
+
+/* kpi chips */
+.kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.4em}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:.5em;padding:.4em .5em .42em;min-width:0}
+.kpi b{display:block;font-size:1.04em;font-weight:900;line-height:1.05;letter-spacing:-.03em;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:.22em;font-size:.56em;font-weight:700;color:var(--ink-2);line-height:1.25}
+.kpi.green b{color:var(--green)}
+.kpi.gold b{color:#7a5d1c}
+
+/* callout band */
+.callout{display:flex;align-items:center;gap:.7em;background:var(--brown-800);color:#fbf2e3;border-radius:.6em;padding:.62em .9em;flex:none}
+.callout .cnum{flex:none;font-size:.6em;font-weight:900;letter-spacing:.08em;color:#f0bf6f;border:1px solid rgba(240,191,111,.5);border-radius:99px;padding:.25em .6em}
+.callout p{font-size:.74em;font-weight:700;line-height:1.4}
+.callout p b{color:#ffd59c}
+.callout .cside{margin-left:auto;flex:none;font-size:.64em;font-weight:800;color:#f0d6b8;text-align:right}
+
+.arrow-badge{display:inline-flex;align-items:center;font-size:.62em;font-weight:900;color:var(--accent-deep)}
+
+/* ============================================
+   COVER
+   ============================================ */
+.slide.cover{background:linear-gradient(158deg,#241509 0%,#3a2311 56%,#2a180b 100%);color:#fbf2e3}
+.slide.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 440px at 88% -12%,rgba(240,180,90,.30),transparent 62%),radial-gradient(560px 440px at -10% 112%,rgba(200,90,30,.28),transparent 62%);pointer-events:none}
+.slide.cover .inner{padding:2.2em 2.9em 1.05em;z-index:1}
+.cover-art{position:absolute;right:0;top:0;width:46%;height:auto;opacity:.42;pointer-events:none;z-index:0}
+.cv-top{position:relative;z-index:1}
+.cv-kicker{display:flex;align-items:center;gap:.7em;font-size:.7em;font-weight:800;letter-spacing:.1em;color:#e9b56f}
+.cv-pill{display:inline-block;background:#f0bf6f;color:#2a180b;border-radius:99px;padding:.24em .8em;font-size:.92em;letter-spacing:.04em;font-weight:900}
+.cv-top h1{margin-top:.24em;font-size:3.2em;line-height:1.02;font-weight:900;letter-spacing:-.04em}
+.cv-top h1 span{display:block;margin-top:.24em;font-size:.43em;font-weight:700;letter-spacing:-.025em;color:#f2d9b0;line-height:1.28}
+.cv-desc{margin-top:.8em;max-width:34em;font-size:.84em;color:rgba(251,242,227,.84);line-height:1.55}
+.cv-meta{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.85em}
+.cv-meta li{font-size:.64em;font-weight:700;color:#ecd8ba;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:.32em .75em;border-radius:99px}
+.cv-parts{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em;margin-top:1.15em;max-width:46em;z-index:1}
+.cv-parts div{border-top:1px solid rgba(240,191,111,.45);padding-top:.45em}
+.cv-parts b{display:block;font-size:.6em;font-weight:900;letter-spacing:.08em;color:#e9b56f}
+.cv-parts span{display:block;margin-top:.18em;font-size:.74em;font-weight:700;color:#f2d9b0;line-height:1.3}
+.cv-stats{position:absolute;left:2.9em;right:2.9em;bottom:3.4em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7em;z-index:1}
+.cv-stats div{border-left:2px solid rgba(240,191,111,.45);padding:.1em 0 .1em .8em}
+.cv-stats b{display:block;font-size:1.72em;font-weight:900;line-height:1;letter-spacing:-.03em;color:#ffd59c;font-variant-numeric:tabular-nums}
+.cv-stats span{display:block;margin-top:.35em;font-size:.62em;font-weight:700;color:#e6d2b3}
+
+/* ============================================
+   AGENDA (02)
+   ============================================ */
+.agenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:.6em;flex:1;min-height:0}
+.aitem{display:flex;flex-direction:column;gap:.2em;background:var(--surface);border:1px solid var(--line);border-radius:.62em;padding:.55em .75em;text-align:left;transition:border-color .2s,box-shadow .2s,transform .2s;min-width:0;overflow:hidden}
+.aitem:hover{border-color:var(--accent);box-shadow:0 12px 24px -18px rgba(40,26,16,.6);transform:translateY(-1px)}
+.aitem .atop{display:flex;align-items:baseline;gap:.5em}
+.aitem .ano{font-size:.6em;font-weight:900;letter-spacing:.09em;color:var(--accent-deep)}
+.aitem h3{font-size:.98em;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.aitem .apg{margin-left:auto;font-size:.58em;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.aitem .adesc{font-size:.64em;font-weight:600;color:var(--muted);line-height:1.35}
+.aitem ul{margin-top:.32em;display:flex;flex-direction:column;gap:.2em;font-size:.72em;font-weight:600;color:var(--ink-2)}
+.aitem li button{display:flex;align-items:baseline;gap:.42em;padding:.2em .5em;border-radius:.48em;background:var(--surface-2);border:1px solid var(--line-2);transition:background .15s,border-color .15s;width:100%;text-align:left}
+.aitem li button:hover{background:var(--accent-soft);border-color:#efcfad}
+.aitem li b{font-weight:900;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+
+/* ============================================
+   03 SUMMARY stats
+   ============================================ */
+.stats6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:.55em;flex:1;min-height:0}
+.stat{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:.62em;padding:.55em .78em .5em;min-width:0;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:.2em;background:var(--accent);opacity:.85}
+.stat.green::after{background:var(--green)}
+.stat.gold::after{background:var(--gold)}
+.stat.red::after{background:var(--red)}
+.stat .n{font-size:2.05em;font-weight:900;line-height:1;letter-spacing:-.045em;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+.stat.green .n{color:var(--green)}
+.stat.gold .n{color:#7a5d1c}
+.stat.red .n{color:var(--red)}
+.stat .n small{font-size:.36em;font-weight:800;letter-spacing:-.01em;margin-left:.2em;color:var(--ink-2)}
+.stat .l{font-size:.66em;font-weight:800;color:var(--ink-2);margin-top:.3em;line-height:1.3}
+.stat .s{font-size:.58em;color:var(--muted);margin-top:.22em;line-height:1.4}
+
+/* ============================================
+   04 channel rows / day bars
+   ============================================ */
+.g04{display:grid;grid-template-columns:1.12fr .88fr;gap:.6em;flex:1;min-height:0}
+.chlist{display:flex;flex-direction:column;gap:.42em}
+.chrow{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:.5em;align-items:center;padding:.42em .55em;border-radius:.46em;background:var(--surface-2);border:1px solid var(--line-2)}
+.chrow .chname{font-size:.68em;font-weight:900;color:var(--ink)}
+.chrow .chstat{font-size:.66em;font-weight:800;line-height:1.32}
+.chrow .chstat small{display:block;font-size:.86em;font-weight:600;color:var(--muted);margin-top:.12em}
+.chrow.ok{background:var(--green-soft);border-color:#c6dccf}
+.chrow.ok .chstat{color:#1e4f3b}
+.chrow.bad{background:var(--red-soft);border-color:#edc4ba}
+.chrow.bad .chstat{color:#8d3222}
+.chrow.bad .chstat small{color:#8a5145}
+
+.vcard{display:flex;flex-direction:column}
+.vbars{display:flex;gap:.45em;flex:1;min-height:0;align-items:stretch;padding-top:.2em}
+.vbar{flex:1;display:flex;flex-direction:column;align-items:center;gap:.18em;min-width:0;height:100%}
+.vbar .vv{font-size:.72em;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink-2);line-height:1}
+.vbar .vtrack{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.vbar .vfill{display:block;width:70%;border-radius:.24em .24em 0 0;background:linear-gradient(180deg,#e0904a,var(--accent));min-height:3px}
+.vbar .vl{font-size:.7em;font-weight:800;color:var(--ink-2);line-height:1.1}
+.vbar.hot .vfill{background:linear-gradient(180deg,#e2683a,#ad3628)}
+.vbar.hot .vv,.vbar.hot .vl{color:var(--red)}
+.vnote{font-size:.62em;color:var(--muted);font-weight:600;line-height:1.4;margin-top:.35em}
+.vnote b{color:var(--red)}
+
+/* ============================================
+   05 month table
+   ============================================ */
+.g05{display:grid;grid-template-columns:1.5fr .8fr;gap:.6em;flex:1;min-height:0}
+.tblwrap{overflow-x:auto;min-width:0}
+.tbl{width:100%;border-collapse:collapse;font-size:.68em;line-height:1.35}
+.tbl th{font-size:.92em;font-weight:800;color:var(--muted);text-align:left;padding:.34em .45em;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.tbl td{padding:.44em .45em;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.tbl td.mo{font-weight:800;white-space:nowrap}
+.tbl td.mo small{display:block;font-size:.84em;font-weight:600;color:var(--muted)}
+.tbl tr.sum td{background:var(--accent-soft);font-weight:800;border-bottom:0}
+.tbl tr.sum td:first-child{border-radius:.4em 0 0 .4em}
+.tbl tr.sum td:last-child{border-radius:0 .4em .4em 0}
+.tbl .cellbar{display:flex;align-items:center;gap:.4em}
+.tbl .cellbar i{display:block;height:.72em;border-radius:99px;background:linear-gradient(90deg,var(--accent),#e0904a);flex:none;min-width:3px}
+.tbl .cellbar.gold i{background:linear-gradient(90deg,var(--gold),#d9b25e)}
+
+.scorebox{display:flex;flex-direction:column;gap:.35em}
+.scorebox .big{font-size:2.5em;font-weight:900;line-height:1;letter-spacing:-.05em;color:var(--green);font-variant-numeric:tabular-nums}
+.scorebox .big small{font-size:.32em;font-weight:800;color:var(--ink-2);letter-spacing:0;margin-left:.2em}
+.stackbar{display:flex;height:.8em;border-radius:99px;overflow:hidden;background:var(--line-2)}
+.stackbar i{display:block;height:100%}
+.stackbar .s5{background:#3f8568}
+.stackbar .s4{background:#d9b25e}
+.stackbar .s1{background:#b23a23}
+.sbnote{font-size:.6em;color:var(--muted);font-weight:600;line-height:1.45}
+.sbnote b{color:var(--ink-2)}
+
+/* ============================================
+   06 keywords
+   ============================================ */
+.g06{display:grid;grid-template-columns:1fr 1fr 1.14fr;gap:.55em;flex:1;min-height:0}
+.quote{background:var(--surface-2);border-left:.22em solid var(--gold);border-radius:0 .44em .44em 0;padding:.45em .6em;font-size:.66em;line-height:1.42;font-weight:600;color:var(--ink-2)}
+.quote cite{display:block;margin-top:.22em;font-style:normal;font-size:.86em;font-weight:800;color:var(--muted)}
+.quotes{display:flex;flex-direction:column;gap:.45em}
+.negline{margin-top:auto;font-size:.62em;line-height:1.42;color:var(--ink-2);font-weight:600}
+.negline b{color:var(--red)}
+
+/* ============================================
+   07 value diagram
+   ============================================ */
+.vs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45em;flex:none}
+.v{background:var(--surface);border:1px solid var(--line);border-radius:.55em;padding:.45em .55em;min-width:0}
+.v span{display:inline-block;font-size:.58em;font-weight:900;color:var(--accent-deep);background:var(--accent-soft);border-radius:.34em;padding:.08em .42em}
+.v b{display:block;margin-top:.22em;font-size:.7em;font-weight:900;line-height:1.28}
+.v i{display:block;margin-top:.2em;font-style:normal;font-size:.56em;color:var(--muted);line-height:1.36;font-weight:600}
+.v.k1{border-color:#e9c39f;background:#fff8ef}
+.v.k2{border-color:#e9c39f;background:#fff8ef}
+.vmap{display:grid;grid-template-columns:1.25fr 1.25fr .86fr;gap:.55em;flex:1;min-height:0}
+.core{display:flex;flex-direction:column;background:var(--surface);border:1.5px solid var(--accent);border-radius:.6em;padding:.6em .8em;min-width:0}
+.core.sub{border-color:var(--gold);background:var(--gold-soft)}
+.ctag{font-size:.58em;font-weight:900;letter-spacing:.03em;color:var(--accent-deep)}
+.core.sub .ctag{color:#775a1a}
+.core h3{margin-top:.25em;font-size:.98em;font-weight:900;letter-spacing:-.025em;line-height:1.25}
+.core p:last-child{margin-top:auto;font-size:.66em;line-height:1.45;color:var(--ink-2);font-weight:600}
+.core .why{margin-top:.3em;font-size:.62em;color:var(--muted);font-weight:600;line-height:1.4}
+.core .exec{margin-top:.4em;font-size:.63em;line-height:1.42;color:var(--ink-2);font-weight:600;border-top:1px dashed var(--line);padding-top:.4em}
+.core .exec b{color:var(--accent-deep);font-weight:900;margin-right:.3em}
+
+/* ============================================
+   08 location
+   ============================================ */
+.g08{display:grid;grid-template-columns:1.05fr .95fr;gap:.6em;flex:1;min-height:0}
+.bar.dist{grid-template-columns:7.4em minmax(0,1fr) 6em}
+.bar.dist .bv{font-weight:800}
+.bar.dist.near .bf{background:linear-gradient(90deg,var(--accent-deep),#c0561a)}
+.bar.dist.far .bf{background:linear-gradient(90deg,#cdb38c,#e0cda8)}
+.bar.dist.far .bl{color:var(--muted)}
+.areacards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em;flex:1;min-height:0}
+.areacard{background:var(--surface);border:1px solid var(--line);border-radius:.55em;padding:.5em .65em;min-width:0}
+.areacard b{display:block;font-size:.72em;font-weight:900;line-height:1.25}
+.areacard span{display:block;font-size:.6em;color:var(--muted);font-weight:600;margin-top:.18em;line-height:1.38}
+.quoterow{display:flex;gap:.5em;flex:none}
+.quoterow .quote{flex:1;min-width:0;font-size:.6em}
+
+/* ============================================
+   09 persona grid
+   ============================================ */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55em;flex:1;min-height:0}
+.pcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:.62em;overflow:hidden;min-width:0}
+.pcard .ph{padding:.46em .7em .42em;border-bottom:1px solid var(--line-2);display:flex;align-items:baseline;gap:.45em}
+.pcard .ph .day{font-size:.58em;font-weight:900;color:#fff8ee;border-radius:99px;padding:.18em .55em;white-space:nowrap}
+.pcard.p1 .ph .day{background:var(--accent)}
+.pcard.p2 .ph .day{background:var(--brown-700)}
+.pcard.p3 .ph .day{background:var(--green)}
+.pcard .ph b{font-size:.9em;font-weight:900;letter-spacing:-.02em}
+.pcard .ph small{font-size:.6em;font-weight:700;color:var(--muted);margin-left:auto;white-space:nowrap}
+.pcard dl{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:.32em .45em;padding:.48em .7em .55em;font-size:.63em;line-height:1.4}
+.pcard dt{color:var(--muted);font-weight:800}
+.pcard dd{color:var(--ink-2);font-weight:600}
+.pcard dd b{color:var(--ink)}
+
+/* ============================================
+   10/11 strategy
+   ============================================ */
+.strat{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:.55em;flex:1;min-height:0}
+.strat h4{display:flex;align-items:center;gap:.4em;font-size:.66em;font-weight:900;color:var(--accent-deep);margin-bottom:.4em;letter-spacing:.02em}
+.strat h4::before{content:"";width:.36em;height:.36em;border-radius:.08em;background:var(--accent);display:inline-block}
+.msglist{display:flex;flex-direction:column;gap:.4em}
+.msg{font-size:.72em;font-weight:700;line-height:1.42;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2);border-radius:.44em;padding:.4em .55em}
+.msg q{quotes:none}
+.kwchips{display:flex;flex-wrap:wrap;gap:.3em}
+.kw{font-size:.6em;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.26em .6em}
+.kwline{font-size:.62em;font-weight:600;color:var(--ink-2);line-height:1.42;padding-left:.7em;position:relative}
+.kwline::before{content:"";position:absolute;left:.1em;top:.55em;width:.3em;height:.3em;border-radius:50%;background:var(--gold)}
+.kwline b{color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:.34em}
+ol.acts{counter-reset:a;display:flex;flex-direction:column;gap:.34em}
+ol.acts li{counter-increment:a;display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:.42em;font-size:.66em;line-height:1.4;font-weight:600;color:var(--ink-2)}
+ol.acts li::before{content:counter(a);display:flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-weight:900;font-size:.86em}
+ol.acts li b{color:var(--ink)}
+
+.twocards{display:grid;grid-template-columns:1fr 1fr;gap:.55em;flex:1;min-height:0}
+.tcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:.62em;padding:.6em .75em;min-width:0}
+.tcard .th{display:flex;align-items:baseline;gap:.5em;margin-bottom:.35em}
+.tcard .th .day{font-size:.58em;font-weight:900;color:#fff8ee;border-radius:99px;padding:.2em .6em;background:var(--brown-700);white-space:nowrap}
+.tcard.eve .th .day{background:var(--brown-700)}
+.tcard.wk .th .day{background:var(--green)}
+.tcard .th h3{font-size:.86em;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.tcard .sec{margin-top:.42em}
+.tcard .sec>p{font-size:.6em;font-weight:900;color:var(--accent-deep);margin-bottom:.24em;letter-spacing:.02em}
+.tcard .msg{font-size:.66em}
+.tcard ol.acts li{font-size:.62em}
+
+/* ============================================
+   12 phone mock
+   ============================================ */
+.g12{display:grid;grid-template-columns:1.2fr .8fr;gap:.6em;flex:1;min-height:0}
+.plist{display:flex;flex-direction:column;gap:.4em;justify-content:space-between}
+.pitem{display:grid;grid-template-columns:1.7em minmax(0,1fr);gap:.5em;background:var(--surface);border:1px solid var(--line);border-radius:.5em;padding:.42em .6em;align-items:start}
+.pitem .pn{display:flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff8ee;font-weight:900;font-size:.68em}
+.pitem b{display:block;font-size:.7em;font-weight:900;line-height:1.3}
+.pitem span{display:block;font-size:.62em;color:var(--ink-2);font-weight:600;line-height:1.42;margin-top:.1em}
+.phone{background:var(--surface);border:2px solid var(--brown-800);border-radius:1.1em;padding:.5em .5em .55em;display:flex;flex-direction:column;gap:.34em;min-height:0;overflow:hidden}
+.phone .ptop{display:flex;align-items:center;gap:.4em;font-size:.56em;font-weight:800;color:var(--muted)}
+.phone .ptop i{display:block;height:.45em;border-radius:99px;background:var(--line);flex:1}
+.phone .pname{font-size:.86em;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:.4em}
+.phone .pname em{font-size:.62em;font-weight:800;color:var(--gold);background:var(--gold-soft);border-radius:99px;padding:.15em .5em}
+.phone .pblock{border-radius:.45em;padding:.34em .48em;font-size:.58em;font-weight:700;line-height:1.36;position:relative;border:1px solid var(--line-2);background:var(--surface-2)}
+.phone .pblock .bno{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--accent);color:#fff8ee;font-weight:900;font-size:.86em;margin-right:.32em;vertical-align:-.05em}
+.phone .pblock.photos{flex:1;min-height:3.4em;display:flex;align-items:center;gap:.3em;background:linear-gradient(120deg,#f4e2cb,#f9ecd8);border-style:dashed;border-color:#dcc09a}
+.phone .pblock.photos span{opacity:.9}
+
+/* ============================================
+   13 timeline
+   ============================================ */
+.g13{display:grid;grid-template-columns:1.18fr .82fr;gap:.6em;flex:1;min-height:0}
+.tl{display:flex;flex-direction:column;gap:.26em}
+.tlrow{display:grid;grid-template-columns:5.9em minmax(0,1fr);gap:.45em;align-items:baseline;font-size:.6em;line-height:1.36}
+.tlrow .d{font-weight:900;color:var(--accent-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tlrow .t{font-weight:600;color:var(--ink-2)}
+.tlrow .t b{font-weight:900;color:var(--ink)}
+.tlrow.minor .t{color:var(--muted);font-size:.94em}
+.sidebox{display:flex;flex-direction:column;gap:.5em;min-height:0}
+.read4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em}
+.read4 span{font-size:.62em;font-weight:800;color:#1e4f3b;background:var(--green-soft);border:1px solid #c6dccf;border-radius:.44em;padding:.32em .5em;text-align:center}
+.bigquote{background:var(--brown-800);color:#fbf2e3;border-radius:.55em;padding:.55em .7em;font-size:.74em;font-weight:800;line-height:1.4}
+.bigquote small{display:block;margin-top:.25em;font-size:.68em;font-weight:700;color:#e9b56f}
+
+/* ============================================
+   14 2027 action list
+   ============================================ */
+.g14{display:grid;grid-template-columns:1fr 1fr;gap:.55em;flex:1;min-height:0}
+.acol{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:.62em;padding:.55em .7em;min-width:0}
+.acol.now{border-top:.22em solid var(--accent)}
+.acol.next{border-top:.22em solid var(--green)}
+.acol h3{display:flex;align-items:baseline;gap:.45em;font-size:.74em;font-weight:900;margin-bottom:.35em}
+.acol h3 small{font-size:.76em;font-weight:700;color:var(--muted);margin-left:auto}
+ol.nlist{counter-reset:n;display:flex;flex-direction:column;gap:.3em}
+ol.nlist li{counter-increment:n;display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:.42em;font-size:.61em;line-height:1.38;font-weight:600;color:var(--ink-2)}
+ol.nlist li::before{content:counter(n);display:flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:.34em;background:var(--accent-soft);color:var(--accent-deep);font-weight:900;font-size:.9em}
+.acol.next ol.nlist li::before{background:var(--green-soft);color:#235540}
+ol.nlist li b{color:var(--ink);font-weight:900}
+.leadchips{display:flex;flex-wrap:wrap;gap:.35em;font-size:.6em;font-weight:700}
+.leadchips span{background:var(--surface);border:1px solid var(--line);border-radius:.4em;padding:.25em .55em;color:var(--ink-2)}
+.leadchips span.risk{background:var(--red-soft);border-color:#edc4ba;color:#8d3222}
+
+/* ============================================
+   15 four areas
+   ============================================ */
+.g15{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:.55em;flex:1;min-height:0}
+.area{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:.62em;padding:.55em .75em;min-width:0;position:relative;overflow:hidden}
+.area .ah{display:flex;align-items:baseline;gap:.5em}
+.area .no{font-size:1.1em;font-weight:900;color:var(--accent);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.area h3{font-size:.78em;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.area .what{font-size:.62em;color:var(--ink-2);font-weight:600;line-height:1.42;margin-top:.3em}
+.area .apply{margin-top:auto;font-size:.62em;line-height:1.42;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);border-radius:.4em;padding:.32em .5em}
+.area .apply b{font-weight:900}
+.principle{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;font-size:.62em;font-weight:700;color:var(--ink-2);flex:none}
+.principle b{color:var(--accent-deep)}
+.principle span{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.25em .7em}
+
+/* ============================================
+   16 day rhythm + steps
+   ============================================ */
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45em;flex:1;min-height:0}
+.dayc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:.55em;padding:.45em .55em;min-width:0}
+.dayc .dd{display:flex;align-items:center;gap:.4em}
+.dayc .dd b{display:flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--brown-800);color:#fbf2e3;font-size:.72em;font-weight:900}
+.dayc.mon .dd b{background:var(--accent)}
+.dayc h3{font-size:.68em;font-weight:900;line-height:1.25;letter-spacing:-.02em;margin-top:.32em}
+.dayc p{font-size:.58em;color:var(--ink-2);font-weight:600;line-height:1.4;margin-top:.25em}
+.dayc p b{color:var(--accent-deep)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45em;flex:none}
+.step{display:flex;gap:.45em;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:.5em;padding:.42em .55em;min-width:0}
+.step .sn{flex:none;font-size:.56em;font-weight:900;color:var(--accent-deep);letter-spacing:.04em;line-height:1.2}
+.step b{display:block;font-size:.64em;font-weight:900;line-height:1.3}
+.step span{display:block;font-size:.56em;color:var(--muted);font-weight:600;line-height:1.34;margin-top:.1em}
+
+/* ============================================
+   17 calendar
+   ============================================ */
+.calwrap{flex:1;min-height:0;min-width:0}
+.cal{display:grid;grid-template-columns:4.7em repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(4,1fr);gap:.32em;height:100%;min-height:0}
+.cal-hint{display:none;font-size:.6em;font-weight:700;color:var(--muted)}
+.cal .ch{font-size:.58em;font-weight:900;color:var(--muted);padding:.1em .3em;letter-spacing:.01em}
+.cal .ch b{display:block;color:var(--ink);font-size:1.08em}
+.cal .wk{background:var(--brown-800);color:#fbf2e3;border-radius:.42em;padding:.34em .4em;display:flex;flex-direction:column;justify-content:center;gap:.15em}
+.cal .wk b{font-size:.66em;font-weight:900;line-height:1.2}
+.cal .wk span{font-size:.5em;font-weight:700;color:#e9c79e;line-height:1.25}
+.cal .wk em{display:inline-block;font-size:.5em;font-weight:900;color:#2a180b;background:#f0bf6f;border-radius:99px;padding:.1em .45em;align-self:flex-start;margin-top:.15em}
+.cal .cell{background:var(--surface);border:1px solid var(--line-2);border-radius:.4em;padding:.3em .38em;font-size:.555em;line-height:1.34;font-weight:600;color:var(--ink-2);min-width:0}
+.cal .cell b{color:var(--ink);font-weight:900}
+.cal .cell.hot{background:var(--accent-soft);border-color:#efcfad}
+.cal .cell.hot b{color:var(--accent-deep)}
+.cal-note{font-size:.58em;color:var(--muted);font-weight:600;line-height:1.4;flex:none}
+.cal-note b{color:var(--ink-2)}
+
+/* ============================================
+   18 checklist + closing
+   ============================================ */
+.g18{display:grid;grid-template-columns:1.3fr .78fr;gap:.6em;flex:1;min-height:0}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:.42em;align-content:start}
+.chkitem{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:.45em;background:var(--surface);border:1px solid var(--line);border-radius:.5em;padding:.42em .55em}
+.chkitem .cbox{width:1.5em;height:1.5em;border-radius:.34em;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent-deep);font-size:.66em;font-weight:900}
+.chkitem b{display:block;font-size:.68em;font-weight:900;line-height:1.3}
+.chkitem span{display:block;font-size:.58em;color:var(--ink-2);font-weight:600;line-height:1.38;margin-top:.12em}
+.closing{display:flex;flex-direction:column;background:linear-gradient(158deg,#241509 0%,#3a2311 60%,#2a180b 100%);color:#fbf2e3;border-radius:.62em;padding:.7em .8em;min-width:0;position:relative;overflow:hidden}
+.closing::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 180px at 90% 0%,rgba(240,180,90,.28),transparent 65%);pointer-events:none}
+.closing .cq{position:relative;font-size:.86em;font-weight:900;line-height:1.35;letter-spacing:-.02em;color:#ffd59c}
+.closing .cq2{position:relative;font-size:.66em;font-weight:600;line-height:1.45;color:rgba(251,242,227,.84);margin-top:.4em}
+.closing .cta{position:relative;margin-top:auto;display:flex;flex-direction:column;gap:.3em}
+.closing .cta b{display:inline-block;align-self:flex-start;background:#f0bf6f;color:#2a180b;border-radius:99px;padding:.32em .9em;font-size:.78em;font-weight:900}
+.closing .cta span{font-size:.56em;font-weight:700;color:#e6d2b3;line-height:1.4}
+.closing .qna{position:relative;font-size:.62em;font-weight:800;color:#e9b56f;letter-spacing:.04em}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar{position:fixed;left:0;right:0;bottom:0;height:var(--nav-h);z-index:70;background:rgba(255,253,248,.97);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 clamp(8px,1.6vw,18px);box-shadow:0 -10px 30px -24px rgba(40,26,16,.5)}
+.nbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:800;color:var(--ink);transition:background .15s,border-color .15s,opacity .15s;white-space:nowrap}
+.nbtn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.nbtn svg{width:14px;height:14px;flex:none}
+.nbtn[disabled]{opacity:.38;cursor:default}
+.nbtn.primary{background:var(--brown-800);border-color:var(--brown-800);color:#fbf2e3}
+.nbtn.primary:hover{background:var(--brown-700);border-color:var(--brown-700);color:#fff6e6}
+.counter{display:flex;align-items:baseline;gap:4px;min-width:74px;justify-content:center;font-variant-numeric:tabular-nums;font-weight:800;color:var(--muted);font-size:.86rem}
+.counter b{font-size:1.1rem;font-weight:900;color:var(--accent-deep)}
+.nav-spacer{flex:1;max-width:26px}
+
+/* ============================================
+   OVERVIEW (목차 드로어)
+   ============================================ */
+.ov{position:fixed;inset:0;z-index:90;background:rgba(36,21,9,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,32px)}
+.ov[hidden]{display:none}
+.ov-panel{width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--bg);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.12)}
+.ov-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--brown-800);color:#fbf2e3}
+.ov-head p{font-size:.95rem;font-weight:900;letter-spacing:-.01em}
+.ov-head p span{font-weight:800;color:#e9b56f;font-size:.72em;letter-spacing:.12em;margin-left:8px}
+.ov-close{font-size:.78rem;font-weight:800;color:#fbf2e3;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:5px 12px}
+.ov-close:hover{background:rgba(255,255,255,.12)}
+.ov-list{overflow-y:auto;padding:10px 12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ov-list li{min-width:0}
+.ov-list button{display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.ov-list button:hover{background:var(--surface);border-color:var(--line)}
+.ov-list button.cur{background:var(--accent-soft);border-color:#efcfad}
+.ov-list .on{font-size:.74rem;font-weight:900;color:var(--accent-deep);font-variant-numeric:tabular-nums;flex:none;width:1.7em}
+.ov-list .ot{font-size:.8rem;font-weight:800;color:var(--ink);line-height:1.35;min-width:0}
+.ov-list .op{font-size:.62rem;font-weight:800;color:var(--muted);margin-left:auto;flex:none;white-space:nowrap}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 14px);transform:translateX(-50%) translateY(8px);z-index:95;background:var(--brown-800);color:#fbf2e3;font-size:.78rem;font-weight:700;padding:8px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;max-width:92vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* desktop: content-sized blocks, vertically centered body (no half-empty cards) */
+@media (min-width:760px){
+  .stats6,.agenda,.g04,.g05,.g06,.vmap,.g08,.pgrid,.strat,.twocards,.g12,.g13,.g14,.g15,.days,.g18,.calwrap,.vs{flex:none}
+  .s-body{justify-content:center}
+}
+
+/* ============================================
+   MOBILE  (<= 759px)
+   ============================================ */
+@media (max-width:759px){
+  :root{--top-h:44px;--nav-h:58px}
+  .brand{font-size:.8rem}
+  .brand .b-full{display:none}
+  .brand .b-short{display:inline}
+  .top-actions .tbtn[data-overview]{display:none}
+  .tb-label{display:none}
+  .top-actions .tbtn{padding:6px 8px}
+  .stage{padding:0;align-items:stretch}
+  .slide{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .slide .inner{font-size:13.6px;padding:12px 14px 9px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .s-head{margin-bottom:.55em}
+  .s-head h2{font-size:1.5em}
+  .s-lead{font-size:.84em}
+  .s-foot{font-size:.6em;padding-top:.45em;margin-top:.7em}
+  .s-body{gap:.5em}
+  .g2,.g3,.g4,.g5,.g04,.g05,.g06,.g08,.g12,.g13,.g14,.g18,.pgrid,.strat,.twocards,.vmap,.agenda,.stats6,.g15{grid-template-columns:1fr}
+  .stats6{grid-template-rows:none}
+  .agenda{grid-template-rows:none}
+  .g15{grid-template-rows:none}
+  .aitem ul{display:grid;grid-template-columns:1fr 1fr;font-size:.66em}
+  .aitem li button{padding:.24em .45em}
+  .card{padding:.55em .65em}
+  .g06 .card{padding:.5em .6em}
+  .g06 .bars{gap:.13em}
+  .g06 .quote{line-height:1.36}
+  .g06 .quote{font-size:.6em;padding:.36em .5em}
+  .g06 .ct{font-size:.68em;margin-bottom:.28em}
+  .g06 .vnote,.g06 .negline{font-size:.58em}
+  .g06 .kpi b{font-size:.98em}
+  .kpis{gap:.3em}
+  .kpi{padding:.3em .4em .32em}
+  .tcard{padding:.55em .65em}
+  .tcard .msg{font-size:.62em}
+  .s-head h2{font-size:1.42em}
+  .s-lead{font-size:.82em}
+  .s-kick{font-size:.62em}
+  .vs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vmap .core{min-height:auto}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .days{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .areacards{grid-template-columns:1fr 1fr}
+  .chk{grid-template-columns:1fr}
+  .chkitem{grid-template-columns:1.5em minmax(0,1fr)}
+  .calwrap{flex:none;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+  .cal{display:grid;grid-template-columns:42px repeat(5,150px);grid-template-rows:auto auto auto auto auto;min-width:792px;height:auto;gap:5px;padding:6px;font-size:13px}
+  .cal .ch{display:block;font-size:.62em;padding:2px 4px}
+  .cal .wk{padding:5px 5px}
+  .cal .wk b{font-size:.72em}
+  .cal .wk span{font-size:.56em}
+  .cal .wk em{font-size:.56em}
+  .cal .cell{font-size:.68em;padding:5px 6px}
+  .cal .cell::before{content:attr(data-d);display:inline-block;font-weight:900;color:var(--accent-deep);margin-right:.4em}
+  .cal-hint{display:block;margin-top:2px}
+  .quoterow{flex-direction:column}
+  .slide.cover .inner{padding:22px 18px 16px}
+  .cv-top h1{font-size:2.5em}
+  .cv-desc{font-size:.86em;max-width:none}
+  .cv-stats{position:static;margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);grid-template-columns:1fr 1fr;gap:10px}
+  .cv-stats b{font-size:1.5em}
+  .cover-art{width:58%;right:0;top:0;opacity:.3}
+  .cv-parts{grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:14px}
+  .cv-parts span{font-size:.78em}
+  .navbar{gap:5px}
+  .nbtn{padding:6px 10px;font-size:.72rem}
+  .nbtn .n-label{display:none}
+  .nbtn.primary .n-label{display:inline}
+  .ov-list{grid-template-columns:1fr}
+  .phone{max-height:none}
+  .strat,.twocards,.acol,.area{min-height:auto}
+  .s-body{flex:none}
+  .slide .inner{justify-content:flex-start}
+  .s-foot{margin-top:auto}
+  .negline{margin-top:.4em}
+  .stat .n{font-size:1.8em}
+  .bar{font-size:.72em}
+  .tbl{font-size:.72em}
+}
+
+/* ============================================
+   PRINT — A4 landscape, 1 slide = 1 page
+   ============================================ */
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{height:auto;background:#fff}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  .topbar,.navbar,.progress,.ov,.toast{display:none !important}
+  .stage{position:static;display:block;padding:0;height:auto;overflow:visible;background:#fff}
+  .slide{display:block !important;position:relative;width:297mm;height:208mm;aspect-ratio:auto;border-radius:0;box-shadow:none;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid;margin:0}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .slide .inner{position:absolute;inset:0;overflow:hidden}
+}
+</style>
+</head>
+<body class="is-first">
+
+<div class="progress" aria-hidden="true"><span id="pbar"></span></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11h18a9 9 0 0 1-18 0Z" fill="currentColor"/><path d="M7.5 8c1-1.4 1-2.8 0-4.2M12 8c1-1.4 1-2.8 0-4.2M16.5 8c1-1.4 1-2.8 0-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span class="b-full">히노야마 · 네이버 플레이스 3개월 리뷰 분석<span class="b-long"><i>|</i>온마클컴퍼니</span></span><span class="b-short">히노야마 리뷰 분석</span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" type="button" data-overview>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="tb-label">목차</span>
+    </button>
+    <button class="tbtn" type="button" data-print>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg><span class="tb-label">인쇄 · PDF</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-live="polite">
+
+<!-- ============================== 01 · 표지 ============================== -->
+<article class="slide cover active" id="s01" data-part="표지" data-title="히노야마 — 네이버 플레이스 3개월 리뷰 분석 &amp; 2027 대응 전략">
+  <svg class="cover-art" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#f0c07a" stroke-width="4" stroke-linecap="round">
+      <path d="M52 176c40-30 90-20 120 10s80 40 120 10 70-22 92-2"/>
+      <path d="M64 202c40-30 90-20 120 10s80 40 120 10 58-18 70-6"/>
+      <path d="M78 228c40-30 90-20 120 10s80 40 120 10 46-14 56-8"/>
+      <path d="M36 252h348a174 174 0 0 1-174 140A174 174 0 0 1 36 252z" fill="rgba(240,192,122,.10)"/>
+      <path d="M98 252a112 112 0 0 0 224 0"/>
+      <path d="M172 158V74M212 158V60M252 158V84"/>
+      <path d="M150 300h120" opacity=".6"/>
+    </g>
+  </svg>
+  <div class="inner">
+    <div class="cv-top">
+      <p class="cv-kicker"><span class="cv-pill">강의 교안</span>ONMACLE CLASS · 2026-12-23</p>
+      <h1>히노야마<span>네이버 플레이스 3개월 리뷰 분석 &amp; 2027 대응 전략</span></h1>
+      <p class="cv-desc">양천구 목동, 1992년부터 이어온 자가제면 우동집. 최근 3개월 방문자 리뷰 170건 · 블로그 리뷰 25건 실측을 바탕으로 핵심 가치, 페르소나 3트랙, 2027년 변화 대응, 1월 실행 계획까지 한 장씩 정리합니다.</p>
+      <ul class="cv-meta">
+        <li>자료 기준일 2026-12-23</li>
+        <li>온마클컴퍼니</li>
+        <li>서울 양천구 목동서로 349 센트럴프라자 119호</li>
+      </ul>
+      <div class="cv-parts">
+        <div><b>PART 1</b><span>현황 · 리뷰 분석</span></div>
+        <div><b>PART 2</b><span>상권 · 페르소나</span></div>
+        <div><b>PART 3</b><span>2027 변화 대응</span></div>
+        <div><b>PART 4</b><span>온마클 1월 제안</span></div>
+      </div>
+    </div>
+    <div class="cv-stats">
+      <div><b>170</b><span>최근 3개월 방문자 리뷰</span></div>
+      <div><b>4.94</b><span>최근 3개월 별점 (170건)</span></div>
+      <div><b>38%</b><span>‘납작우동’ 언급률</span></div>
+      <div><b>34%</b><span>아이 동반 비율</span></div>
+    </div>
+    <footer class="s-foot dark"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 02 · 목차 ============================== -->
+<article class="slide" id="s02" data-part="목차" data-title="목차 (AGENDA)">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">AGENDA</span> 오늘의 목차</p>
+      <h2>4개 파트, 한 장씩 따라오시면 됩니다</h2>
+      <p class="s-lead">파트를 누르면 해당 장으로 바로 이동합니다. 좌우 화살표 · 스페이스바 · 스와이프로도 넘길 수 있습니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="agenda">
+        <div class="aitem">
+          <div class="atop"><span class="ano">PART 1</span><h3>현황 · 리뷰 분석</h3><span class="apg">03 – 07</span></div>
+          <p class="adesc">30초 요약 → ‘수요일 휴무’ 발견 → 3개월 리뷰 추이 · 키워드 · 핵심 가치</p>
+          <ul>
+            <li><button type="button" data-goto="3"><b>03</b>30초 요약</button></li>
+            <li><button type="button" data-goto="4"><b>04</b>‘수요일 휴무’는 옛 정보</button></li>
+            <li><button type="button" data-goto="5"><b>05</b>3개월 리뷰 추이</button></li>
+            <li><button type="button" data-goto="6"><b>06</b>키워드 &amp; 방문 맥락</button></li>
+            <li><button type="button" data-goto="7"><b>07</b>핵심 가치 2 + 서브 1</button></li>
+          </ul>
+        </div>
+        <div class="aitem">
+          <div class="atop"><span class="ano">PART 2</span><h3>상권 · 페르소나</h3><span class="apg">08 – 12</span></div>
+          <p class="adesc">상권·입지 → 세 트랙 페르소나 → 트랙별 어필 전략 → 공통 1페이지 정비</p>
+          <ul>
+            <li><button type="button" data-goto="8"><b>08</b>상권 · 입지</button></li>
+            <li><button type="button" data-goto="9"><b>09</b>타깃 페르소나 3트랙</button></li>
+            <li><button type="button" data-goto="10"><b>10</b>어필 전략 ① 평일 점심</button></li>
+            <li><button type="button" data-goto="11"><b>11</b>어필 전략 ② 저녁 · 주말</button></li>
+            <li><button type="button" data-goto="12"><b>12</b>공통 정비 5가지</button></li>
+          </ul>
+        </div>
+        <div class="aitem">
+          <div class="atop"><span class="ano">PART 3</span><h3>2027 변화 대응</h3><span class="apg">13 – 14</span></div>
+          <p class="adesc">2026년 이미 바뀐 것 [사실]과 2027 [보도]·[전망] → 지금 당장 6 · 2027 준비 5</p>
+          <ul>
+            <li><button type="button" data-goto="13"><b>13</b>2026 [사실] · 2027 [보도]·[전망]</button></li>
+            <li><button type="button" data-goto="14"><b>14</b>지금 당장 6 · 2027 준비 5</button></li>
+          </ul>
+        </div>
+        <div class="aitem">
+          <div class="atop"><span class="ano">PART 4</span><h3>온마클 1월 제안</h3><span class="apg">15 – 18</span></div>
+          <p class="adesc">4대 영역 → 주 5일 리포트 리듬 · 도입 4단계 → 1월 1~4주차 캘린더 → 상담 체크리스트</p>
+          <ul>
+            <li><button type="button" data-goto="15"><b>15</b>월 구독 4대 영역</button></li>
+            <li><button type="button" data-goto="16"><b>16</b>주 5일 리포트 리듬 · 도입 4단계</button></li>
+            <li><button type="button" data-goto="17"><b>17</b>1월 착수 캘린더</button></li>
+            <li><button type="button" data-goto="18"><b>18</b>상담 체크리스트 · Q&amp;A</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 03 · 30초 요약 ============================== -->
+<article class="slide" id="s03" data-part="PART 1 · 현황 · 리뷰 분석" data-title="30초 요약 — 숫자 6개">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 1</span> 현황 · 리뷰 분석</p>
+      <h2>30초 요약 — 숫자 6개로 먼저 봅니다</h2>
+      <p class="s-lead">최근 3개월(2026-09-23 ~ 12-23, 92일) 방문자 리뷰 <b>170건</b>과 블로그 리뷰 <b>25건</b>을 직접 수집·분석한 결과입니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="stats6">
+        <div class="stat">
+          <div class="n">170<small>건</small></div>
+          <p class="l">최근 3개월 방문자 리뷰</p>
+          <p class="s">9월 10 · 10월 47 · 11월 72 · 12월 41(23일까지) · 일평균 1.85건 → 월 45~70건대</p>
+        </div>
+        <div class="stat gold">
+          <div class="n">25<small>건</small></div>
+          <p class="l">최근 3개월 블로그 리뷰</p>
+          <p class="s">9월 1 · 10월 5 · 11월 11 · 12월 8 → 월 5~11건</p>
+        </div>
+        <div class="stat green">
+          <div class="n">4.94<small>/ 5</small></div>
+          <p class="l">최근 3개월 방문자 리뷰 별점 (170건)</p>
+          <p class="s">5점 163 · 4.5점 1 · 4점 5 · 1점 1 / 누적 별점 4.64 · 방문자 리뷰 2,608</p>
+        </div>
+        <div class="stat">
+          <div class="n">38<small>%</small></div>
+          <p class="l">‘납작(우동)’ 언급 — 방문 이유 1번</p>
+          <p class="s">170건 중 65건 · 특별한 메뉴가 있어요 99건(58%) · 쫄깃 16%</p>
+        </div>
+        <div class="stat">
+          <div class="n">34<small>%</small></div>
+          <p class="l">아이 동반 (58건)</p>
+          <p class="s">연인·배우자 36% · 부모님 11% · 친절 39% · 불만은 응대 소음 2건뿐</p>
+        </div>
+        <div class="stat">
+          <div class="n">76<small>%</small></div>
+          <p class="l">대기 없이 바로 입장 (129건)</p>
+          <p class="s">예약 후 이용 11% · 재방문 2회 이상 16% · 낮 시간대 68%</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="cnum">1순위 액션</span>
+        <p>구글맵·카카오맵의 <b>‘수요일 휴무’ 삭제</b> — 네이버는 매일 영업, 최근 3개월 수요일 방문 리뷰 <b>23건</b></p>
+        <span class="cside">→ 04장에서 자세히</span>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 04 · 수요일 휴무 ============================== -->
+<article class="slide" id="s04" data-part="PART 1 · 현황 · 리뷰 분석" data-title="먼저 확인할 것 — ‘수요일 휴무’는 옛 정보">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 1</span> 현황 · 리뷰 분석 · 먼저 확인할 것</p>
+      <h2>“수요일 휴무”는 옛 정보입니다</h2>
+      <p class="s-lead">네이버는 맞고, <b>외부 지도 채널이 틀린 상태</b>. AI 검색은 여러 채널의 정보를 함께 읽으므로 지금 바로 정비할 1순위입니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="g04">
+        <div class="card">
+          <h3 class="ct">채널별 표시 상태 <em>2026-12-23 조회</em></h3>
+          <div class="chlist">
+            <div class="chrow ok">
+              <span class="chname">네이버 플레이스</span>
+              <span class="chstat">매일 11:30~21:00 · 휴무 표기 없음<small>오늘(12-23, 수) 13:13 “영업 중 · 14:20 라스트오더” · 브레이크 15:00~17:00</small></span>
+            </div>
+            <div class="chrow bad">
+              <span class="chname">구글맵</span>
+              <span class="chstat">“수요일: 휴무일”<small>오늘 13:3x 조회 시 “영업 중 아님”</small></span>
+            </div>
+            <div class="chrow bad">
+              <span class="chname">카카오맵</span>
+              <span class="chstat">수요일 휴무 (캐시) · 평점 4.1 (516)<small>네이버 별점 4.64(방문자 2,608)와 차이 — 채널 간 평점 편차</small></span>
+            </div>
+          </div>
+          <div class="kwchips" style="margin-top:.55em">
+            <span class="kw">구글 비즈니스 프로필</span><span class="kw">카카오맵</span><span class="kw">티맵</span><span class="kw">네이버 홈페이지(modoo)</span>
+          </div>
+          <p class="vnote" style="margin-top:.45em">→ 네이버는 맞고 <b>외부 채널이 틀림.</b> 위 4곳에서 ‘수요일 휴무’를 지우고 영업시간 11:30~21:00 · 브레이크 15~17 · 라스트오더 14:20/20:20을 같은 값으로 맞춥니다.</p>
+        </div>
+        <div class="card vcard">
+          <h3 class="ct">요일별 방문자 리뷰 <em>최근 3개월 170건</em></h3>
+          <div class="vbars">
+            <div class="vbar"><span class="vv">31</span><div class="vtrack"><i class="vfill" style="height:100%"></i></div><span class="vl">토</span></div>
+            <div class="vbar"><span class="vv">29</span><div class="vtrack"><i class="vfill" style="height:94%"></i></div><span class="vl">화</span></div>
+            <div class="vbar"><span class="vv">28</span><div class="vtrack"><i class="vfill" style="height:90%"></i></div><span class="vl">일</span></div>
+            <div class="vbar"><span class="vv">26</span><div class="vtrack"><i class="vfill" style="height:84%"></i></div><span class="vl">월</span></div>
+            <div class="vbar hot"><span class="vv">23</span><div class="vtrack"><i class="vfill" style="height:74%"></i></div><span class="vl">수</span></div>
+            <div class="vbar"><span class="vv">17</span><div class="vtrack"><i class="vfill" style="height:55%"></i></div><span class="vl">금</span></div>
+            <div class="vbar"><span class="vv">16</span><div class="vtrack"><i class="vfill" style="height:52%"></i></div><span class="vl">목</span></div>
+          </div>
+          <p class="vnote"><b>수요일 방문 리뷰 23건</b> — 수요일 영업 중으로 봐야 합니다. 주말 59건(35%) / 평일 111건(65%)</p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="cnum">메뉴 변경</span>
+        <p>붓가케우동 <b>12,900원 → 13,900원</b> (플레이스 등록 메뉴, 2026-12-23 기준) — 외부 채널 메뉴·가격도 같은 값으로 맞춰야 합니다</p>
+        <span class="cside">영업시간 11:30~21:00<br>LO 14:20 / 20:20</span>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 05 · 월별 리뷰 추이 ============================== -->
+<article class="slide" id="s05" data-part="PART 1 · 현황 · 리뷰 분석" data-title="3개월 리뷰 추이 — 방문자 리뷰 vs 블로그 리뷰">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 1</span> 현황 · 리뷰 분석</p>
+      <h2>3개월 리뷰 추이 — 방문자 리뷰는 월 45~70건대</h2>
+      <p class="s-lead">최근 3개월 방문자 리뷰 <b>170건</b>(일평균 1.85건) · 블로그 리뷰 <b>25건</b>. 11월 72건이 3개월 중 최고입니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="g05">
+        <div class="card">
+          <h3 class="ct">월별 리뷰 수 <em>2026-09-23 ~ 12-23 (92일)</em></h3>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>월</th><th>방문자 리뷰</th><th class="num">일평균</th><th>블로그 리뷰</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mo">9월<small>9/23~9/30, 8일</small></td>
+                  <td><div class="cellbar"><i style="width:14%"></i><b class="num">10</b></div></td>
+                  <td class="num">1.3건</td>
+                  <td><div class="cellbar gold"><i style="width:9%"></i><b class="num">1</b></div></td>
+                  <td>9/6~9/22 기간에 30건(1.8건/일) 추가 확인</td>
+                </tr>
+                <tr>
+                  <td class="mo">10월</td>
+                  <td><div class="cellbar"><i style="width:65%"></i><b class="num">47</b></div></td>
+                  <td class="num">1.5건</td>
+                  <td><div class="cellbar gold"><i style="width:45%"></i><b class="num">5</b></div></td>
+                  <td>10/26·27 몰림</td>
+                </tr>
+                <tr>
+                  <td class="mo">11월</td>
+                  <td><div class="cellbar"><i style="width:100%"></i><b class="num">72</b></div></td>
+                  <td class="num">2.4건</td>
+                  <td><div class="cellbar gold"><i style="width:100%"></i><b class="num">11</b></div></td>
+                  <td>3개월 중 최고</td>
+                </tr>
+                <tr>
+                  <td class="mo">12월<small>~12/23, 23일</small></td>
+                  <td><div class="cellbar"><i style="width:57%"></i><b class="num">41</b></div></td>
+                  <td class="num">1.8건</td>
+                  <td><div class="cellbar gold"><i style="width:73%"></i><b class="num">8</b></div></td>
+                  <td>12/17·12/20·12/23 등</td>
+                </tr>
+                <tr class="sum">
+                  <td>합계 (92일)</td>
+                  <td><b class="num">170</b></td>
+                  <td class="num">1.85건</td>
+                  <td><b class="num">25</b></td>
+                  <td>방문자 월 45~70건대 · 블로그 월 5~11건</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vnote">11월이 72건으로 튀는 이유는 확인되지 않음(방학·방송 효과 여부는 미확인). 12월은 남은 8일로 월 50건 내외가 될 전망<span class="tg est">[추정]</span> · 블로그 리뷰 제목에는 ‘목동/양천구청 + 우동 + 납작우동’이 가장 많이 붙고, 오픈런 후기 · 아이와 방문 · 가족 외식 · 주차·메뉴 정리 · 영수증 리뷰 이벤트 주제가 이어집니다.</p>
+        </div>
+        <div class="card">
+          <h3 class="ct">별점 <em>최근 3개월 170건</em></h3>
+          <div class="scorebox">
+            <div class="big">4.94<small>/ 5</small></div>
+            <div class="stackbar" aria-hidden="true"><i class="s5" style="width:95.9%"></i><i class="s4" style="width:3.5%"></i><i class="s1" style="width:.6%"></i></div>
+            <p class="sbnote"><b>5점 163</b> · 4.5점 1 · 4점 5 · 1점 1</p>
+            <p class="sbnote">낮은 점수 6건: 사장님 응대 2건(1점 11/29 · 4점 12/5) · 대기 1건(12/2) · “납작우동을 먹어봐야 진가”(12/14) · 단평(12/18) · 4.5점(11/8)</p>
+            <p class="sbnote" style="margin-top:.3em;padding-top:.35em;border-top:1px solid var(--line-2)"><b>누적</b> 별점 4.64(평점 1,073건 / 935명) · 방문자 리뷰 2,608 · 블로그 리뷰 1,000(표시 상한) · 리뷰 3,607 · 블루리본 서베이 서울 2027 배지</p>
+            <p class="sbnote">누적 4.64는 과거 저점 리뷰가 포함된 값 — 최근 3개월은 4.94입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 06 · 키워드 & 맥락 ============================== -->
+<article class="slide" id="s06" data-part="PART 1 · 현황 · 리뷰 분석" data-title="리뷰 키워드 &amp; 방문 맥락">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 1</span> 현황 · 리뷰 분석</p>
+      <h2>리뷰가 말한 것 — 키워드 &amp; 방문 맥락</h2>
+      <p class="s-lead">170건 본문에서 가장 많이 나온 단어는 <b>‘납작(우동)’ 65건(38%)</b>, 그다음이 ‘쫄깃’ 16%입니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="g06">
+        <div class="card">
+          <h3 class="ct">자주 나오는 표현 <em>본문 170건</em></h3>
+          <div class="bars">
+            <div class="bar"><span class="bl">납작(우동)</span><span class="bt"><i class="bf" style="width:100%"></i></span><span class="bv">65 · 38%</span></div>
+            <div class="bar"><span class="bl">쫄깃</span><span class="bt"><i class="bf" style="width:43%"></i></span><span class="bv">28 · 16%</span></div>
+            <div class="bar"><span class="bl">돈까스·돈가스</span><span class="bt"><i class="bf" style="width:34%"></i></span><span class="bv">22 · 13%</span></div>
+            <div class="bar"><span class="bl">아이</span><span class="bt"><i class="bf" style="width:32%"></i></span><span class="bv">21 · 12%</span></div>
+            <div class="bar"><span class="bl">친절</span><span class="bt"><i class="bf" style="width:29%"></i></span><span class="bv">19 · 11%</span></div>
+            <div class="bar"><span class="bl">튀김</span><span class="bt"><i class="bf" style="width:28%"></i></span><span class="bv">18 · 11%</span></div>
+            <div class="bar"><span class="bl">면발</span><span class="bt"><i class="bf" style="width:23%"></i></span><span class="bv">15 · 9%</span></div>
+            <div class="bar"><span class="bl">웨이팅·대기</span><span class="bt"><i class="bf" style="width:17%"></i></span><span class="bv">11 · 6%</span></div>
+            <div class="bar"><span class="bl">붓가케</span><span class="bt"><i class="bf" style="width:15%"></i></span><span class="bv">10 · 6%</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="ct">플레이스 집계 태그 <em>170건이 고른 태그</em></h3>
+          <div class="bars">
+            <div class="bar green"><span class="bl">음식이 맛있어요</span><span class="bt"><i class="bf" style="width:100%"></i></span><span class="bv">167 · 98%</span></div>
+            <div class="bar green"><span class="bl">특별한 메뉴</span><span class="bt"><i class="bf" style="width:59%"></i></span><span class="bv">99 · 58%</span></div>
+            <div class="bar green"><span class="bl">재료가 신선해요</span><span class="bt"><i class="bf" style="width:53%"></i></span><span class="bv">88 · 52%</span></div>
+            <div class="bar green"><span class="bl">친절해요</span><span class="bt"><i class="bf" style="width:40%"></i></span><span class="bv">66 · 39%</span></div>
+            <div class="bar gold"><span class="bl">양이 많아요</span><span class="bt"><i class="bf" style="width:19%"></i></span><span class="bv">31</span></div>
+            <div class="bar gold"><span class="bl">매장이 청결해요</span><span class="bt"><i class="bf" style="width:19%"></i></span><span class="bv">31</span></div>
+          </div>
+          <p class="vnote" style="margin-top:.5em">누적(플레이스 표시): 음식이 맛있어요 1,717 · 특별한 메뉴 955 · 재료가 신선 654 · 친절 633 · 양이 많아요 321 (총 1,993회 / 1,741명 참여) · 누적 메뉴 키워드 1위 우동 916</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column">
+          <h3 class="ct">리뷰 원문 <em>닉네임 · 날짜 그대로</em></h3>
+          <div class="quotes">
+            <div class="quote">“양천구를 대표하는 우동 맛집입니다. 특히 이렇게 넓고 납작한 면은 이곳이 아니면 좀처럼 맛보기 힘든 귀한 국수입니다.”<cite>12-13 · All리버</cite></div>
+            <div class="quote">“납작 우동이 시그니처 메뉴라고 해서 주문했는데 면발이 쫄깃해서 좋고 … 먹는 방법도 친절하게 설명해주셔서”<cite>12-22 · 브루니이</cite></div>
+            <div class="quote">“메뉴 하나하나가 맛있고, 키즈 메뉴도 구성이 알찹니다. 센트럴 프라자 학원 라이딩 후 외식하기 최적의 장소입니다”<cite>12-13 · cao****</cite></div>
+          </div>
+          <p class="negline">부정 리뷰는 최근 3개월 170건 중 <b>명확한 불만 1건(1점)</b>뿐 — 매장 안 응대 소음 2건(11-29 · 12-5). 5점 리뷰 속 ‘납작우동 품절’ 아쉬움 4건은 방문 전 안내로 줄일 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>68%</b><span>낮 시간대 (115건)</span></div>
+        <div class="kpi"><b>32%</b><span>저녁 (55건)</span></div>
+        <div class="kpi"><b>65%</b><span>평일 (111건)</span></div>
+        <div class="kpi"><b>35%</b><span>주말 (59건)</span></div>
+        <div class="kpi"><b>76%</b><span>바로 입장 (129건)</span></div>
+        <div class="kpi"><b>11%</b><span>예약 후 이용 (18건)</span></div>
+        <div class="kpi"><b>16%</b><span>재방문 (27명)</span></div>
+        <div class="kpi"><b>34%</b><span>아이 동반 (58건)</span></div>
+      </div>
+      <p class="vnote">동반: 연인·배우자 36% · 부모님 11% · 혼자 8% / 목적: 일상 66 · 데이트 34 · 친목 28 · 가족모임 24 · 나들이 10 / 예약 18건은 점심에 몰림<span class="tg est">[추정]</span> · 저녁 55건 중 아이 24건 → 저녁은 가족 단위가 핵심 / 대기 경험 38건(22%)</p>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 07 · 소구점 → 핵심 가치 ============================== -->
+<article class="slide" id="s07" data-part="PART 1 · 현황 · 리뷰 분석" data-title="소구점 5개 → 핵심 가치 2 + 서브 1">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 1</span> 현황 · 리뷰 분석</p>
+      <h2>소구점 5개 → 핵심 가치 2 + 서브 1</h2>
+      <p class="s-lead">리뷰 근거에서 나온 후보 5개를 묶어, <b>① 납작우동 → ② 온 가족 한 상 → (서브) 친절한 동네 노포</b>로 정리했습니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="vs">
+        <div class="v"><span>V1</span><b>34년 자가제면 수타우동</b><i>“아소산 시절부터” · 1992년부터 · 쫄깃 28 · 면발 15 · 블루리본 서울 2027</i></div>
+        <div class="v"><span>V2</span><b>하루 20그릇 한정 ‘납작우동’</b><i>납작 65(38%) · 특별한 메뉴 99(58%) · 오픈런·한정 8건 · 품절 아쉬움 4건</i></div>
+        <div class="v"><span>V3</span><b>세대가 함께하는 한 상</b><i>아이 58(34%) · 연인·배우자 62(36%) · 부모님 19(11%) · 가족모임 24건</i></div>
+        <div class="v"><span>V4</span><b>정갈한 구성</b><i>튀김 18 · 유부초밥 9 · 정식 12 · 카라미 6 · 재료 신선 88(52%)</i></div>
+        <div class="v"><span>V5</span><b>친절하고 빠른 동네 노포</b><i>친절 66(39%) · 본문 19건 · 바로 입장 76% · 재방문 27명(16%)</i></div>
+      </div>
+      <div class="vmap">
+        <div class="core">
+          <p class="ctag">핵심 가치 1 ← V1 + V2</p>
+          <h3>34년 자가제면, 하루 20그릇 납작우동</h3>
+          <p class="why">근거: 납작 38% + 쫄깃·면발·생면 28건 · ‘특별한 메뉴가 있어요’ 58% → 히노야마에서만 얻을 수 있는 가치라 가격 저항을 정당화합니다.</p>
+          <p class="exec"><b>실행</b>한정 수량(오전 10·오후 10) · 예약 방법 · 먹는 방법(첫 입은 그대로, 다음은 쯔유에)을 플레이스 소식·사진·예약 안내에 고정</p>
+          <p>“1992년부터 34년, 직접 뽑은 면. 하루 20그릇뿐인 납작우동.”</p>
+        </div>
+        <div class="core">
+          <p class="ctag">핵심 가치 2 ← V3 + V4</p>
+          <h3>아이와 온 가족이 편하게 먹는 정갈한 우동 한 상</h3>
+          <p class="why">근거: 아이 34% · 연인·배우자 36% · 부모님 11% — 동반 수요의 폭이 가장 넓고, 평일 점심·저녁·주말 세 트랙을 하나로 묶는 가치. ‘재료가 신선해요’ 52%.</p>
+          <p class="exec"><b>실행</b>키즈 메뉴·유부초밥·계란찜·정식 구성 사진, 가족 단위 좌석·주차 안내, “학원 라이딩 후 외식”과 “양천공원 산책 후” 실제 동선</p>
+          <p>“아이가 먹을 수 있는 메뉴가 있고, 부모님 모시고 와도 좋은 한 상.”</p>
+        </div>
+        <div class="core sub">
+          <p class="ctag">서브 가치 ← V5</p>
+          <h3>친절한 응대와 빠른 회전의 동네 노포</h3>
+          <p class="why">친절 39% · 본문 19건 · 바로 입장 76%</p>
+          <p class="exec"><b>실행</b>친절 응대 한 줄을 리뷰 키워드로(친절해요) · 단골 재방문 쿠폰 · 현장에서 먹는 방법 설명</p>
+          <p>주 메시지를 받쳐 주는 신뢰 요소 — 소개글·리뷰 답글·현장 안내(먹는 방법 설명)에 씁니다.</p>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 08 · 상권·입지 ============================== -->
+<article class="slide" id="s08" data-part="PART 2 · 상권 · 페르소나" data-title="상권 · 입지 — 역보다 관공서 · 학원 · 아파트 배후">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 2</span> 상권 · 페르소나</p>
+      <h2>역보다 관공서 · 학원 · 아파트 배후</h2>
+      <p class="s-lead">양천구청역 도보 13분(0.8km) · 목동역 18분(1.1km) — <b>차·도보·관공서·아파트 배후가 중심</b>입니다. (지도 실측 2026-12-23, 카카오맵 기준)</p>
+    </header>
+    <div class="s-body">
+      <div class="g08">
+        <div class="card">
+          <h3 class="ct">도보 거리 <em>목동서로 349 센트럴프라자 119호, 1층</em></h3>
+          <div class="bars">
+            <div class="bar dist near"><span class="bl">양천경찰서</span><span class="bt"><i class="bf" style="width:7%"></i></span><span class="bv">0.1km · 2분</span></div>
+            <div class="bar dist near"><span class="bl">양천구청</span><span class="bt"><i class="bf" style="width:20%"></i></span><span class="bv">0.3km · 5분</span></div>
+            <div class="bar dist near"><span class="bl">목동 9단지</span><span class="bt"><i class="bf" style="width:27%"></i></span><span class="bv">0.4km · 7분</span></div>
+            <div class="bar dist near"><span class="bl">양천공원</span><span class="bt"><i class="bf" style="width:47%"></i></span><span class="bv">0.7km · 12분</span></div>
+            <div class="bar dist"><span class="bl">양천구청역</span><span class="bt"><i class="bf" style="width:53%"></i></span><span class="bv">0.8km · 13분</span></div>
+            <div class="bar dist far"><span class="bl">목동역 (5호선)</span><span class="bt"><i class="bf" style="width:73%"></i></span><span class="bv">1.1km · 18분</span></div>
+            <div class="bar dist far"><span class="bl">오목교역 (5호선)</span><span class="bt"><i class="bf" style="width:100%"></i></span><span class="bv">1.5km · 25분</span></div>
+          </div>
+          <p class="vnote">주차: 건물 지하주차장 이용 · “주차하기 편해요” 태그 8 · 다만 “주차장이 너무 깊어서 당황스러울 수 있어요”(블로그 후기) → <b>진입 안내가 필요</b></p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.5em;min-height:0">
+          <div class="areacards">
+            <div class="areacard"><b>관공서 · 도보 2~5분</b><span>양천구청 · 양천경찰서 → 공무원 · 관공서 방문 민원의 점심 수요</span></div>
+            <div class="areacard"><b>학원가 · 같은 건물</b><span>센트럴프라자 학원 밀집(CMS목동센트럴영재교육센터 4층 등) → 학원 라이딩·하원 후 외식 수요</span></div>
+            <div class="areacard"><b>아파트 배후 · 0.4km</b><span>목동신시가지 9단지 → 저녁·주말 가족 수요</span></div>
+            <div class="areacard"><b>산책 동선 · 0.7km</b><span>양천공원 → “양천공원 오면 꼭 들리는 곳” (10-31)</span></div>
+          </div>
+          <div class="quoterow">
+            <div class="quote">“센트럴 프라자 학원 라이딩 후 외식하기 최적의 장소”<cite>12-13 · cao****</cite></div>
+            <div class="quote">“양천구청 여권만들고 나서 저녁먹으러”<cite>11-24</cite></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="cnum">한 줄</span>
+        <p>유일한 차별점은 <b>‘납작우동 20그릇 한정’</b> — 리뷰에서 가장 많이 나오는 단어. 역 접근성보다 <b>차 · 도보 · 관공서 · 아파트 배후</b>가 중심이라 페르소나를 짜는 기준이 됩니다.</p>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 09 · 페르소나 3트랙 ============================== -->
+<article class="slide" id="s09" data-part="PART 2 · 상권 · 페르소나" data-title="타깃 페르소나 3트랙 — 평일 점심 · 평일 저녁 · 주말">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 2</span> 상권 · 페르소나</p>
+      <h2>타깃 페르소나 3트랙</h2>
+      <p class="s-lead">수치는 최근 3개월 방문자 리뷰 170건의 방문 태그, 예산은 플레이스 등록 메뉴(2026-12-23) 기준입니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="pgrid">
+        <div class="pcard p1">
+          <div class="ph"><span class="day">평일 점심</span><b>김서연 · 36세</b><small>“오늘 점심, 납작 먹고 가자”</small></div>
+          <dl>
+            <dt>직업</dt><dd>양천구청·공공기관 인근 사무직(행정·계약직)</dd>
+            <dt>거주</dt><dd>직장: 양천구청 인근 도보 5분권 · 거주: 신정동·신월동<span class="tg est">[추정]</span></dd>
+            <dt>상황</dt><dd><b>평일 11:30~13:30</b>. 오전 업무 끝나고 동료와, 가끔 혼자. 12시 넘으면 대기</dd>
+            <dt>동반</dt><dd>동료·지인, 친구, 혼자 또는 남편·연인 · 목적: 일상</dd>
+            <dt>예산</dt><dd><b>1인 11,000~17,000원</b> (사누끼 10,900 · 붓가케 13,900 · 정식 15,900~16,900 · 납작우동 한상 18,900)</dd>
+            <dt>기준</dt><dd>① 도보 5분 ② 빨리·줄 없이(바로 입장 76%) ③ 납작우동 오늘 남았나 ④ 정식 구성</dd>
+            <dt>채널</dt><dd>네이버 지도·플레이스(“양천구청 점심”, “목동 우동”) · 회사 메신저 단톡 · 인스타그램 저장</dd>
+          </dl>
+        </div>
+        <div class="pcard p2">
+          <div class="ph"><span class="day">평일 저녁</span><b>박준호 · 43세</b><small>“퇴근 후 아이와 한 그릇”</small></div>
+          <dl>
+            <dt>직업</dt><dd>회사원(IT·사무직)</dd>
+            <dt>거주</dt><dd>목동신시가지 9단지 도보 7분권 · 직장: 영등포·강남<span class="tg est">[추정]</span></dd>
+            <dt>상황</dt><dd><b>퇴근 후 17:30~19:30</b>. 브레이크(15~17시) 끝나고 아이·배우자와. 20:20 라스트오더를 넘기면 못 먹음</dd>
+            <dt>동반</dt><dd>아이(34%)·배우자(36%) — 2~3인 가족 · 저녁 55건 중 아이 24건</dd>
+            <dt>예산</dt><dd><b>가족 2~3인 40,000~55,000원</b> (납작우동 한상 18,900 + 정식 15,900 + 우동 10,900 = 45,700)</dd>
+            <dt>기준</dt><dd>① 도보·주차(건물 지하) ② 아이가 먹을 메뉴(키즈·유부초밥·계란찜) ③ 20:20 이전 ④ 납작우동 예약</dd>
+            <dt>채널</dt><dd>네이버 플레이스(영업시간·메뉴·주차) · 카카오맵 · 아파트 단톡·맘카페 · 인스타그램</dd>
+          </dl>
+        </div>
+        <div class="pcard p3">
+          <div class="ph"><span class="day">주말</span><b>이은지 · 37세</b><small>“양천공원 산책하고 온 가족”</small></div>
+          <dl>
+            <dt>직업</dt><dd>회사원(재택·유연근무)</dd>
+            <dt>거주</dt><dd>목동·신정동 또는 차로 10~20분(강서·영등포)</dd>
+            <dt>상황</dt><dd><b>토·일 11:30~14:00</b> (주말 리뷰 59건, 35%). 늦으면 30분 대기(30분 이내 7건). 양천공원 산책·구청 나들이 후</dd>
+            <dt>동반</dt><dd>아이(34%) + 배우자, 가끔 부모님(11%) · 목적: 나들이·가족모임·데이트</dd>
+            <dt>예산</dt><dd><b>2인 35,000~45,000원 · 3~4인 50,000~70,000원</b></dd>
+            <dt>기준</dt><dd>① 주말 대기(30분 이내) ② 아이·부모님 편의 ③ 주차 ④ 납작우동 20그릇 ⑤ 정갈한 한 상 사진</dd>
+            <dt>채널</dt><dd>인스타그램·스레드(사진 저장) · 네이버 블로그 검색(후기·주차) · 네이버 지도 · 가족 단톡</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 10 · 어필 전략 ① 평일 점심 ============================== -->
+<article class="slide" id="s10" data-part="PART 2 · 상권 · 페르소나" data-title="어필 전략 ① 평일 점심 — 양천구청 도보 5분, 11:30 오픈">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 2</span> 상권 · 페르소나 · 어필 전략 ①</p>
+      <h2>평일 점심 — “양천구청 도보 5분, 11:30 오픈”</h2>
+      <p class="s-lead">낮 시간대 <b>68%</b> · 예약 후 이용 18건이 점심에 몰림<span class="tg est">[추정]</span> — 점심 슬롯과 ‘오늘 남았나’를 먼저 보여 줍니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="strat">
+        <div class="card" style="display:flex;flex-direction:column">
+          <h4>메시지 · 카피 방향</h4>
+          <div class="msglist">
+            <p class="msg">“양천구청 도보 5분. 11:30에 문 열면, 납작우동 20그릇.”</p>
+            <p class="msg">“오늘 점심, 줄 없이 바로 들어오세요. (평소 바로 입장 76%)”</p>
+            <p class="msg">“점심엔 정식 15,900원. 우동·튀김·유부초밥까지 한 상.”</p>
+          </div>
+          <p class="vnote" style="margin-top:auto;padding-top:.5em;border-top:1px solid var(--line-2)">이 트랙의 근거 — 목적 ‘일상’ 66건의 주요층 · 1인 예산 11,000~17,000원 · 직장에서 도보 5분권 · “양천구청 점심”·“목동 우동” 검색</p>
+        </div>
+        <div class="card">
+          <h4>채널 · 키워드</h4>
+          <div class="stack">
+            <div class="kwchips">
+              <span class="kw">양천구청 점심</span><span class="kw">양천구청 맛집</span><span class="kw">목동 점심</span><span class="kw">목동 우동</span><span class="kw">양천구청역 우동</span><span class="kw">목동 사누끼우동</span>
+            </div>
+            <p class="kwline"><b>소식</b> “11:30 오픈, 납작우동 오전 10그릇” · “점심 라스트오더 14:20”</p>
+            <p class="kwline"><b>예약</b> 점심 시간대 예약 오픈 (예약 후 이용 18건이 점심에 몰림)</p>
+            <p class="kwline"><b>검색광고</b> 11:00~13:30 시간대 · 점심 키워드만</p>
+            <p class="kwline"><b>리뷰</b> “직원분이 먹는 법을 알려 줬어요” · “납작우동 한상” 키워드 유도</p>
+          </div>
+        </div>
+        <div class="card">
+          <h4>실행 액션</h4>
+          <ol class="acts">
+            <li><span>플레이스 <b>예약 가능 시간</b>에 11:30~13:30 슬롯 정비</span></li>
+            <li><span>소식 1건: “평일 11:30 오픈 — 납작우동 20그릇, 예약은 여기서”</span></li>
+            <li><span>사진: 점심 정식 세트(튀김+유부초밥) 1장을 대표 사진 후보로</span></li>
+            <li><span>점심 시간대만 켜는 광고그룹(양천구청 점심 · 목동 우동 · 양천구청 맛집)</span></li>
+            <li><span>웨이팅 안내: “평일 12시 이전 바로 입장” 문구</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 11 · 어필 전략 ② 저녁·주말 ============================== -->
+<article class="slide" id="s11" data-part="PART 2 · 상권 · 페르소나" data-title="어필 전략 ② 평일 저녁 · 주말">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 2</span> 상권 · 페르소나 · 어필 전략 ②</p>
+      <h2>평일 저녁 · 주말 — 가족이 중심입니다</h2>
+      <p class="s-lead">저녁 55건 중 아이 24건 · 주말 리뷰 59건(35%) — <b>주차·키즈 메뉴·예약</b>이 세일즈 포인트입니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="twocards">
+        <div class="tcard eve">
+          <div class="th"><span class="day">평일 저녁</span><h3>“퇴근 후 아이와, 주차하고 한 그릇”</h3></div>
+          <div class="msglist">
+            <p class="msg">“퇴근 후 17시부터. 아이와 함께 먹는 납작우동.”</p>
+            <p class="msg">“건물 지하주차장 무료 — 차로 와도 편한 목동 우동.”</p>
+            <p class="msg">“20:20 라스트오더. 저녁 가족 한 상은 이 시간 안에.”</p>
+          </div>
+          <div class="sec">
+            <p>키워드 · 채널</p>
+            <div class="kwchips">
+              <span class="kw">목동 우동</span><span class="kw">목동 저녁</span><span class="kw">목동 가족 식사</span><span class="kw">목동 아이랑</span><span class="kw">목동 주차 우동</span><span class="kw">목동 주차되는 맛집</span>
+            </div>
+            <p class="kwline" style="margin-top:.3em">소식: “17:00 저녁 오픈 · 20:20 라스트오더” · “키즈 메뉴 · 유부초밥” / 예약: 17:00~19:00 슬롯 / 인스타·블로그: “목동 아이랑 우동” 후기·릴스</p>
+          </div>
+          <div class="sec">
+            <p>실행 액션</p>
+            <ol class="acts">
+              <li><span>플레이스 <b>편의정보 “주차”</b>에 “건물 지하주차장, 무료” 문구 보강 (지하가 깊다는 한 줄 안내)</span></li>
+              <li><span>메뉴판에 <b>키즈 메뉴·유부초밥</b>을 따로 노출</span></li>
+              <li><span>소식: “17시 저녁 오픈, 라스트오더 20:20, 주차는 건물 지하”</span></li>
+              <li><span>저녁 시간대(17:00~20:00) 광고그룹 세팅 · 리뷰 키워드 “아이와 가기 좋아요”·“가족모임 하기 좋아요”</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tcard wk">
+          <div class="th"><span class="day">주말</span><h3>“양천공원 산책 후 온 가족 한 상”</h3></div>
+          <div class="msglist">
+            <p class="msg">“주말엔 양천공원 산책 후. 온 가족 우동 한 상.”</p>
+            <p class="msg">“주말 11:30 오픈 — 대기는 30분 안에. 납작우동은 예약부터.”</p>
+            <p class="msg">“부모님 모시고 온 목동 34년 우동집.”</p>
+          </div>
+          <div class="sec">
+            <p>키워드 · 채널</p>
+            <div class="kwchips">
+              <span class="kw">양천구 맛집</span><span class="kw">양천구청 맛집</span><span class="kw">목동 맛집</span><span class="kw">목동 주말</span><span class="kw">양천공원 맛집</span><span class="kw">목동 부모님 식사</span>
+            </div>
+            <p class="kwline" style="margin-top:.3em">소식: “주말 오픈·대기 안내” · “납작우동 주말 예약” / 예약: 주말 11:30~14:00 오픈 / 인스타·스레드: 납작우동 클로즈업·릴스 · “양천공원 산책 코스” / 블로그: 주말 후기 (블로그 리뷰 25건/3개월 → 주 1회 발행)</p>
+          </div>
+          <div class="sec">
+            <p>실행 액션</p>
+            <ol class="acts">
+              <li><span>주말 예약 슬롯 오픈 + 대기 안내 문구(테이블링 / 현장)</span></li>
+              <li><span>소식: “주말 11:30 오픈. 납작우동 20그릇, 예약하면 기다림 없이.”</span></li>
+              <li><span>인스타 릴스 1개(납작우동 면발 + 쯔유 클로즈업) · 블로그 후기 1편(실측 정보만: 영업시간·주차·메뉴·한정)</span></li>
+              <li><span>“부모님·가족모임” 리뷰 키워드 유도</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 12 · 공통 정비 ============================== -->
+<article class="slide" id="s12" data-part="PART 2 · 상권 · 페르소나" data-title="공통 정비 — 플레이스 1페이지에서 바로 보여 줄 것 5가지">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 2</span> 상권 · 페르소나 · 세 트랙 공통</p>
+      <h2>플레이스 1페이지에서 바로 보여 줄 것 5가지</h2>
+      <p class="s-lead">세 트랙 모두, 손님이 <b>첫 화면</b>에서 “납작우동 · 가족 · 주차”를 바로 보게 만듭니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="g12">
+        <div class="plist">
+          <div class="pitem"><span class="pn">1</span><div><b>대표 사진 1~3 — 납작우동 클로즈업 → 한 상 전경 → 아이·정식</b><span>납작 38% 언급. 최근 1년 방문자 사진을 AI가 선별합니다.</span></div></div>
+          <div class="pitem"><span class="pn">2</span><div><b>소개글 첫 줄</b><span>“1992년부터 34년, 직접 뽑은 면. 하루 20그릇 납작우동.”</span></div></div>
+          <div class="pitem"><span class="pn">3</span><div><b>소식 고정 3줄</b><span>영업시간(매일 11:30~21:00, 브레이크 15~17, LO 14:20/20:20) · 납작우동 한정·예약 · 주차</span></div></div>
+          <div class="pitem"><span class="pn">4</span><div><b>영업정보 정합성</b><span>구글맵·카카오맵의 “수요일 휴무” 삭제 — 채널마다 같은 영업시간·라스트오더로</span></div></div>
+          <div class="pitem"><span class="pn">5</span><div><b>예약</b><span>네이버 예약 시간·인원 슬롯 정비 → 플레이스 에이전트 예약 연결</span></div></div>
+        </div>
+        <div class="phone" aria-label="플레이스 1페이지 구성 예시">
+          <div class="ptop"><span>플레이스</span><i></i><i style="max-width:22%"></i></div>
+          <div class="pname">히노야마 <em>블루리본 서울 2027</em></div>
+          <div class="pblock photos"><span><span class="bno">1</span>대표 사진 1~3 · 납작우동 클로즈업 → 한 상 전경 → 아이·정식</span></div>
+          <div class="pblock"><span class="bno">2</span>1992년부터 34년, 직접 뽑은 면. 하루 20그릇 납작우동.</div>
+          <div class="pblock"><span class="bno">3</span>소식 · 매일 11:30~21:00 (브레이크 15~17, LO 14:20/20:20) · 납작우동 한정·예약 · 주차</div>
+          <div class="pblock"><span class="bno">4</span>영업정보 — 수요일 휴무 삭제 · 채널 간 같은 값</div>
+          <div class="pblock"><span class="bno">5</span>예약 — 네이버 예약 슬롯 → 플레이스 에이전트 연결</div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 13 · 2026 / 2027 변화 ============================== -->
+<article class="slide" id="s13" data-part="PART 3 · 2027 변화 대응" data-title="2026년 이미 바뀐 것 [사실] · 2027 [보도] / [전망]">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 3</span> 2027 변화 대응</p>
+      <h2>AI가 읽는 가게 — 2026년 이미 바뀐 것, 2027년</h2>
+      <p class="s-lead">2026-12-23 기준 확인 가능한 <span class="tg fact">[사실]</span> 네이버 공식 발표·보도, <span class="tg rep">[보도]</span> 언론 보도, <span class="tg out">[전망]</span> 해석을 구분해 적었습니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="g13">
+        <div class="card">
+          <h3 class="ct">2026년 이미 바뀐 것 <span class="tg fact">[사실]</span></h3>
+          <div class="tl">
+            <div class="tlrow"><span class="d">04-27 → 06-26</span><span class="t"><b>AI탭 정식 출시</b> (그린닷 → AI탭) — 대화형 검색·장소 탐색·지도·실시간 예약 연결, 베타 2개월 누적 400만 사용자 → “양천구청 근처 아이랑 갈 우동집”처럼 문장으로 묻는다</span></div>
+            <div class="tlrow"><span class="d">06-15</span><span class="t"><b>플레이스 화면 개편</b> — 업종별 사진 AI 선별(최근 1년 방문자 리뷰), 예약·전화·문의 버튼 한 줄 (순위 로직 변경은 아님)</span></div>
+            <div class="tlrow"><span class="d">07-09</span><span class="t"><b>평균 별점 공개 재개</b> — 4.64(방문자 2,608)가 그대로 힘</span></div>
+            <div class="tlrow"><span class="d">07-21</span><span class="t">AI 브리핑에 광고(ADVoost) 노출 — AI 요약 문단이 새 첫 화면</span></div>
+            <div class="tlrow"><span class="d">09-17</span><span class="t"><b>플레이스 에이전트 출시</b> — 답변 근거 4가지(플레이스 정보·방문자 리뷰·블로그 후기·예약 가능 여부), 문장 속 조건(날짜·시간·인원)으로 예약 신청 가능 (만 14세 이상)</span></div>
+            <div class="tlrow"><span class="d">11-05</span><span class="t">플레이스 광고 노출 확대 테스트(모바일 6→9개) — 광고 자리 증가 = 노출 경쟁</span></div>
+            <div class="tlrow"><span class="d">11-12</span><span class="t">AI 브리핑 하단 질문창 자동 적용 — 이어 묻는 질문(멀티턴) 증가</span></div>
+            <div class="tlrow"><span class="d">12-10</span><span class="t">Npay 플레이스 상품권 노출 · 추천 질문 3개 — 추천 질문 문장을 미리 준비</span></div>
+            <div class="tlrow"><span class="d">12-14 → 01-25</span><span class="t">AI탭 쇼핑 광고 테스트 — 광고가 AI탭으로 확장</span></div>
+            <div class="tlrow"><span class="d">12-16</span><span class="t"><b>버드(Bird)</b> 출시 — 사장님용 AI 도구</span></div>
+            <div class="tlrow minor"><span class="d">2차 안내 기준</span><span class="t">스마트플레이스 기본정보 수정 주 5회 제한 · AI 브리핑 미노출 설정 1일 반영 — 공식 도움말 인용 기준, 직접 확인 필요</span></div>
+          </div>
+        </div>
+        <div class="sidebox">
+          <div class="card">
+            <h3 class="ct">2027년 <span class="tg rep">[보도]</span> <span class="tg out">[전망]</span></h3>
+            <div class="kwline">[보도] <b>통합 에이전트</b> 2027년 상반기 전망 (전자신문 2026-11-04)</div>
+            <div class="kwline" style="margin-top:.3em">[보도] <b>거래 성과 기반 과금</b> 2027년 상반기 추진 (CEO스코어데일리 2026-12-17)</div>
+            <div class="kwline" style="margin-top:.3em">[전망] AI탭 광고 정식 도입 시점은 미정 · AI 브리핑 40% 목표 · 부동산·건강·호텔·항공권으로 확장</div>
+            <div class="kwline" style="margin-top:.3em">[전망] 과금이 ‘거래 성과 기반’으로 가면 노출 수가 아니라 <b>예약·방문으로 이어지는 행동 데이터</b>가 중요</div>
+          </div>
+          <div class="card">
+            <h3 class="ct">AI가 읽는 4가지 <em>플레이스 에이전트 답변 근거</em></h3>
+            <div class="read4"><span>플레이스 정보</span><span>방문자 리뷰</span><span>블로그 후기</span><span>예약 가능 여부</span></div>
+          </div>
+          <div class="bigquote">“검색창 대신 대화, 지도가 예약까지 대신 걸어 줍니다.”<small>[전망] AI가 후보를 고르고, 그 근거로 플레이스 정보·방문자 리뷰·블로그 후기·예약 가능 여부를 읽습니다.</small></div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 14 · 2027 대응 ============================== -->
+<article class="slide" id="s14" data-part="PART 3 · 2027 변화 대응" data-title="히노야마 2027 대응 — 지금 당장 6 · 2027 준비 5">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 3</span> 2027 변화 대응</p>
+      <h2>히노야마 2027 대응 — 지금 당장 6 · 2027 준비 5</h2>
+      <p class="s-lead">유리: 방문자 리뷰 2,608 · 별점 4.64 · 3개월 170건 · 백년가게·블루리본 서울 2027 · “아소산 시절부터” 팬 리뷰 → AI가 쓸 자료가 이미 많습니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="g14">
+        <div class="acol now">
+          <h3>지금 당장 <small>2026-12 ~ 2027-01</small></h3>
+          <ol class="nlist">
+            <li><span><b>영업정보 정합성 (1순위)</b> — 구글맵·카카오맵·티맵·홈페이지(modoo)에서 ‘수요일 휴무’ 삭제, 영업시간·LO 통일 (수요일 리뷰 23건 = 실제 영업)</span></li>
+            <li><span><b>메뉴·가격 최신화</b> — 붓가케우동 13,900원 반영 확인 · 납작우동 “하루 20그릇(오전 10·오후 10)”·예약 방법을 메뉴 설명에 · 대표 메뉴 3개만</span></li>
+            <li><span><b>사진</b> — 대표 사진 1~3을 납작우동 클로즈업 / 한 상 전경 / 아이·정식으로 교체 (최근 1년 방문자 사진 AI 선별) · 영수증 리뷰 이벤트 유지</span></li>
+            <li><span><b>소식</b> — 주 1회: 계절 메뉴(카라미우동) · 한정·품절 안내 · 브레이크·LO · 추천 질문 3개(“양천구청 우동”, “목동 납작우동”)에 맞춘 소식</span></li>
+            <li><span><b>예약</b> — 네이버 예약 유지·시간대 슬롯 정비. 플레이스 에이전트는 <b>네이버 예약 이용 업체만</b> 예약 신청이 이어집니다</span></li>
+            <li><span><b>최신 리뷰</b> — 최근 3개월 170건의 최신성이 AI 근거 · 사장님 답글 꾸준히 · 응대 소음 2건(11-29·12-5) 재발 방지 한 줄 · “납작우동·아이와·친절” 키워드 유도</span></li>
+          </ol>
+        </div>
+        <div class="acol next">
+          <h3>2027 준비 <small>한 달에 한 번 점검</small></h3>
+          <ol class="nlist">
+            <li><span><b>AI가 읽는 가게 정보 정합성</b> — 상호·주소·영업시간·메뉴·가격·주차·예약·편의 8개 항목을 네이버·카카오·구글·티맵·홈페이지에 같은 값으로 · 분기 1회 점검표</span></li>
+            <li><span><b>질문형 검색 대응</b> — FAQ형 소식: “아이와 갈 수 있나요?”, “주차 되나요?”, “납작우동 예약 되나요?”, “브레이크 타임 있나요?” · 후기에 목동·양천구청·양천공원·아이·주차 단어</span></li>
+            <li><span><b>예약·응대 자동화</b> — 예약 자동 확정 안내 · “납작우동은 예약 손님 우선” 안내 · 대기 안내 · 매장 응대 소음 리스크 관리</span></li>
+            <li><span><b>데이터 루프</b> — 월 1회: 방문자 리뷰 수·별점·키워드 상위·메뉴 언급·대기·예약 비율 (기준선 9월 10 / 10월 47 / 11월 72 / 12월 41)</span></li>
+            <li><span><b>AI 도구(버드 등)</b> — 소식 초안·리뷰 요약·질문 대응 초안을 AI로 만들어 검수 후 발행 (34년 데이터가 이미 있어 요약할 재료가 풍부)</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="leadchips">
+        <span>리스크 ① 외부 채널 영업정보 불일치</span>
+        <span class="risk">② 최신성 — 납작우동 품절 등 방문 전 정보 부재</span>
+        <span class="risk">③ 응대 소음 2건</span>
+        <span class="risk">④ 예약 슬롯이 AI 예약 연결을 막으면 기회 손실</span>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 15 · 4대 영역 ============================== -->
+<article class="slide" id="s15" data-part="PART 4 · 온마클 1월 제안" data-title="온마클컴퍼니 월 구독 제안 — 4대 영역">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 4</span> 온마클 1월 제안</p>
+      <h2>온마클컴퍼니 월 구독 제안 — 4대 영역</h2>
+      <p class="s-lead">「월 구독 플레이스 대행」의 4대 영역을 <b>히노야마 상권·리뷰 근거</b>에 맞춰 적용합니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="g15">
+        <div class="area">
+          <div class="ah"><span class="no">01</span><h3>상권·키워드 실측 &amp; 플레이스 최적화</h3></div>
+          <p class="what">핵심 키워드의 실제 플레이스 순위 정기 실측 · 메뉴·편의정보·예약 정리 · 소식·쿠폰 운영 · 경쟁점과 비교해 빈틈 보완</p>
+          <p class="apply"><b>히노야마 적용</b> — 목동우동·양천구청맛집·양천구맛집·목동점심 순위 실측, 영업정보(‘수요일 휴무’ 정비)·메뉴 가격·사진·예약·소식 정리</p>
+        </div>
+        <div class="area">
+          <div class="ah"><span class="no">02</span><h3>네이버 검색광고 정밀 입찰 관리</h3></div>
+          <p class="what">목표 순위를 지키는 선에서 입찰가 지속 조정(과입찰 줄이기) · 16자 소재 A/B 테스트 · 제외 키워드 · 시간대·예산 점검</p>
+          <p class="apply"><b>히노야마 적용</b> — 현재 광고 운영 여부 확인 후(미확인) 평일 점심·저녁·주말 시간대 그룹 설계 · 목표: “목동 우동” 1페이지 안 유지</p>
+        </div>
+        <div class="area">
+          <div class="ah"><span class="no">03</span><h3>네이버 SEO 블로그 &amp; 콘텐츠 운영</h3></div>
+          <p class="what">매장·메뉴·상권의 실제 정보만 근거로 원고 작성 · 상권 키워드 + 방문 목적 키워드 설계 · 계절 메뉴·행사 축적 · 블로그 노출 흐름 주간 리포트</p>
+          <p class="apply"><b>히노야마 적용</b> — “양천구청 점심 우동”, “목동 아이랑 우동”, “납작우동 먹는 법” 주제 · 블로그 리뷰 3개월 25건 → 주 1회 발행으로 정기화</p>
+        </div>
+        <div class="area">
+          <div class="ah"><span class="no">04</span><h3>AI 데이터 기반 상시 모니터링 &amp; 리포팅</h3></div>
+          <p class="what">순위·광고 지표 상시 모니터링, 변동 감지 시 원인 파악·대응, 주 5일(월~금) 요일별 리포트, 다음 주 실행 제안</p>
+          <p class="apply"><b>히노야마 적용</b> — 매주 월~금 리포트. 리뷰 수·별점·키워드·순위·광고 지표를 한 화면에. 변동 알림</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span><b>원칙</b> 순위·매출을 보장하지 않습니다</span>
+        <span>월 구독료는 상담 후 <b>맞춤 견적</b></span>
+        <span>문의 창구는 <b>‘상담 신청’</b></span>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 16 · 주 5일 리포트 리듬 ============================== -->
+<article class="slide" id="s16" data-part="PART 4 · 온마클 1월 제안" data-title="주 5일(월~금) 리포트 리듬 &amp; 도입 4단계">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 4</span> 온마클 1월 제안</p>
+      <h2>주 5일(월~금) 리포트 리듬 &amp; 도입 4단계</h2>
+      <p class="s-lead">월요일은 순위·지표, 수요일은 검색광고, 목요일은 지도 채널 — <b>요일마다 같은 리듬</b>으로 보고합니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="days">
+        <div class="dayc mon">
+          <div class="dd"><b>월</b></div>
+          <h3>플레이스 순위·지표 보고</h3>
+          <p>주요 키워드 순위 흐름(목동우동·양천구청맛집·양천구맛집·목동점심) · 지난주 대비 변화 · 이번 주 첫 점검 사항<br><b>(1주차: ‘수요일 휴무’ 등 영업정보 수정 반영 확인 → 다음 주 월요일에 재확인)</b></p>
+        </div>
+        <div class="dayc">
+          <div class="dd"><b>화</b></div>
+          <h3>월별 이벤트 기획·실행 회고</h3>
+          <p>이번 달 이벤트(평일 점심·주말 가족·계절 카라미우동) 기획안·일정 · 지난 이벤트 회고 · 다음 실행안</p>
+        </div>
+        <div class="dayc">
+          <div class="dd"><b>수</b></div>
+          <h3>검색광고 주간 보고서</h3>
+          <p>집행 현황·예산 흐름 · 입찰가·소재 점검 · 조정 사항 · 다음 주 계획</p>
+        </div>
+        <div class="dayc">
+          <div class="dd"><b>목</b></div>
+          <h3>네이버 외 지도영역 채널 점검·개선</h3>
+          <p><b>카카오맵·구글맵·티맵</b> 매장 정보·영업시간·메뉴 최신화(수요일 휴무 삭제, 별점 편차 확인) · 개선 사항 공유</p>
+        </div>
+        <div class="dayc">
+          <div class="dd"><b>금</b></div>
+          <h3>블로그·플레이스 순위 보고</h3>
+          <p>이번 주 블로그 운영 현황 · 플레이스 순위 주간 점검 · 다음 주 운영 제안</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="sn">STEP 01</span><div><b>상담 신청 · 매장 현황 파악</b><span>상담 신청으로 매장 정보를 남기시면 현재 플레이스·광고 운영 상태 확인</span></div></div>
+        <div class="step"><span class="sn">STEP 02</span><div><b>상권·경쟁점 정밀 진단 · 전략 수립</b><span>주변 경쟁점·상권 키워드 노출을 실측해 우선순위·전략 설정</span></div></div>
+        <div class="step"><span class="sn">STEP 03</span><div><b>플레이스·광고 세팅 및 주간 운영 착수</b><span>기본 정보·광고 세팅 후 정해진 주간 리듬으로 운영</span></div></div>
+        <div class="step"><span class="sn">STEP 04</span><div><b>주 5일 정기 리포트 &amp; 성과 피드백</b><span>월~금 요일별 리포트, 사장님 피드백을 다음 주 운영에 반영</span></div></div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 17 · 1월 착수 캘린더 ============================== -->
+<article class="slide" id="s17" data-part="PART 4 · 온마클 1월 제안" data-title="히노야마 1월 착수 캘린더 (1~4주차)">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 4</span> 온마클 1월 제안</p>
+      <h2>히노야마 1월 착수 캘린더 — 1~4주차</h2>
+      <p class="s-lead">2027년 1월: 1/1(금)~1/3(일) 신정 연휴 — <b>1주차는 1/4(월)부터</b>. 사장님 확인이 필요한 사항은 매주 월요일 보고에 함께 올립니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="calwrap">
+      <div class="cal">
+        <div class="ch"><b>주차</b><span></span></div>
+        <div class="ch"><b>월</b>순위 · 지표</div>
+        <div class="ch"><b>화</b>이벤트</div>
+        <div class="ch"><b>수</b>검색광고</div>
+        <div class="ch"><b>목</b>지도영역 채널</div>
+        <div class="ch"><b>금</b>블로그 · 순위</div>
+
+        <div class="wk"><b>1주차</b><span>1/4~1/10</span><em>착수 · 진단</em></div>
+        <div class="cell" data-d="월"><b>계정·권한 정리.</b> 기준선 실측(목동우동·양천구청맛집·양천구맛집·목동점심·양천구청역 우동 등). 영업정보 이슈 리스트(수요일 휴무·가격·LO)</div>
+        <div class="cell" data-d="화">1월 이벤트 기획 — 겨울 <b>카라미우동</b> · 평일 점심 · 주말 가족</div>
+        <div class="cell" data-d="수">광고 운영 현황 점검 — 계정 유무·캠페인 구조·예산·키워드·소재 (상담 시 확인)</div>
+        <div class="cell hot" data-d="목"><b>구글맵·카카오맵·티맵 ‘수요일 휴무’ 삭제.</b> 영업시간 11:30~21:00 · 브레이크 15~17 · LO 14:20/20:20 통일</div>
+        <div class="cell" data-d="금">블로그 1월 주제·발행 계획. 기준선 리포트. 대표 사진 교체안 공유</div>
+
+        <div class="wk"><b>2주차</b><span>1/11~1/17</span><em>세팅</em></div>
+        <div class="cell" data-d="월"><b>네이버 영업정보 수정 반영 확인</b>·다음 주 재확인 예약. 순위 첫 변동 보고</div>
+        <div class="cell" data-d="화">이벤트 실행안 확정 (기간·문구·채널)</div>
+        <div class="cell" data-d="수">목표 키워드·시간대 그룹 세팅. <b>16자 소재 A/B 2안</b> 제시(컨펌 후 등록). 제외 키워드 정리</div>
+        <div class="cell" data-d="목">메뉴 가격·한정 안내·주차·예약 정보 2차 점검 (네이버 ↔ 카카오·구글 같은 값)</div>
+        <div class="cell" data-d="금">블로그 1편 (예: “양천구청 점심 우동 — 34년 자가제면 정보 정리”)</div>
+
+        <div class="wk"><b>3주차</b><span>1/18~1/24</span><em>운영 · 콘텐츠</em></div>
+        <div class="cell" data-d="월">주간 순위·지표 (리뷰 수·별점 포함)</div>
+        <div class="cell" data-d="화">1월 이벤트 실행 회고</div>
+        <div class="cell" data-d="수">광고 주간 보고 — 집행·입찰가·소재 반응</div>
+        <div class="cell" data-d="목">채널별 개선 사항 반영 확인 (사진·메뉴)</div>
+        <div class="cell" data-d="금">소식 1건(평일 점심/주말 예약). 인스타·릴스 소재 1건(납작우동 면발)</div>
+
+        <div class="wk"><b>4주차</b><span>1/25~1/31</span><em>월말 정리</em></div>
+        <div class="cell hot" data-d="월"><b>월간 리포트</b> — 방문자·블로그 리뷰 월별 수(기준선 9월 10·10월 47·11월 72·12월 41), 별점 4.64, 키워드·메뉴 언급, 순위</div>
+        <div class="cell" data-d="화">2월 이벤트 기획안 (계절 메뉴·예약 프로모션)</div>
+        <div class="cell" data-d="수">다음 달 예산·입찰 계획 제안</div>
+        <div class="cell" data-d="목">지도 채널 월간 정합성 점검표 (8항목)</div>
+        <div class="cell" data-d="금">다음 달 블로그 캘린더·순위 리포트·2월 운영 제안</div>
+      </div>
+      </div>
+      <p class="cal-hint">좌우로 밀어서 보세요 — 1주차 ~ 4주차</p>
+      <p class="cal-note"><b>실제 운영 사례</b> — 청화백돼지국밥·코코로반 성수점: 2026-12-13부터 피크 시간대(점심 11:30~14:00, 저녁 17:30~20:00) 10분 주기 자동 입찰·변화 감지 · 입찰가 인하·증액(「1·3·4 생존 입찰 공식」) · 소진 알림 · 16자 A/B 소재 · 제외 키워드 · 지도 채널 정합성 정비 · 주간 분석 보고 · 블로그 발행 지원 · 리뷰·키워드 점검 · 대시보드</p>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+<!-- ============================== 18 · 체크리스트 & 마무리 ============================== -->
+<article class="slide" id="s18" data-part="PART 4 · 온마클 1월 제안" data-title="다음 상담 확인 체크리스트 6 &amp; 마무리 (Q&amp;A)">
+  <div class="inner">
+    <header class="s-head">
+      <p class="s-kick"><span class="part">PART 4</span> 온마클 1월 제안 · 마무리</p>
+      <h2>다음 상담 때 꼭 확인할 것 6가지</h2>
+      <p class="s-lead">오늘 확인되면 1월 1주차 세팅이 바로 시작됩니다. <b>신뢰는 이미 쌓여 있고, 관리할 것은 최신성</b>입니다.</p>
+    </header>
+    <div class="s-body">
+      <div class="g18">
+        <div class="chk">
+          <div class="chkitem"><span class="cbox">1</span><div><b>수요일 영업 여부</b><span>실제 매주 영업인지(네이버 기준 매일 영업·최근 수요일 리뷰 23건) 확인 후, 외부 채널 영업시간 정정 권한·담당</span></div></div>
+          <div class="chkitem"><span class="cbox">2</span><div><b>네이버 검색광고 운영 여부·계정</b><span>현재 광고를 쓰고 있는지, 계정 접근 가능 여부</span></div></div>
+          <div class="chkitem"><span class="cbox">3</span><div><b>네이버 예약 슬롯 현황</b><span>점심·저녁·주말 예약 오픈 시간, 인원 제한, 예약 시 납작우동 안내</span></div></div>
+          <div class="chkitem"><span class="cbox">4</span><div><b>가격·메뉴 변동</b><span>붓가케우동 13,900원 등 최신 가격 확인, 키즈 메뉴 유무</span></div></div>
+          <div class="chkitem"><span class="cbox">5</span><div><b>사진·소식 권한</b><span>플레이스 사진 등록·소식 발행 권한(본인 / 대행)</span></div></div>
+          <div class="chkitem"><span class="cbox">6</span><div><b>응대 소음 개선 의지</b><span>11-29·12-5 리뷰에 대한 매장 차원의 한 줄 방지책</span></div></div>
+        </div>
+        <div class="closing">
+          <p class="qna">Q &amp; A</p>
+          <p class="cq">“신뢰는 이미 쌓여 있고,<br>관리할 것은 최신성입니다.”</p>
+          <p class="cq2">방문자 리뷰 2,608 · 별점 4.64 · 최근 3개월 170건 · 백년가게 · 블루리본 서울 2027.<br>AI가 읽는 영업정보·메뉴·사진·최신 리뷰·예약을 지금 정비합니다.</p>
+          <div class="cta">
+            <b>상담 신청</b>
+            <span>순위·매출을 보장하지 않습니다 · 월 구독료는 상담 후 맞춤 견적</span>
+            <span>온마클컴퍼니 · 자료 기준일 2026-12-23</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="s-foot"><span>히노야마 · 네이버 플레이스 3개월 리뷰 분석</span><span class="f-sep">|</span><span>온마클컴퍼니</span><span class="f-pg"></span></footer>
+  </div>
+</article>
+
+</main>
+
+<nav class="navbar" aria-label="슬라이드 조작">
+  <button class="nbtn" type="button" id="btnPrev" aria-label="이전 슬라이드">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg><span class="n-label">이전</span>
+  </button>
+  <div class="counter"><b id="curNo">01</b><span>/</span><span id="totNo">18</span></div>
+  <button class="nbtn primary" type="button" id="btnNext" aria-label="다음 슬라이드">
+    <span class="n-label">다음</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="nav-spacer"></span>
+  <button class="nbtn" type="button" data-overview aria-label="전체 목차 열기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="n-label">목차</span>
+  </button>
+  <button class="nbtn" type="button" id="btnFull" aria-label="가로 방향 전체보기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="n-label">가로 전체보기</span>
+  </button>
+</nav>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="전체 목차">
+  <div class="ov-panel">
+    <div class="ov-head">
+      <p>전체 목차 <span>AGENDA</span></p>
+      <button class="ov-close" type="button" id="ovClose">닫기</button>
+    </div>
+    <ol class="ov-list" id="ovList"></ol>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length;
+  var idx = 0;
+  var pbar = document.getElementById("pbar");
+  var curNo = document.getElementById("curNo");
+  var totNo = document.getElementById("totNo");
+  var ov = document.getElementById("ov");
+  var ovList = document.getElementById("ovList");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+  slides.forEach(function(s, i){
+    var pg = s.querySelector(".f-pg");
+    if(pg) pg.textContent = pad(i + 1) + " / " + pad(total);
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("data-goto", String(i + 1));
+    var on = document.createElement("span"); on.className = "on"; on.textContent = pad(i + 1);
+    var ot = document.createElement("span"); ot.className = "ot"; ot.textContent = s.getAttribute("data-title") || "";
+    var op = document.createElement("span"); op.className = "op"; op.textContent = (s.getAttribute("data-part") || "").split("·")[0].trim();
+    b.appendChild(on); b.appendChild(ot); b.appendChild(op);
+    li.appendChild(b);
+    ovList.appendChild(li);
+  });
+  totNo.textContent = pad(total);
+
+  function show(n){
+    n = parseInt(n, 10);
+    if(isNaN(n)) n = 0;
+    n = Math.max(0, Math.min(total - 1, n));
+    slides.forEach(function(s, i){ s.classList.toggle("active", i === n); });
+    idx = n;
+    var inner = slides[idx].querySelector(".inner");
+    if(inner) inner.scrollTop = 0;
+    curNo.textContent = pad(idx + 1);
+    pbar.style.width = ((idx + 1) / total * 100) + "%";
+    document.body.classList.toggle("is-first", idx === 0);
+    document.body.classList.toggle("is-last", idx === total - 1);
+    document.getElementById("btnPrev").disabled = (idx === 0);
+    document.getElementById("btnNext").disabled = (idx === total - 1);
+    var btns = ovList.querySelectorAll("button");
+    for(var i = 0; i < btns.length; i++) btns[i].classList.toggle("cur", i === idx);
+    try { history.replaceState(null, "", "#s" + pad(idx + 1)); } catch(e){}
+  }
+  function next(){ if(idx < total - 1) show(idx + 1); }
+  function prev(){ if(idx > 0) show(idx - 1); }
+
+  function openOv(){
+    ov.hidden = false;
+    var cur = ovList.querySelector("button.cur");
+    if(cur && cur.scrollIntoView) cur.scrollIntoView({block: "nearest"});
+    var closeBtn = document.getElementById("ovClose");
+    if(closeBtn) closeBtn.focus();
+  }
+  function closeOv(){ ov.hidden = true; }
+  function toggleOv(){ if(ov.hidden) openOv(); else closeOv(); }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  document.getElementById("btnPrev").addEventListener("click", prev);
+  document.getElementById("btnNext").addEventListener("click", next);
+  document.getElementById("ovClose").addEventListener("click", closeOv);
+  ov.addEventListener("click", function(e){ if(e.target === ov) closeOv(); });
+
+  document.addEventListener("click", function(e){
+    var g = e.target.closest ? e.target.closest("[data-goto]") : null;
+    if(g){ show(parseInt(g.getAttribute("data-goto"), 10) - 1); closeOv(); return; }
+    if(e.target.closest && e.target.closest("[data-overview]")){ toggleOv(); return; }
+    if(e.target.closest && e.target.closest("[data-print]")){ window.print(); return; }
+  });
+
+  function toggleFs(){
+    var el = document.documentElement;
+    if(!document.fullscreenElement){
+      if(!el.requestFullscreen){ toast("이 브라우저는 전체보기를 지원하지 않습니다. 가로로 돌려 보세요."); return; }
+      el.requestFullscreen().then(function(){
+        if(screen.orientation && screen.orientation.lock){
+          try { screen.orientation.lock("landscape").catch(function(){}); } catch(e){}
+        }
+      }).catch(function(){ toast("전체보기를 열 수 없습니다. 브라우저 메뉴의 전체 화면을 이용하세요."); });
+    } else {
+      if(document.exitFullscreen) document.exitFullscreen();
+    }
+  }
+  document.getElementById("btnFull").addEventListener("click", toggleFs);
+
+  document.addEventListener("keydown", function(e){
+    if(e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if(k === "Escape"){ if(!ov.hidden){ closeOv(); e.preventDefault(); } return; }
+    var inField = e.target && e.target.closest && e.target.closest("input,textarea,select");
+    if(inField) return;
+    if(k === " " && e.target && e.target.closest && e.target.closest("button,a")) return;
+    if(k === "ArrowRight" || k === " " || k === "Spacebar" || k === "PageDown"){ e.preventDefault(); if(ov.hidden) next(); }
+    else if(k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); if(ov.hidden) prev(); }
+    else if(k === "Home"){ e.preventDefault(); show(0); }
+    else if(k === "End"){ e.preventDefault(); show(total - 1); }
+    else if(k === "g" || k === "G" || k === "m" || k === "M"){ e.preventDefault(); toggleOv(); }
+    else if(k === "f" || k === "F"){ e.preventDefault(); toggleFs(); }
+  });
+
+  /* swipe */
+  var sx = 0, sy = 0, st = 0, tracking = false;
+  var stage = document.getElementById("stage");
+  stage.addEventListener("touchstart", function(e){
+    if(e.touches.length !== 1) return;
+    tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+  }, {passive: true});
+  stage.addEventListener("touchend", function(e){
+    if(!tracking) return; tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy, dt = Date.now() - st;
+    if(dt > 700) return;
+    if(Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.3){ if(dx < 0) next(); else prev(); }
+  }, {passive: true});
+
+  window.addEventListener("hashchange", function(){
+    var m = /^#s(\d+)/.exec(location.hash || "");
+    if(m) show(parseInt(m[1], 10) - 1);
+  });
+
+  var m0 = /^#s(\d+)/.exec(location.hash || "");
+  show(m0 ? parseInt(m0[1], 10) - 1 : 0);
+})();
+</script>
+</body>
+</html>
