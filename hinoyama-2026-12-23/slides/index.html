@@ -230,8 +230,9 @@ em{font-style:normal}
 .tbl tr.sum td{background:var(--accent-soft);font-weight:800;border-bottom:0}
 .tbl tr.sum td:first-child{border-radius:.4em 0 0 .4em}
 .tbl tr.sum td:last-child{border-radius:0 .4em .4em 0}
-.tbl .cellbar{display:flex;align-items:center;gap:.4em}
-.tbl .cellbar i{display:block;height:.72em;border-radius:99px;background:linear-gradient(90deg,var(--accent),#e0904a);flex:none;min-width:3px}
+.tbl .cellbar{display:flex;align-items:center;gap:.4em;min-width:0}
+.tbl .cellbar i{display:block;height:.72em;border-radius:99px;background:linear-gradient(90deg,var(--accent),#e0904a);flex:0 1 auto;max-width:calc(100% - 2.2em);min-width:3px}
+.tbl .cellbar b{flex:none;white-space:nowrap}
 .tbl .cellbar.gold i{background:linear-gradient(90deg,var(--gold),#d9b25e)}
 
 .scorebox{display:flex;flex-direction:column;gap:.35em}
