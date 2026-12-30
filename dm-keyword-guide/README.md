@@ -16,10 +16,11 @@
 
 1. **히어로** — “경쟁사 10곳 키워드, 그대로 베끼지 마세요” + 애니메이션 카운터(`23,190 → 82,930회 · 3.6배`) + 바로 시작하기 버튼
 2. **3단계 가이드** — 스크롤 연동 등장 애니메이션 (IntersectionObserver, `prefers-reduced-motion` 존중)
-3. **7칸 만능 프롬프트 빌더** — 업종 프리셋 4개, 빈칸 직접 수정 → 완성 프롬프트 실시간 반영, 원클릭 전체 복사 + 토스트
-4. **실측 비교** — 기존 5칸(23,190회) vs 추천 A안(82,930회), 칸별 교체 사유, 해돋이 시즌 분리 토글
-5. **5칸 조합 4원칙** — 아코디언 카드
-6. **하단 CTA** — DM·오픈채팅방 안내 / 실측 데이터 기반
+3. **5칸 황금 공식** — `업체명 + 업종 + 대표 키워드` 원칙, 업종 카테고리 중복어 제외, 채울 5칸 재료 5가지, 업종별 예시 표(음식점·카페·미용실), 병·의원 예외(건강보험심사평가원 ‘우리병원 검색 키워드’ 최대 30개), 주의 표현(공식 검수), 수정 경로
+4. **7칸 만능 프롬프트 빌더** — 바로 위에 **네이버 검색광고 API 연동 필수 안내 박스**. 업종 프리셋 4개, 빈칸 직접 수정 → 완성 프롬프트 실시간 반영, 원클릭 전체 복사 + 토스트
+5. **실측 비교** — 기존 5칸(23,190회) vs 추천 A안(82,930회), 칸별 교체 사유, 해돋이 시즌 분리 토글
+6. **5칸 황금 공식 4원칙** — 아코디언 카드
+7. **하단 CTA** — 오픈채팅방 입장 버튼(`https://open.kakao.com/o/gg2b9Pei`, 참여코드 1234), 스위치 클럽 1기 상세페이지 버튼(`https://onmacle.liveklass.com/classes/329036`), 실측 데이터 기반
 
 ## Microsoft Clarity 프로젝트 ID 붙이는 방법 (3줄)
 
@@ -49,11 +50,12 @@ https://bally0199-ux.github.io/-onmacle-brochure/dm-keyword-guide/
 
 - **기록 위치**: `clarity('event', 이름)` (Clarity 연결 시) + `window.__analyticsQueue` (로컬 큐, 브라우저 콘솔에서 확인 가능)
 - **이벤트 이름**
-  - `hero_start`, `step1_builder`, `step2_builder`, `step3_proof`
+  - `hero_start`, `step1_formula`, `step1_builder`, `step2_builder`, `step3_proof`
   - `preset_food`, `preset_cafe`, `preset_salon`, `preset_clinic`
   - `copy_prompt` (클릭), `copy_prompt_done` (복사 성공 시 · preset·length 포함)
   - `proof_view` (실측 비교 섹션 도달)
   - `season_toggle`, `principle_1` ~ `principle_4`
+  - `cta_openchat` (사장님 AI 레시피방 오픈채팅방), `cta_switchclub` (스위치 클럽 1기 상세)
   - `cta_builder`, `cta_top`
   - `scroll_25`, `scroll_50`, `scroll_75`, `scroll_100` (스크롤 깊이 도달 시 1회)
 - Clarity에서 직접 보는 것: 히트맵, 스크롤맵, 세션 리플레이(모바일 포함)
