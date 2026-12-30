@@ -306,6 +306,11 @@
     display: inline-flex; align-items: center; justify-content: center;
     background: var(--accent-soft); color: var(--accent-dark); font-size: 12.5px; font-weight: 800;
   }
+  .fopt {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    background: var(--bg-soft); border: 1px solid var(--line); color: var(--muted);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0;
+  }
   .fhint { display: block; margin: -2px 0 7px 32px; font-size: 13px; color: var(--muted); line-height: 1.5; }
   .finput {
     width: 100%; min-height: 50px; padding: 12px 14px;
@@ -710,6 +715,31 @@
   .fr-egs span b { color: #F3A57F; }
   .formula-rule .fr-foot { font-size: 13.5px; color: #B9B0A2; }
 
+  /* ---------- 전 업종 오류 방지 3규칙 ---------- */
+  .fix-card {
+    margin-top: 14px; padding: 20px 18px 16px; border-radius: var(--radius);
+    background: #FFF6EE; border: 2px solid var(--accent); box-shadow: 0 6px 20px rgba(217,119,87,.10);
+  }
+  .fix-badge {
+    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent); color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: .02em;
+  }
+  .fix-card h3 { margin: 9px 0 12px; font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.45; }
+  .fix-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: fix; }
+  .fix-list li {
+    position: relative; padding: 12px 14px 12px 46px; border-radius: 14px;
+    background: #FFFFFF; border: 1px solid var(--line);
+  }
+  .fix-list li::before {
+    counter-increment: fix; content: counter(fix);
+    position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent-dark); font-size: 12.5px; font-weight: 800;
+  }
+  .fix-list b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+  .fix-list span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+  .fix-list span em { font-style: normal; font-weight: 700; color: var(--accent-dark); }
+
   .formula-sub { margin: 30px 0 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
   .recipe-grid { display: grid; gap: 10px; }
   .recipe {
@@ -859,7 +889,7 @@
         <div class="step-body">
           <span class="step-tag">STEP 1</span>
           <h3>우리 가게 조건 7칸 채우기</h3>
-          <p>아래 <strong>7칸 만능 프롬프트 빌더</strong>에서 업종 프리셋을 누르거나, 빈칸 7개를 우리 가게로 직접 채우세요. 업종 · 지역·역·랜드마크 · 영업시간 · 메인 시간대 · 평일/주말 손님 차이 · 시즌·이벤트, 그리고 지금 걸려 있는 대표 키워드 5칸까지 적으면 됩니다.</p>
+          <p>아래 <strong>7칸 만능 프롬프트 빌더</strong>에서 업종 프리셋을 누르거나, 빈칸 7개를 우리 가게로 직접 채우세요. 맨 위 <strong>업체명(상호)</strong>는 선택 — 적어 두면 상호에 들어간 단어는 5칸에서 빠집니다. 업종 · 지역·역·랜드마크 · 영업시간 · 메인 시간대 · 평일/주말 손님 차이 · 시즌·이벤트, 그리고 지금 걸려 있는 대표 키워드 5칸까지 적으면 됩니다.</p>
           <button type="button" class="step-link" data-scroll="#builder" data-track="step1_builder">7칸 빌더로 이동 →</button>
           <button type="button" class="step-link" data-scroll="#formula" data-track="step1_formula">5칸 황금 공식 보기 →</button>
         </div>
@@ -958,7 +988,7 @@
     <div class="sec-head reveal">
       <span class="sec-kicker">INTERACTIVE BUILDER</span>
       <h2 id="builderTitle">7칸 만능 프롬프트 빌더</h2>
-      <p class="sec-desc">업종 프리셋을 누르면 빈칸이 자동으로 채워집니다. 내용을 고치면 아래 완성 프롬프트가 실시간으로 바뀌고, 복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
+      <p class="sec-desc">업종 프리셋을 누르면 빈칸이 자동으로 채워집니다. 맨 위 <strong>업체명(상호)</strong>는 선택이라 비워 두어도 되고, 적으면 상호에 들어간 단어를 5칸 중복에서 자동으로 빼 줍니다. 내용을 고치면 아래 완성 프롬프트가 실시간으로 바뀌고, 복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
     </div>
 
     <div class="reveal">
@@ -974,6 +1004,12 @@
     <div class="builder-grid">
       <div class="fields-card reveal">
         <div class="fields">
+
+          <div class="field">
+            <label class="flabel" for="f-name"><span class="fnum">＋</span>업체명(상호) <span class="fopt">선택</span></label>
+            <span class="fhint">상호에 들어간 단어(예: OO찜닭의 ‘찜닭’)를 5칸 중복으로 넣지 않게 뺍니다 · 비워 두어도 됩니다</span>
+            <input class="finput" type="text" id="f-name" data-field="name" placeholder="예: OO찜닭 대전탄방본점" autocomplete="off">
+          </div>
 
           <div class="field">
             <label class="flabel" for="f-industry"><span class="fnum">1</span>업종</label>
@@ -1055,13 +1091,33 @@
 
     <div class="formula-rule reveal">
       <span class="fr-tag">핵심 원칙</span>
-      <p>네이버 검색은 <b>업체명 + 업종 + 대표 키워드</b> 조합으로 노출됩니다.<br><b>업종 카테고리에서 이미 잡아 주는 단어</b>는 대표 키워드 5칸에 중복으로 넣지 마세요!</p>
+      <p>네이버 검색은 <b>업체명 + 업종 + 대표 키워드</b> 조합으로 노출됩니다.<br><b>업체명(상호)과 업종 카테고리에서 이미 잡아 주는 단어</b>는 대표 키워드 5칸에 중복으로 넣지 마세요!</p>
       <div class="fr-egs">
+        <span>OO찜닭의 <b>‘찜닭’</b></span>
         <span>육류·고기요리 고깃집의 <b>‘고깃집’</b></span>
         <span>카페의 <b>‘카페’</b></span>
         <span>미용실의 <b>‘미용실’</b></span>
       </div>
-      <p class="fr-foot">이 단어들은 업종 카테고리가 이미 잡아 줍니다. 5칸은 다른 재료로 채우세요.</p>
+      <p class="fr-foot">이 단어들은 업체명과 업종 카테고리가 이미 잡아 줍니다. 5칸은 다른 재료로 채우세요.</p>
+    </div>
+
+    <div class="fix-card reveal" aria-label="전 업종 오류 방지 3규칙">
+      <span class="fix-badge">전 업종 오류 방지 3규칙</span>
+      <h3>5칸을 고르기 전에, 이 3가지만 먼저 걸러내세요</h3>
+      <ol class="fix-list">
+        <li>
+          <b>업체명 + 업종 동시 제외</b>
+          <span>업체명(상호)과 업종 카테고리에 이미 들어간 단어는 <em>먼저 제외리스트</em>로 뽑고 5칸에 넣지 않습니다. OO찜닭 → ‘찜닭’, OO카페 → ‘카페’, OO미용실 → ‘미용실’, OO국밥 → ‘국밥’</span>
+        </li>
+        <li>
+          <b>조합형 칸은 쪼개서 조회</b>
+          <span>8자 이상이거나 여러 단어를 묶어 둔 조합형 칸은 문자열 통째로 API 조회한 결과만 보고 ‘10회 미만 = 죽은 칸’이라고 단정하지 않습니다. <em>‘지역명 + 쪼갠 핵심 단어’</em>(대전환갑 · 대전칠순잔치 · 탄방동회식 · 대전가족외식) 조합으로 나눠 각각 월간 검색량을 확인합니다.</span>
+        </li>
+        <li>
+          <b>경쟁사 공통어는 2중 필터 통과 후 채택</b>
+          <span>경쟁 10곳 빈도 1위 단어라도 <em>① 업체명·업종 포함 여부</em>와 <em>② 실제 판매 메뉴·공간 일치 여부</em>를 둘 다 통과한 것만 최종 5칸 후보로 올립니다.</span>
+        </li>
+      </ol>
     </div>
 
     <h3 class="formula-sub reveal">채울 5칸 재료</h3>
@@ -1292,6 +1348,7 @@
   /* ---------------- 4. 프롬프트 빌더 ---------------- */
   var PRESETS = {
     food: {
+      name: '',
       industry: '돼지국밥 (국밥·수육)',
       area: '부산 광안리, 광안리해수욕장 도보 3분, 광안리해변 인근',
       hours: '08:00~22:00 (라스트오더 21:20), 연중무휴',
@@ -1302,6 +1359,7 @@
       current: '부산광안리돼지국밥, 광안리해수욕장밥집, 부산돼지국밥, 광안리밥집, 광안리점심'
     },
     cafe: {
+      name: '',
       industry: '카페',
       area: '서울 성수, 성수역',
       hours: '09:00~21:00',
@@ -1312,6 +1370,7 @@
       current: ''
     },
     salon: {
+      name: '',
       industry: '미용실 (커트·펌)',
       area: '서울 청담, 청담역',
       hours: '10:00~20:00 (월 휴무)',
@@ -1322,6 +1381,7 @@
       current: ''
     },
     clinic: {
+      name: '',
       industry: '정형외과',
       area: '서울 강남역',
       hours: '09:00~18:00 (점심시간 있음)',
@@ -1333,7 +1393,7 @@
     }
   };
 
-  var FIELD_KEYS = ['industry', 'area', 'hours', 'time', 'weekday', 'weekend', 'season', 'current'];
+  var FIELD_KEYS = ['name', 'industry', 'area', 'hours', 'time', 'weekday', 'weekend', 'season', 'current'];
   var inputs = {};
   FIELD_KEYS.forEach(function (k) { inputs[k] = document.querySelector('[data-field="' + k + '"]'); });
   var promptEl = document.getElementById('promptOutput');
@@ -1352,9 +1412,11 @@
 
   function buildPrompt() {
     var p = [];
+    var bizName = val('name');
     p.push("우리 가게 네이버 플레이스 '대표 키워드 5칸'을, 경쟁사 단어를 그대로 베끼지 말고 데이터로 조합해 줘.");
     p.push('');
     p.push('[우리 가게]');
+    if (bizName) p.push('- 업체명(상호) : ' + bizName);
     p.push('- 업종 : ' + val('industry'));
     p.push('- 지역·역·랜드마크 : ' + val('area'));
     p.push('- 영업시간 : ' + val('hours'));
@@ -1366,6 +1428,9 @@
     p.push('');
     p.push('[5칸 황금 공식]');
     p.push("- 네이버 검색은 '업체명 + 업종 + 대표 키워드' 조합으로 노출돼. 그래서 업종 카테고리에서 이미 잡아 주는 단어(예: 육류·고기요리 고깃집의 '고깃집', 카페의 '카페', 미용실의 '미용실')는 대표 키워드 5칸에 중복으로 넣지 마.");
+    p.push("- [오류 방지 ①] 업체명(상호)과 업종 카테고리에 이미 들어간 단어(예: OO찜닭의 '찜닭', OO카페의 '카페', OO미용실의 '미용실', OO국밥의 '국밥')를 먼저 제외리스트로 뽑고 5칸에서 중복으로 넣지 마." + (bizName ? " 우리 업체명(상호)은 '" + bizName + "'이니, 이 상호에 들어간 단어부터 제외리스트에 넣어 줘." : ''));
+    p.push("- [오류 방지 ②] 현재 5칸이 8자 이상이거나 여러 단어를 묶어 둔 조합형이면 문자열 통째로 API 조회해서 '10회 미만 = 죽은 칸'으로 단정하지 말고, 반드시 '지역명 + 쪼갠 핵심 단어'(예: 대전환갑·대전칠순잔치·탄방동회식·대전가족외식) 조합으로 나눠서 각각 월간 검색량을 확인해 줘.");
+    p.push("- [오류 방지 ③] 경쟁 10곳 빈도 1위 단어라도 ① 업체명·업종 포함 여부 ② 실제 판매 메뉴·공간 일치 여부를 둘 다 통과한 것만 최종 5칸 후보로 올려 줘.");
     p.push('- 5칸은 이 다섯 가지 재료로 채워 줘: ① 세부 대표 메뉴·시술 ② 상황·목적(회식·데이트·카공·아침식사·해장) ③ 시즌성(크리스마스·연말모임·해돋이·벚꽃 — API 검색량 10회 이상 확인 후) ④ 공간·특징(룸·주차·애견동반·단체석·남자머리) ⑤ 세부 상권·랜드마크');
     p.push("- 주의 표현: 붙여 쓰기(한 칸에 여러 단어 나열), 주관·홍보 문구('강남맛집', '염색잘하는미용실'), 업체명 중복, 미판매 메뉴는 5칸에서 빼 줘.");
     if (isClinicIndustry(val('industry'))) p.push("- 병·의원은 일반 5칸 자유 입력과 달라. 건강보험심사평가원 연동 '우리병원 검색 키워드' 목록에서 최대 30개를 고르는 방식이니(직접 입력 불가 · 증상·질병·시술·검진명), 목록에서 고를 후보를 순위와 함께 제시해 줘.");
@@ -1373,9 +1438,9 @@
     p.push('[진행 순서]');
     p.push("1) 네이버 플레이스에서 '지역+업종'으로 검색했을 때 상위 10곳의 대표 키워드 5칸을 상호·리뷰 수와 함께 표로 뽑아 줘. (10곳을 못 채우면 채운 곳까지, 몇 곳인지 적어서)");
     p.push('2) 10곳 키워드를 합쳐 빈도표를 만들어 줘 — 몇 곳이 쓰는지 / 월간 검색량 / 경쟁도 / 노출 깊이. 10곳 중 2곳 이상이 쓰는 단어를 \'공통어\'로 표시해 줘.');
-    p.push("3) 공통어 중 업종 카테고리와 이미 겹치는 단어(예: 고깃집의 '고깃집', 카페의 '카페')는 빼고, 우리 가게가 실제로 파는 메뉴·시술·공간과 맞는 것만 남겨 줘.");
-    p.push('4) 후보 키워드(세부 메뉴·시술 + 상황·목적 + 시즌성 + 공간·특징 + 세부 상권·랜드마크)의 월간 검색량을 네이버 검색광고 API로 실측해서 표에 넣어 줘. 월간 검색량은 PC+모바일 합계 기준이고, 감이나 추측 숫자는 쓰지 말아 줘. 조회가 안 되는 단어는 \'조회 실패\'라고 적어 줘. (네이버 검색광고 API 연동이 안 되어 있으면 ① 경쟁사 대표 키워드 빈도표 · ② 조합 후보까지만 정리하고, 연동이 필요하다고 알려 줘.)');
-    p.push("5) 우리 가게 조건에 맞춰 대표 키워드 5칸 최종안을 만들어 줘. 각 칸에 [유지 / 교체 / 신규] 표시와 '왜 이 단어인지' 1줄 근거, 월간 검색량, 경쟁도, 노출 깊이를 붙여 줘. 월간 검색량이 10회 미만인 단어는 5칸에 넣지 마.");
+    p.push("3) 공통어 중 ① 업체명(상호)·업종 카테고리에 이미 들어간 단어(예: OO찜닭의 '찜닭', OO카페의 '카페', 고깃집의 '고깃집')거나 ② 우리 가게가 실제로 파는 메뉴·시술·공간과 맞지 않는 단어는 빼고, 경쟁 10곳 빈도 1위 단어라도 ①·②를 둘 다 통과한 것만 남겨 줘.");
+    p.push('4) 후보 키워드(세부 메뉴·시술 + 상황·목적 + 시즌성 + 공간·특징 + 세부 상권·랜드마크)와 현재 대표 키워드 5칸의 월간 검색량을 네이버 검색광고 API로 실측해서 표에 넣어 줘. 월간 검색량은 PC+모바일 합계 기준이고, 감이나 추측 숫자는 쓰지 말아 줘. 조회가 안 되는 단어는 \'조회 실패\'라고 적어 줘. 현재 5칸이 8자 이상이거나 여러 단어를 묶어 둔 조합형이면 문자열 통째로 API 조회해서 \'10회 미만 = 죽은 칸\'으로 단정하지 말고, 반드시 \'지역명 + 쪼갠 핵심 단어\'(예: 대전환갑·대전칠순잔치·탄방동회식·대전가족외식) 조합으로 나눠서 각각 월간 검색량을 확인해 줘. (네이버 검색광고 API 연동이 안 되어 있으면 ① 경쟁사 대표 키워드 빈도표 · ② 조합 후보까지만 정리하고, 연동이 필요하다고 알려 줘.)');
+    p.push("5) 우리 가게 조건에 맞춰 대표 키워드 5칸 최종안을 만들어 줘. 각 칸에 [유지 / 교체 / 신규] 표시와 '왜 이 단어인지' 1줄 근거, 월간 검색량, 경쟁도, 노출 깊이를 붙여 줘. 월간 검색량이 10회 미만인 단어는 5칸에 넣지 마. 단, 8자 이상이거나 여러 단어를 묶어 둔 조합형 칸은 4)에서 '지역명 + 쪼갠 핵심 단어'로 나눠 실측한 값으로 판정해 줘.");
     p.push("6) 시즌성 키워드는 API 월간 검색량이 10회 이상일 때만 5칸에 넣고, 10회 미만이거나 지금 시즌이 아니면 플레이스 '소식·소개글'과 검색광고용으로 따로 나눠 줘. 장소·명소를 찾는 의도가 큰 단어는 소식글 문장 예시로, 시즌 검색어는 소식글 제목·광고 키워드로 나눠 줘.");
     p.push('7) 마지막에 "대표 키워드는 순위를 보장하지 않으니, 바꾼 날짜를 적고 7일·14일 뒤에 다시 확인한다"는 1줄 체크리스트를 붙여 줘.');
     return p.join('\n');
