@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경쟁사 10곳 키워드, 그대로 베끼지 마세요 | 대표 키워드 5칸 가이드</title>
+<meta name="description" content="네이버 플레이스 대표 키워드 5칸을 경쟁사 단어 베끼기 없이, 검색량 실측으로 조합하는 3단계 가이드와 7칸 만능 프롬프트 빌더.">
+<meta property="og:title" content="경쟁사 10곳 키워드, 그대로 베끼지 마세요">
+<meta property="og:description" content="검색량 실측으로 골라내는 대표 키워드 5칸 — 7칸 프롬프트 빌더 포함.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1D1B19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D1B19'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23F0A47E' font-family='sans-serif' font-weight='800'%3E5%3C/text%3E%3C/svg%3E">
+
+<!-- =====================================================================
+  [1] 추적 설정 — Microsoft Clarity (히트맵 · 스크롤맵 · 세션 리플레이)
+  사용법: https://clarity.microsoft.com 에서 프로젝트를 만든 뒤
+          발급된 프로젝트 ID를 아래 CLARITY_PROJECT_ID 따옴표 안에 넣으세요.
+          비어 있으면 스크립트를 불러오지 않고 조용히 건너뜁니다.
+          ID만 넣으면 이 파일을 다시 올리는 즉시 작동합니다.
+  [2] (선택) GA4 — 아래 GA4_MEASUREMENT_ID 에 "G-XXXXXXXXXX" 를 넣으면 함께 전송됩니다.
+====================================================================== -->
+<script>
+  const CLARITY_PROJECT_ID = "";      // ← 예: "abc123def4"
+  const GA4_MEASUREMENT_ID = "";      // ← (선택) 예: "G-XXXXXXXXXX"
+</script>
+<script>
+  document.documentElement.classList.add('js');
+
+  /* Clarity 로더: ID가 있을 때만 비동기로 불러옴 */
+  (function () {
+    if (CLARITY_PROJECT_ID && /^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID)) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", CLARITY_PROJECT_ID);
+    }
+    if (GA4_MEASUREMENT_ID && /^G-[A-Z0-9]+$/i.test(GA4_MEASUREMENT_ID)) {
+      var s = document.createElement('script');
+      s.async = 1;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_MEASUREMENT_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA4_MEASUREMENT_ID);
+    }
+  })();
+
+  /* 이벤트 기록: Clarity 연결 시 clarity('event', 이름) + 로컬 큐 window.__analyticsQueue */
+  window.__analyticsQueue = window.__analyticsQueue || [];
+  function track(name, props) {
+    var payload = { event: name, props: props || {}, time: new Date().toISOString() };
+    window.__analyticsQueue.push(payload);
+    try {
+      if (typeof window.clarity === 'function') window.clarity('event', name);
+    } catch (e) {}
+    try {
+      if (typeof window.gtag === 'function' && GA4_MEASUREMENT_ID) window.gtag('event', name, props || {});
+    } catch (e) {}
+  }
+  window.track = track;
+</script>
+
+<style>
+  :root {
+    --bg: #FAF9F5;
+    --bg-soft: #F3EFE6;
+    --card: #FFFFFF;
+    --ink: #1D1B19;
+    --ink-2: #35322E;
+    --muted: #6E6A62;
+    --line: #E6E1D6;
+    --line-strong: #D6D0C2;
+    --accent: #D97757;
+    --accent-dark: #B4552F;
+    --accent-soft: #FCEDE5;
+    --green: #2C7350;
+    --green-soft: #E7F2EB;
+    --blue: #34639B;
+    --blue-soft: #E8F0F8;
+    --radius: 20px;
+    --shadow: 0 1px 2px rgba(29,27,25,.04), 0 10px 30px rgba(29,27,25,.05);
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK KR", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  button { font-family: inherit; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .wrap-wide { max-width: 1080px; }
+
+  /* ---------- 상단 읽기 진행 바 ---------- */
+  .progress {
+    position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90;
+    background: transparent; pointer-events: none;
+  }
+  .progress i {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #F0B08E);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background: #1D1B19; color: #F7F2E9;
+    padding: 64px 0 56px;
+  }
+  .hero::before {
+    content: ""; position: absolute; width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,119,87,.40) 0%, rgba(217,119,87,0) 66%);
+    top: -190px; right: -170px; pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(240,176,142,.16) 0%, rgba(240,176,142,0) 68%);
+    bottom: -190px; left: -150px; pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid rgba(247,242,233,.24);
+    background: rgba(247,242,233,.06);
+    font-size: 13px; font-weight: 600; letter-spacing: .01em; color: #EADFCE;
+  }
+  .eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(217,119,87,.22);
+  }
+  .hero h1 {
+    margin: 22px 0 0;
+    font-size: clamp(32px, 8.8vw, 58px);
+    line-height: 1.22; font-weight: 800; letter-spacing: -0.035em;
+  }
+  .hero h1 .hl { color: #F3A57F; }
+  .hero .lead {
+    margin: 16px 0 0; max-width: 560px;
+    font-size: clamp(15.5px, 4.2vw, 18px); line-height: 1.65;
+    color: #D9D1C4; font-weight: 400;
+  }
+
+  /* 히어로 카운터 배지 */
+  .counter-badge {
+    margin-top: 28px; max-width: 520px;
+    background: rgba(247,242,233,.07);
+    border: 1px solid rgba(247,242,233,.17);
+    border-radius: 20px; padding: 18px 20px 16px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .counter-label {
+    font-size: 12.5px; letter-spacing: .06em; color: #B9B0A2; font-weight: 600;
+  }
+  .counter-row {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px;
+    margin-top: 4px; font-variant-numeric: tabular-nums;
+  }
+  .counter-row .num { font-size: clamp(26px, 7.4vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .counter-row .num-old { color: #B8AFA1; }
+  .counter-row .arrow { font-size: clamp(20px, 5vw, 28px); color: #8E8577; font-weight: 600; }
+  .counter-row .num-new { color: #F3A57F; }
+  .counter-row .unit { font-size: 16px; color: #D9D1C4; font-weight: 600; margin-left: 1px; }
+  .counter-meta {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 8px;
+  }
+  .counter-meta .mult {
+    display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px;
+    background: var(--accent); color: #1D1B19; font-weight: 800; font-size: 14px;
+  }
+  .counter-meta .example { font-size: 13px; color: #BFB6A8; }
+  .mult-pop { animation: pop .55s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+
+  .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 0 24px; border-radius: 14px; border: 0;
+    font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; text-decoration: none; transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-hero { background: #F7F2E9; color: #1D1B19; }
+  .btn-hero:hover { background: #FFFFFF; }
+  .btn-hero .arr { display: inline-block; animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+  .hero-note { font-size: 13px; color: #A79E90; }
+
+  /* ---------- 공통 섹션 ---------- */
+  section { padding: 60px 0; scroll-margin-top: 8px; }
+  .sec-kicker {
+    display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em;
+    color: var(--accent-dark); margin-bottom: 6px;
+  }
+  h2 {
+    margin: 0 0 12px; font-size: clamp(25px, 6.4vw, 38px); line-height: 1.28;
+    font-weight: 800; letter-spacing: -0.03em;
+  }
+  .sec-desc { margin: 0; color: var(--muted); font-size: 16px; max-width: 620px; }
+  .sec-head { margin-bottom: 28px; }
+
+  /* 스크롤 등장 애니메이션 */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .js .reveal.in-view { opacity: 1; transform: none; }
+  .js .stagger > .reveal:nth-child(2) { transition-delay: .08s; }
+  .js .stagger > .reveal:nth-child(3) { transition-delay: .16s; }
+  .js .stagger > .reveal:nth-child(4) { transition-delay: .24s; }
+
+  /* ---------- STEP ---------- */
+  .steps { display: grid; gap: 16px; }
+  .step-card {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 20px; box-shadow: var(--shadow);
+  }
+  .step-no {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 19px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .step-body { flex: 1 1 auto; min-width: 0; }
+  .step-tag { font-size: 12.5px; font-weight: 800; color: var(--accent-dark); letter-spacing: .06em; }
+  .step-card h3 { margin: 2px 0 8px; font-size: 19px; line-height: 1.4; letter-spacing: -0.02em; font-weight: 800; }
+  .step-card p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.65; }
+  .step-card p + p { margin-top: 8px; }
+  .step-link {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 12px;
+    min-height: 44px; padding: 0 4px; color: var(--accent-dark);
+    font-weight: 700; font-size: 15px; text-decoration: none; border: 0; background: none; cursor: pointer;
+  }
+  .step-link:hover { text-decoration: underline; }
+  .order-strip {
+    margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+  }
+  .order-strip span.pill {
+    padding: 5px 10px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line);
+  }
+  .order-strip span.to { color: var(--muted); font-weight: 600; }
+
+  /* ---------- BUILDER ---------- */
+  .builder-section { background: #F4F0E7; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .presets-label { font-size: 13.5px; font-weight: 800; color: var(--muted); margin: 0 0 10px; letter-spacing: .01em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 48px; padding: 0 16px; border-radius: 999px;
+    border: 1.5px solid var(--line-strong); background: var(--card); color: var(--ink);
+    font-size: 14.5px; font-weight: 700; cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip small { font-size: 12px; font-weight: 500; opacity: .65; }
+  .chip:active { transform: scale(.97); }
+  .chip.is-active { background: var(--ink); color: #F7F2E9; border-color: var(--ink); }
+  .chip.is-active small { opacity: .78; color: #F0A47E; }
+
+  .builder-grid { display: grid; gap: 22px; align-items: start; }
+  .fields-card, .prompt-panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .fields-card { padding: 20px 16px; }
+  .fields { display: grid; gap: 16px; }
+  .field { min-width: 0; }
+  .field legend, .field .flabel {
+    display: flex; align-items: center; gap: 8px; padding: 0;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 7px;
+  }
+  fieldset.field { border: 0; margin: 0; padding: 0; }
+  .fnum {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent-dark); font-size: 12.5px; font-weight: 800;
+  }
+  .fhint { display: block; margin: -2px 0 7px 32px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .finput {
+    width: 100%; min-height: 50px; padding: 12px 14px;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    background: #FDFCF9; color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1.5;
+    transition: border-color .15s ease, box-shadow .15s ease, background .2s ease;
+  }
+  .finput::placeholder { color: #A9A296; }
+  .finput:focus { outline: none; border-color: var(--accent); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(217,119,87,.18); }
+  .finput.flash { animation: fieldFlash .65s ease; }
+  @keyframes fieldFlash {
+    0% { background: #FBE0D3; border-color: var(--accent); }
+    100% { background: #FDFCF9; border-color: var(--line); }
+  }
+  .dual { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .dual .sub-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  @media (min-width: 560px) { .dual { grid-template-columns: 1fr 1fr; } }
+
+  .prompt-panel { padding: 18px 16px 16px; }
+  .prompt-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+    font-size: 13.5px; font-weight: 800; letter-spacing: .01em;
+  }
+  .prompt-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .prompt-head .live {
+    margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--green);
+    background: var(--green-soft); border-radius: 999px; padding: 3px 9px;
+  }
+  .prompt-panel pre {
+    margin: 0;
+    padding: 14px;
+    background: #F7F4EE;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-family: var(--mono);
+    font-size: 13px; line-height: 1.62;
+    color: var(--ink-2);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    max-height: 340px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .copy-btn {
+    width: 100%; margin-top: 14px; min-height: 56px; border-radius: 14px;
+    border: 0; background: var(--ink); color: #F7F2E9;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background .18s ease, transform .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .copy-btn:hover { background: #34302B; }
+  .copy-btn:active { transform: scale(.985); }
+  .copy-btn.done { background: var(--green); }
+  .prompt-hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* ---------- PROOF ---------- */
+  .proof-section { background: var(--bg); }
+  .proof-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 18px; box-shadow: var(--shadow);
+  }
+  .proof-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 4px; }
+  .proof-top h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .proof-top .stamp { font-size: 13px; color: var(--muted); }
+
+  .bars { margin-top: 20px; display: grid; gap: 16px; }
+  .bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .bar-name { font-size: 14.5px; font-weight: 800; }
+  .bar-name small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .bar-val { font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar-val b { font-size: 18px; color: var(--ink); font-weight: 800; letter-spacing: -0.01em; }
+  .bar-track { height: 18px; border-radius: 999px; background: #EDE8DD; overflow: hidden; }
+  .bar-fill {
+    height: 100%; width: 0; border-radius: 999px;
+    transition: width 1.15s cubic-bezier(.22,1,.36,1);
+  }
+  .bar-old { background: #B9B1A3; }
+  .bar-new { background: linear-gradient(90deg, #C9613C 0%, #E68A5F 60%, #F0A47E 100%); }
+  .in-view .bar-old { width: var(--w); }
+  .in-view .bar-new { width: var(--w); transition-delay: .15s; }
+  .bar-mult {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 12px 14px; border-radius: 14px; background: var(--accent-soft);
+    font-size: 13.5px; color: var(--accent-dark); line-height: 1.45;
+  }
+  .bar-mult .mult-big { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-dark); }
+  .disclaimer { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  .slots-title { margin: 30px 0 12px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .slots { display: grid; gap: 10px; }
+  .slot {
+    border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 12px; background: #FDFCF9;
+    display: grid; gap: 6px;
+  }
+  .slot-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .slot-no {
+    width: 26px; height: 26px; border-radius: 8px; background: var(--bg-soft);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 800; color: var(--muted); flex: 0 0 auto;
+  }
+  .slot-kw { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+  .badge.new { background: var(--green-soft); color: var(--green); }
+  .badge.swap { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge.keep { background: #ECE9E1; color: var(--muted); }
+  .slot-vol { margin-left: auto; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .slot-vol small { font-weight: 600; color: var(--muted); font-size: 12px; }
+  .slot-bar { height: 7px; border-radius: 999px; background: #EEE9DF; overflow: hidden; }
+  .slot-bar i {
+    display: block; height: 100%; border-radius: 999px; background: var(--accent);
+    width: var(--w); min-width: 4px;
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform .9s cubic-bezier(.22,1,.36,1);
+  }
+  .in-view .slot:nth-child(1) .slot-bar i { transform: scaleX(1); transition-delay: .05s; }
+  .in-view .slot:nth-child(2) .slot-bar i { transform: scaleX(1); transition-delay: .12s; }
+  .in-view .slot:nth-child(3) .slot-bar i { transform: scaleX(1); transition-delay: .19s; }
+  .in-view .slot:nth-child(4) .slot-bar i { transform: scaleX(1); transition-delay: .26s; }
+  .in-view .slot:nth-child(5) .slot-bar i { transform: scaleX(1); transition-delay: .33s; }
+  .slot-reason { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+  .slot-swap { font-size: 13px; font-weight: 700; color: var(--accent-dark); }
+  .dropped {
+    margin: 12px 0 0; padding: 12px 14px; border-radius: 14px;
+    background: var(--bg-soft); font-size: 13.5px; color: var(--ink-2); line-height: 1.6;
+  }
+  .dropped b { color: var(--ink); }
+  .dropped .strike { text-decoration: line-through; text-decoration-color: #B4552F; }
+
+  /* 시즌 카드 */
+  .season-card {
+    margin-top: 16px; border-radius: var(--radius);
+    background: #1D1B19; color: #F2ECE0; padding: 20px 18px;
+    box-shadow: var(--shadow);
+  }
+  .season-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .05em; color: #F3A57F; }
+  .season-head { display: flex; align-items: flex-start; gap: 14px; justify-content: space-between; }
+  .season-card h3 { margin: 4px 0 0; font-size: 18px; line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; }
+  .toggle-btn {
+    flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    background: rgba(247,242,233,.1); color: #F7F2E9; border: 1px solid rgba(247,242,233,.22);
+    font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toggle-btn[aria-expanded="true"] { background: #F3A57F; color: #1D1B19; border-color: #F3A57F; }
+  .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1); }
+  .acc-body > .acc-inner { overflow: hidden; }
+  .open > .acc-body, .acc-body.open { grid-template-rows: 1fr; }
+  .season-list { margin: 14px 0 0; padding: 0 0 2px; display: grid; gap: 10px; }
+  .season-item {
+    background: rgba(247,242,233,.06); border: 1px solid rgba(247,242,233,.13);
+    border-radius: 14px; padding: 12px 14px;
+  }
+  .season-item .si-label { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #F3A57F; margin-bottom: 4px; }
+  .season-item .si-words { font-size: 14.5px; font-weight: 700; line-height: 1.7; }
+  .season-item .si-words .low { color: #A79E90; }
+  .season-item .si-note { margin: 4px 0 0; font-size: 13px; color: #C6BDB0; line-height: 1.55; }
+  .season-foot { margin: 12px 0 0; font-size: 12.5px; color: #A79E90; line-height: 1.55; }
+
+  /* ---------- PRINCIPLES ---------- */
+  .principles { display: grid; gap: 10px; }
+  .acc {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(29,27,25,.03);
+  }
+  .acc.open { border-color: var(--line-strong); }
+  .acc-head {
+    width: 100%; min-height: 64px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    background: none; border: 0; cursor: pointer; color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .acc-num {
+    flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent-dark);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800;
+  }
+  .acc-title { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; }
+  .acc-title small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+  .acc-chev {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--bg-soft); color: var(--muted); font-size: 12px;
+    transition: transform .25s ease;
+  }
+  .acc.open .acc-chev { transform: rotate(180deg); background: var(--ink); color: #F7F2E9; }
+  .acc-body .acc-inner { padding: 0; }
+  .acc-grid { display: grid; gap: 10px; padding: 0 16px 16px 60px; }
+  .acc-box { border-radius: 12px; padding: 11px 13px; font-size: 14px; line-height: 1.65; }
+  .acc-box .ab-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .03em; margin-bottom: 3px; }
+  .acc-box.good { background: var(--green-soft); color: #1F4E37; }
+  .acc-box.good .ab-label { color: var(--green); }
+  .acc-box.bad { background: #F7EFEA; color: #5A4034; }
+  .acc-box.bad .ab-label { color: var(--accent-dark); }
+  .principles-note {
+    margin-top: 16px; padding: 14px 16px; border-radius: 16px;
+    background: var(--bg-soft); font-size: 13.5px; color: var(--ink-2); line-height: 1.65;
+  }
+  .principles-note b { color: var(--ink); }
+  .principles-note p { margin: 0; }
+  .principles-note p + p { margin-top: 6px; }
+
+  /* ---------- CTA ---------- */
+  .cta-section { padding-bottom: 72px; }
+  .cta-box {
+    position: relative; overflow: hidden;
+    background: #1D1B19; color: #F7F2E9; border-radius: 26px;
+    padding: 38px 22px 34px; text-align: center;
+  }
+  .cta-box::before {
+    content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,119,87,.34), rgba(217,119,87,0) 68%);
+    top: -150px; right: -120px; pointer-events: none;
+  }
+  .cta-box > * { position: relative; z-index: 1; }
+  .cta-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .cta-tag {
+    display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 999px;
+    border: 1px solid rgba(247,242,233,.22); background: rgba(247,242,233,.06);
+    font-size: 12.5px; font-weight: 700; color: #EADFCE;
+  }
+  .cta-box h2 { margin: 0 0 10px; color: #F7F2E9; }
+  .cta-box p { margin: 0 auto; max-width: 520px; font-size: 15.5px; color: #CFC6B8; line-height: 1.7; }
+  .cta-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .btn-light { background: #F7F2E9; color: #1D1B19; }
+  .btn-light:hover { background: #FFFFFF; }
+  .btn-ghost { background: rgba(247,242,233,.08); color: #F7F2E9; border: 1px solid rgba(247,242,233,.25); }
+  .btn-ghost:hover { background: rgba(247,242,233,.15); }
+  .cta-fine { margin-top: 26px; font-size: 12px; color: #9F9688; line-height: 1.6; }
+
+  footer { padding: 26px 20px 40px; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- TOAST ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 120;
+    transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+    background: #1D1B19; color: #F7F2E9;
+    padding: 13px 20px; border-radius: 999px;
+    font-size: 14px; font-weight: 700; line-height: 1.4;
+    box-shadow: 0 12px 32px rgba(0,0,0,.28);
+    max-width: calc(100vw - 32px); text-align: center;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 데스크톱 ---------- */
+  @media (min-width: 900px) {
+    .hero { padding: 88px 0 76px; }
+    section { padding: 80px 0; }
+    .builder-grid { grid-template-columns: 1.02fr .98fr; gap: 26px; }
+    .prompt-panel { position: sticky; top: 20px; }
+    .prompt-panel pre { max-height: 520px; }
+    .fields-card { padding: 26px 24px; }
+    .proof-card { padding: 30px 28px; }
+    .acc-grid { padding-left: 68px; }
+  }
+
+  /* ---------- 모션 최소화 존중 ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      transition-delay: 0s !important;
+    }
+    .js .reveal { opacity: 1 !important; transform: none !important; }
+    .bar-old, .bar-new { width: var(--w) !important; }
+    .slot-bar i { transform: scaleX(1) !important; }
+    .acc-body { grid-template-rows: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>네이버 플레이스 대표 키워드 5칸 · 실측 가이드</span>
+    <h1>경쟁사 10곳 키워드,<br><span class="hl">그대로 베끼지 마세요</span></h1>
+    <p class="lead">경쟁 10곳의 대표 키워드 5칸을 표로 뽑고 → 공통어를 추리고 → 검색량을 실측해 → 우리 가게 5칸으로 조합합니다. 빈칸 7개만 채우면 바로 시작할 수 있어요.</p>
+
+    <div class="counter-badge" id="heroCounter" aria-label="5칸 합산 월간 검색량 23,190회에서 82,930회, 3.6배">
+      <div class="counter-label">5칸 합산 월간 검색량</div>
+      <div class="counter-row">
+        <span class="num num-old" data-target="23190">23,190</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="num num-new" data-target="82930">82,930</span><span class="unit">회</span>
+      </div>
+      <div class="counter-meta">
+        <span class="mult" id="heroMult">3.6배</span>
+        <span class="example">실측 예시: 청화백돼지국밥 광안리본점</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-hero" href="#steps" data-track="hero_start">바로 시작하기 <span class="arr" aria-hidden="true">↓</span></a>
+      <span class="hero-note">3단계 · 복사해서 AI 채팅에 붙여 넣기</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 3 STEP ============ -->
+<section id="steps" aria-labelledby="stepsTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">STEP BY STEP</span>
+      <h2 id="stepsTitle">3단계면 끝납니다</h2>
+      <p class="sec-desc">순서를 바꾸거나 빼면 “남의 가게 단어를 그대로 쓰는” 결과가 나옵니다. 아래 순서 그대로 따라와 주세요.</p>
+    </div>
+
+    <div class="steps stagger">
+      <article class="step-card reveal">
+        <div class="step-no">1</div>
+        <div class="step-body">
+          <span class="step-tag">STEP 1</span>
+          <h3>우리 가게 조건 7칸 채우기</h3>
+          <p>아래 <strong>7칸 만능 프롬프트 빌더</strong>에서 업종 프리셋을 누르거나, 빈칸 7개를 우리 가게로 직접 채우세요. 업종 · 지역·역·랜드마크 · 영업시간 · 메인 시간대 · 평일/주말 손님 차이 · 시즌·이벤트, 그리고 지금 걸려 있는 대표 키워드 5칸까지 적으면 됩니다.</p>
+          <button type="button" class="step-link" data-scroll="#builder" data-track="step1_builder">7칸 빌더로 이동 →</button>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <div class="step-no">2</div>
+        <div class="step-body">
+          <span class="step-tag">STEP 2</span>
+          <h3>복붙용 프롬프트 복사해서 AI(피클 등)에 넣기</h3>
+          <p>빌더에서 <strong>[프롬프트 전체 복사]</strong>를 누르고 피클 채팅에 그대로 붙여 넣으세요. AI가 경쟁 10곳 대표 키워드 → 공통어 → 검색량 실측 → 5칸 추천까지 한 번에 정리해 줍니다.</p>
+          <div class="order-strip" aria-label="프롬프트 요청 순서">
+            <span class="pill">① 뽑기</span><span class="to">→</span>
+            <span class="pill">② 공통어 추리기</span><span class="to">→</span>
+            <span class="pill">③ 우리 가게 조건 + 검색량 실측</span><span class="to">→</span>
+            <span class="pill">④ 5칸 조합</span>
+          </div>
+          <button type="button" class="step-link" data-scroll="#builder" data-track="step2_builder">프롬프트 복사하러 가기 →</button>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <div class="step-no">3</div>
+        <div class="step-body">
+          <span class="step-tag">STEP 3</span>
+          <h3>검색량 실측 확인 후 시즌어와 본 칸 분리하기</h3>
+          <p>결과 표에서 월간 검색량이 10회 미만인 단어는 빼고, <strong>[신규]·[교체]</strong> 칸만 네이버 플레이스 → 정보 → 대표 키워드에 반영하세요. 시즌·이벤트 단어는 5칸이 아니라 <strong>소식·소개글과 검색광고</strong>로 빼 두고, 바꾼 날짜를 적어 7일·14일 뒤에 다시 확인합니다.</p>
+          <button type="button" class="step-link" data-scroll="#proof" data-track="step3_proof">실측 비교 예시 보기 →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILDER ============ -->
+<section id="builder" class="builder-section" aria-labelledby="builderTitle">
+  <div class="wrap wrap-wide">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">INTERACTIVE BUILDER</span>
+      <h2 id="builderTitle">7칸 만능 프롬프트 빌더</h2>
+      <p class="sec-desc">업종 프리셋을 누르면 빈칸이 자동으로 채워집니다. 내용을 고치면 아래 완성 프롬프트가 실시간으로 바뀌고, 복사해서 AI 채팅에 그대로 붙여 넣으면 됩니다.</p>
+    </div>
+
+    <div class="reveal">
+      <p class="presets-label">업종 프리셋 — 눌러서 빈칸 채우기</p>
+      <div class="chips" role="group" aria-label="업종 프리셋">
+        <button type="button" class="chip is-active" data-preset="food" data-track="preset_food" aria-pressed="true">국밥·음식점 <small>청화백 예시</small></button>
+        <button type="button" class="chip" data-preset="cafe" data-track="preset_cafe" aria-pressed="false">카페</button>
+        <button type="button" class="chip" data-preset="salon" data-track="preset_salon" aria-pressed="false">미용실</button>
+        <button type="button" class="chip" data-preset="clinic" data-track="preset_clinic" aria-pressed="false">병·의원</button>
+      </div>
+    </div>
+
+    <div class="builder-grid">
+      <div class="fields-card reveal">
+        <div class="fields">
+
+          <div class="field">
+            <label class="flabel" for="f-industry"><span class="fnum">1</span>업종</label>
+            <span class="fhint">손님이 검색할 때 실제로 치는 업종 단어</span>
+            <input class="finput" type="text" id="f-industry" data-field="industry" placeholder="예: 돼지국밥 (국밥·수육)" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-area"><span class="fnum">2</span>지역·역·랜드마크</label>
+            <span class="fhint">매장이 있는 동네 + 가까운 역·랜드마크</span>
+            <input class="finput" type="text" id="f-area" data-field="area" placeholder="예: 부산 광안리, 광안리해수욕장 도보 3분" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-hours"><span class="fnum">3</span>영업시간</label>
+            <span class="fhint">실제 영업시간·라스트오더·휴무</span>
+            <input class="finput" type="text" id="f-hours" data-field="hours" placeholder="예: 08:00~22:00 (라스트오더 21:20), 연중무휴" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-time"><span class="fnum">4</span>메인 시간대</label>
+            <span class="fhint">손님이 몰리는 시간대</span>
+            <input class="finput" type="text" id="f-time" data-field="time" placeholder="예: 아침·점심·저녁" autocomplete="off">
+          </div>
+
+          <fieldset class="field">
+            <legend class="flabel"><span class="fnum">5</span>평일 vs 주말 손님 차이</legend>
+            <span class="fhint">평일 주 고객과 주말 주 고객을 나눠서 적어 주세요</span>
+            <div class="dual">
+              <div>
+                <label class="sub-label" for="f-weekday">평일 손님</label>
+                <input class="finput" type="text" id="f-weekday" data-field="weekday" placeholder="예: 인근 직장인 점심·저녁, 동네 주민" autocomplete="off">
+              </div>
+              <div>
+                <label class="sub-label" for="f-weekend">주말 손님</label>
+                <input class="finput" type="text" id="f-weekend" data-field="weekend" placeholder="예: 광안리 여행객·해수욕장 방문객" autocomplete="off">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="flabel" for="f-season"><span class="fnum">6</span>시즌·이벤트</label>
+            <span class="fhint">시즌에만 찾는 단어</span>
+            <input class="finput" type="text" id="f-season" data-field="season" placeholder="예: 12/31~1/1 해돋이(일출)" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-current"><span class="fnum">7</span>현재 대표 키워드 5칸 <span style="font-weight:500;color:var(--muted);font-size:13px">(선택)</span></label>
+            <span class="fhint">플레이스에 지금 걸려 있는 5칸 — 쉼표로 구분 (비워 두어도 됩니다)</span>
+            <input class="finput" type="text" id="f-current" data-field="current" placeholder="예: 부산광안리돼지국밥, 광안리해수욕장밥집, 부산돼지국밥, 광안리밥집, 광안리점심" autocomplete="off">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="prompt-panel reveal">
+        <div class="prompt-head">
+          <span class="dot" aria-hidden="true"></span>완성 프롬프트
+          <span class="live">실시간 업데이트</span>
+        </div>
+        <pre id="promptOutput" tabindex="0" aria-label="완성 프롬프트"></pre>
+        <button type="button" class="copy-btn" id="copyBtn" data-track="copy_prompt">
+          <span aria-hidden="true">⧉</span> 프롬프트 전체 복사
+        </button>
+        <p class="prompt-hint">복사한 뒤 피클(또는 다른 AI) 채팅에 그대로 붙여 넣으세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section id="proof" class="proof-section" aria-labelledby="proofTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">MEASURED EXAMPLE</span>
+      <h2 id="proofTitle">같은 가게, 5칸만 바꿨을 때</h2>
+      <p class="sec-desc">경쟁사 단어를 그대로 옮기지 않고, 실측 검색량으로 다시 조합한 예시입니다.</p>
+    </div>
+
+    <div class="proof-card reveal" id="proofCard">
+      <div class="proof-top">
+        <h3>청화백돼지국밥 광안리본점</h3>
+        <span class="stamp">2026-12-30 실측 · 네이버 검색광고 API 월간 검색량(PC+모바일)</span>
+      </div>
+
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bar-top">
+            <span class="bar-name">기존 5칸<small>부산광안리돼지국밥 · 광안리해수욕장밥집 · 부산돼지국밥 · 광안리밥집 · 광안리점심</small></span>
+            <span class="bar-val"><b data-bar-count="23190">23,190</b>회</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-old" style="--w:27.96%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top">
+            <span class="bar-name">추천 A안 5칸<small>돼지국밥 · 광안리국밥 · 광안리돼지국밥 · 부산돼지국밥 · 광안리밥집</small></span>
+            <span class="bar-val"><b data-bar-count="82930">82,930</b>회</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-new" style="--w:100%"></div></div>
+        </div>
+        <div class="bar-mult">
+          <span class="mult-big">3.6배</span>
+          <span>5칸 합산 월간 검색량 — 기존 23,190회 → 추천 A안 82,930회<br>(기존 5칸 합산은 광안리 돼지국밥 11곳 중 10위)</span>
+        </div>
+      </div>
+      <p class="disclaimer">※ 검색량 합계 기준이며 상위 노출이나 1위를 보장하지 않습니다.</p>
+
+      <h3 class="slots-title">추천 A안 — 칸별 교체 사유</h3>
+      <div class="slots">
+        <div class="slot">
+          <div class="slot-head">
+            <span class="slot-no">1</span>
+            <span class="slot-kw">돼지국밥</span>
+            <span class="badge new">신규</span>
+            <span class="slot-vol">53,460<small>회</small></span>
+          </div>
+          <div class="slot-bar" aria-hidden="true"><i style="--w:100%"></i></div>
+          <p class="slot-reason">경쟁 10곳 중 9곳이 쓰는 업종 기본어 · 지금 청화백 5칸엔 없음 (경쟁 중간 · 노출 깊이 8)</p>
+        </div>
+        <div class="slot">
+          <div class="slot-head">
+            <span class="slot-no">2</span>
+            <span class="slot-kw">광안리국밥</span>
+            <span class="badge new">신규</span>
+            <span class="slot-vol">4,370<small>회</small></span>
+          </div>
+          <div class="slot-bar" aria-hidden="true"><i style="--w:8.2%"></i></div>
+          <p class="slot-reason">경쟁 10곳 중 4곳 · 노출 깊이 4로 진입 문턱이 얕은데 없음</p>
+        </div>
+        <div class="slot">
+          <div class="slot-head">
+            <span class="slot-no">3</span>
+            <span class="slot-kw">광안리돼지국밥</span>
+            <span class="badge swap">교체</span>
+            <span class="slot-vol">3,800<small>회</small></span>
+          </div>
+          <div class="slot-bar" aria-hidden="true"><i style="--w:7.1%"></i></div>
+          <p class="slot-reason">기존 <span class="slot-swap">부산광안리돼지국밥 460 → 광안리돼지국밥 3,800 (8.3배)</span> — ‘부산’만 뺀 표기 교정 (경쟁 중간 · 노출 깊이 4 · 이바우국밥 1곳 사용)</p>
+        </div>
+        <div class="slot">
+          <div class="slot-head">
+            <span class="slot-no">4</span>
+            <span class="slot-kw">부산돼지국밥</span>
+            <span class="badge keep">유지</span>
+            <span class="slot-vol">15,090<small>회</small></span>
+          </div>
+          <div class="slot-bar" aria-hidden="true"><i style="--w:28.2%"></i></div>
+          <p class="slot-reason">기존 5칸 중 최대 검색량</p>
+        </div>
+        <div class="slot">
+          <div class="slot-head">
+            <span class="slot-no">5</span>
+            <span class="slot-kw">광안리밥집</span>
+            <span class="badge keep">유지</span>
+            <span class="slot-vol">6,210<small>회</small></span>
+          </div>
+          <div class="slot-bar" aria-hidden="true"><i style="--w:11.6%"></i></div>
+          <p class="slot-reason">경쟁 10곳 중 1곳(부산토박이)만 쓰는 칸</p>
+        </div>
+      </div>
+
+      <div class="dropped">
+        <b>기존 5칸에서 빠진 칸:</b> <span class="strike">광안리해수욕장밥집 40+</span> · <span class="strike">광안리점심 1,390</span> (경쟁 높음 · 노출 깊이 10) — 검색량이 바닥이거나 진입 문턱이 높은 칸은 5칸을 낭비합니다.
+      </div>
+
+      <!-- 시즌 분리 -->
+      <div class="season-card" id="seasonCard">
+        <div class="season-head">
+          <div>
+            <span class="season-tag">시즌 키워드 분리</span>
+            <h3>해돋이 키워드는 5칸에 넣지 마세요</h3>
+          </div>
+          <button type="button" class="toggle-btn" id="seasonToggle" aria-expanded="false" aria-controls="seasonBody" data-track="season_toggle">펼쳐 보기</button>
+        </div>
+        <div class="acc-body" id="seasonBody">
+          <div class="acc-inner">
+            <div class="season-list">
+              <div class="season-item">
+                <div class="si-label">5칸에서 제외</div>
+                <div class="si-words"><span class="low">부산해돋이맛집 &lt; 10 · 광안리해돋이맛집 &lt; 10 · 부산일출맛집 &lt; 10</span></div>
+                <p class="si-note">월간 검색량이 10회 미만이라 5칸에 넣기 아까운 단어입니다.</p>
+              </div>
+              <div class="season-item">
+                <div class="si-label">소식글 · 검색광고</div>
+                <div class="si-words">부산해돋이 3,180 · 부산일출 2,360 · 광안리일출 800 · 광안리해돋이 740</div>
+                <p class="si-note">시즌 검색어 — 소식글 제목과 검색광고 단기 키워드로 씁니다.</p>
+              </div>
+              <div class="season-item">
+                <div class="si-label">소식글 문구로</div>
+                <div class="si-words">부산해돋이명소 7,160 · 부산일출명소 3,480</div>
+                <p class="si-note">‘장소 찾기’ 의도 → 소식글에 “광안리 일출·해돋이 보고 도보로 먹는 아침 돼지국밥”처럼 문장으로 녹이기.</p>
+              </div>
+              <div class="season-item">
+                <div class="si-label">시즌에 5칸을 꼭 바꾼다면</div>
+                <div class="si-words">광안리아침식사 1,040 · 광안리해장 460</div>
+                <p class="si-note">경쟁 중간 · 노출 깊이 3·2 — ‘광안리 아침식사’ 검색 상위 5곳 전부가 대표 5칸에 아침식사(4곳) 또는 광안리아침식사(1곳)를 넣어 두었습니다.</p>
+              </div>
+            </div>
+            <p class="season-foot">시즌 검색량은 2026-12-30에 조회한 직전 한 달 평균이라, 12/31~1/1 당일 검색은 더 클 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section id="principles" aria-labelledby="principlesTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">4 RULES</span>
+      <h2 id="principlesTitle">5칸 조합, 그대로 베끼지 않는 4원칙</h2>
+      <p class="sec-desc">카드를 눌러서 각 기준의 질문 · 실측 예시 · 탈락 기준을 확인해 보세요.</p>
+    </div>
+
+    <div class="principles reveal" id="principlesList">
+
+      <div class="acc open">
+        <button type="button" class="acc-head" aria-expanded="true" data-track="principle_1">
+          <span class="acc-num">①</span>
+          <span class="acc-title">공통 기본어<small>경쟁 10곳 중 여러 곳이 쓰는 ‘업종 그 자체’ 단어인가?</small></span>
+          <span class="acc-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <div class="acc-grid">
+              <div class="acc-box good"><span class="ab-label">실측 예</span>돼지국밥 9/10 · 53,460 (경쟁 중간 · 노출 깊이 8)</div>
+              <div class="acc-box bad"><span class="ab-label">탈락 기준</span>검색량이 바닥인 조합어 (부산광안리돼지국밥 460 · 광안리해수욕장밥집 40+)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button type="button" class="acc-head" aria-expanded="false" data-track="principle_2">
+          <span class="acc-num">②</span>
+          <span class="acc-title">우리 시간대<small>실제 영업시간 · 메인 시간대와 맞는가?</small></span>
+          <span class="acc-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <div class="acc-grid">
+              <div class="acc-box good"><span class="ab-label">실측 예</span>08:00 오픈 → 광안리아침식사 1,040 · 광안리해장 460</div>
+              <div class="acc-box bad"><span class="ab-label">탈락 기준</span>24시간 영업이 아니면 24시간영업(270) 계열 제외 — 경쟁 광안제일은 표기 07:00–24:00이면서 이 키워드를 씀</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button type="button" class="acc-head" aria-expanded="false" data-track="principle_3">
+          <span class="acc-num">③</span>
+          <span class="acc-title">평일 / 주말 타겟<small>평일 손님과 주말 손님이 다르면 어느 쪽을 5칸에 우선할까?</small></span>
+          <span class="acc-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <div class="acc-grid">
+              <div class="acc-box good"><span class="ab-label">실측 예</span>평일 직장인 점심 → 광안리점심 1,390(경쟁 높음 · 깊이 10)보다 광안리국밥 4,370(중간 · 4)이 진입 쉬움 / 주말 여행객 → 광안리돼지국밥 3,800</div>
+              <div class="acc-box bad"><span class="ab-label">탈락 기준</span>우리 손님 시간대와 안 겹치는 단어</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button type="button" class="acc-head" aria-expanded="false" data-track="principle_4">
+          <span class="acc-num">④</span>
+          <span class="acc-title">검색량 검증<small>네이버 검색광고 API 월간 검색량(PC+모바일)으로 확인했는가?</small></span>
+          <span class="acc-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <div class="acc-grid">
+              <div class="acc-box good"><span class="ab-label">실측 예</span>부산해돋이맛집 &lt; 10 → 5칸 제외</div>
+              <div class="acc-box bad"><span class="ab-label">탈락 기준</span>감 · 추측 숫자, 월 10회 미만 단어</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="principles-note reveal">
+      <p><b>+ 시즌어</b> — 5칸이 아니라 소식글·광고로 빼는가? 부산해돋이 3,180 · 부산일출 2,360 · 광안리일출 800 · 광안리해돋이 740 → 시즌어를 5칸에 박아 한 칸을 낭비하지 않습니다.</p>
+      <p><b>실측 예시의 5칸 배분(청화백):</b> 업종 기본어 1(돼지국밥) + 지역×업종 2(광안리돼지국밥 · 광안리국밥) + ‘부산’ 볼륨 1(부산돼지국밥) + 유지 1(광안리밥집) — 업종·지역·시간대를 한 세트로 섞습니다.</p>
+      <p>대표 키워드는 순위를 보장하지 않습니다. 한 번에 한 칸씩 바꾸고, 바꾼 날짜를 적어 7일·14일 뒤에 확인하세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-section" aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="cta-tags">
+        <span class="cta-tag">DM · 오픈채팅방 안내</span>
+        <span class="cta-tag">실측 데이터 기반</span>
+      </div>
+      <h2 id="ctaTitle">이제 우리 가게 7칸만<br>채우면 됩니다</h2>
+      <p>빌더로 돌아가 빈칸 7개를 채우고, 프롬프트를 복사해 피클 채팅에 붙여 넣어 보세요. 결과 표에서 [신규]·[교체] 칸만 반영하고, 바꾼 날짜를 적어 7일·14일 뒤에 다시 확인하면 됩니다.</p>
+      <div class="cta-actions">
+        <button type="button" class="btn btn-light" data-scroll="#builder" data-track="cta_builder">프롬프트 빌더로 가기 ↑</button>
+        <button type="button" class="btn btn-ghost" data-scroll="#top" data-track="cta_top">맨 위로</button>
+      </div>
+      <p class="cta-fine">검색량은 네이버 검색광고 API 월간 검색량(PC+모바일 합계, 최근 한 달) · 2026-12-30 실측 기준입니다.<br>대표 키워드는 순위를 보장하지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>실측 데이터 기준일 2026-12-30 · 네이버 검색광고 API 월간 검색량(PC+모바일)</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function (n) { return Math.round(n).toLocaleString('ko-KR'); };
+
+  /* ---------------- 1. 등장 애니메이션 (IntersectionObserver) ---------------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { revealObs.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); });
+  }
+
+  /* ---------------- 2. 히어로 카운터 애니메이션 ---------------- */
+  function animateNumber(el, target, duration, delay) {
+    var start = null;
+    setTimeout(function () {
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * eased);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = fmt(target);
+      }
+      requestAnimationFrame(step);
+    }, delay || 0);
+  }
+  var heroCounter = document.getElementById('heroCounter');
+  if (heroCounter && !reduceMotion) {
+    var heroNums = heroCounter.querySelectorAll('.num');
+    var heroMult = document.getElementById('heroMult');
+    heroNums.forEach(function (el) { el.textContent = '0'; });
+    setTimeout(function () {
+      animateNumber(heroNums[0], 23190, 1100, 0);
+      animateNumber(heroNums[1], 82930, 1500, 450);
+      if (heroMult) { heroMult.classList.remove('mult-pop'); void heroMult.offsetWidth; heroMult.classList.add('mult-pop'); }
+    }, 250);
+  }
+
+  /* ---------------- 3. 스크롤 등장 시 차트 애니메이션 ---------------- */
+  var proofCard = document.getElementById('proofCard');
+  function startProof() {
+    if (!proofCard || proofCard.dataset.started) return;
+    proofCard.dataset.started = '1';
+    proofCard.classList.add('in-view');
+    track('proof_view');
+    var bars = proofCard.querySelectorAll('[data-bar-count]');
+    if (reduceMotion) return;
+    bars.forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-bar-count'), 10);
+      el.textContent = '0';
+      animateNumber(el, target, 1300, 150);
+    });
+  }
+  if (proofCard) {
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      var proofObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) { startProof(); proofObs.disconnect(); } });
+      }, { threshold: 0.25 });
+      proofObs.observe(proofCard);
+    } else {
+      startProof();
+    }
+  }
+
+  /* ---------------- 4. 프롬프트 빌더 ---------------- */
+  var PRESETS = {
+    food: {
+      industry: '돼지국밥 (국밥·수육)',
+      area: '부산 광안리, 광안리해수욕장 도보 3분, 남천바다로 18',
+      hours: '08:00~22:00 (라스트오더 21:20), 연중무휴',
+      time: '아침·점심·저녁 (해돋이 시즌 아침 포함)',
+      weekday: '인근 직장인 점심·저녁, 동네 주민',
+      weekend: '광안리 여행객·해수욕장 방문객',
+      season: '12/31~1/1 해돋이(일출)',
+      current: '부산광안리돼지국밥, 광안리해수욕장밥집, 부산돼지국밥, 광안리밥집, 광안리점심'
+    },
+    cafe: {
+      industry: '카페',
+      area: '서울 성수, 성수역',
+      hours: '09:00~21:00',
+      time: '오전·오후',
+      weekday: '직장인·노트북 작업 손님',
+      weekend: '데이트·여행객',
+      season: '크리스마스·봄 벚꽃',
+      current: ''
+    },
+    salon: {
+      industry: '미용실 (커트·펌)',
+      area: '서울 청담, 청담역',
+      hours: '10:00~20:00 (월 휴무)',
+      time: '오후·주말',
+      weekday: '예약 여성 고객',
+      weekend: '웨딩·면접 손님',
+      season: '졸업·신학기',
+      current: ''
+    },
+    clinic: {
+      industry: '정형외과',
+      area: '서울 강남역',
+      hours: '09:00~18:00 (점심시간 있음)',
+      time: '평일 오전·오후',
+      weekday: '직장인',
+      weekend: '가족·아이',
+      season: '연말',
+      current: ''
+    }
+  };
+
+  var FIELD_KEYS = ['industry', 'area', 'hours', 'time', 'weekday', 'weekend', 'season', 'current'];
+  var inputs = {};
+  FIELD_KEYS.forEach(function (k) { inputs[k] = document.querySelector('[data-field="' + k + '"]'); });
+  var promptEl = document.getElementById('promptOutput');
+  var copyBtn = document.getElementById('copyBtn');
+  var chips = document.querySelectorAll('.chip[data-preset]');
+  var activePreset = 'food';
+  var fillTimers = [];
+
+  function val(k) {
+    return inputs[k] ? inputs[k].value.trim() : '';
+  }
+
+  function buildPrompt() {
+    var p = [];
+    p.push("우리 가게 네이버 플레이스 '대표 키워드 5칸'을, 경쟁사 단어를 그대로 베끼지 말고 데이터로 조합해 줘.");
+    p.push('');
+    p.push('[우리 가게]');
+    p.push('- 업종 : ' + val('industry'));
+    p.push('- 지역·역·랜드마크 : ' + val('area'));
+    p.push('- 영업시간 : ' + val('hours'));
+    p.push('- 메인 시간대 : ' + val('time'));
+    p.push('- 평일 손님 : ' + val('weekday'));
+    p.push('- 주말 손님 : ' + val('weekend'));
+    p.push('- 시즌·이벤트 : ' + val('season'));
+    if (val('current')) p.push('- 현재 대표 키워드 5칸 : ' + val('current'));
+    p.push('');
+    p.push('[진행 순서]');
+    p.push("1) 네이버 플레이스에서 '지역+업종'으로 검색했을 때 상위 10곳의 대표 키워드 5칸을 상호·리뷰 수와 함께 표로 뽑아 줘. (10곳을 못 채우면 채운 곳까지, 몇 곳인지 적어서)");
+    p.push('2) 10곳 키워드를 합쳐 빈도표를 만들어 줘 — 몇 곳이 쓰는지 / 월간 검색량 / 경쟁도 / 노출 깊이. 10곳 중 2곳 이상이 쓰는 단어를 \'공통어\'로 표시해 줘.');
+    p.push("3) 공통어라도 그대로 다 쓰지 말고, 우리 가게 사실과 안 맞는 것은 빼 줘. (예: 24시간 영업이 아니면 '24시간' 계열 제외, 영업시간 밖의 시간대 단어 제외)");
+    p.push('4) 후보 키워드(공통어 + 업종 기본어 + 우리 지역·시간대·손님 조합어)의 월간 검색량을 네이버 검색광고 API로 실측해서 표에 넣어 줘. 월간 검색량은 PC+모바일 합계 기준이고, 감이나 추측 숫자는 쓰지 말아 줘. 조회가 안 되는 단어는 \'조회 실패\'라고 적어 줘.');
+    p.push("5) 우리 가게 조건에 맞춰 대표 키워드 5칸 최종안을 만들어 줘. 각 칸에 [유지 / 교체 / 신규] 표시와 '왜 이 단어인지' 1줄 근거, 월간 검색량, 경쟁도, 노출 깊이를 붙여 줘. 월간 검색량이 10회 미만인 단어는 5칸에 넣지 마.");
+    p.push("6) 시즌·이벤트 키워드는 5칸에 넣지 말고, 플레이스 '소식·소개글'과 검색광고용으로 따로 나눠 줘. 장소·명소를 찾는 의도가 큰 단어는 소식글 문장 예시로, 시즌 검색어는 소식글 제목·광고 키워드로 나눠 줘.");
+    p.push('7) 마지막에 "대표 키워드는 순위를 보장하지 않으니, 바꾼 날짜를 적고 7일·14일 뒤에 다시 확인한다"는 1줄 체크리스트를 붙여 줘.');
+    return p.join('\n');
+  }
+
+  function renderPrompt() {
+    if (promptEl) promptEl.textContent = buildPrompt();
+  }
+
+  function setActiveChip(key) {
+    activePreset = key;
+    chips.forEach(function (c) {
+      var on = c.getAttribute('data-preset') === key;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function applyPreset(key, animate) {
+    var preset = PRESETS[key];
+    if (!preset) return;
+    setActiveChip(key);
+    fillTimers.forEach(clearTimeout);
+    fillTimers = [];
+    FIELD_KEYS.forEach(function (k, i) {
+      var el = inputs[k];
+      if (!el) return;
+      var v = preset[k] || '';
+      if (animate && !reduceMotion) {
+        var t = setTimeout(function () {
+          el.value = v;
+          el.classList.remove('flash');
+          void el.offsetWidth;
+          el.classList.add('flash');
+          renderPrompt();
+        }, 70 * i);
+        fillTimers.push(t);
+      } else {
+        el.value = v;
+      }
+    });
+    if (!animate || reduceMotion) {
+      renderPrompt();
+    }
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      applyPreset(chip.getAttribute('data-preset'), true);
+    });
+  });
+
+  FIELD_KEYS.forEach(function (k) {
+    var el = inputs[k];
+    if (!el) return;
+    el.addEventListener('input', renderPrompt);
+    el.addEventListener('change', renderPrompt);
+  });
+
+  /* 복사 */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function onCopied(ok) {
+    if (ok) {
+      copyBtn.classList.add('done');
+      copyBtn.innerHTML = '<span aria-hidden="true">✓</span> 복사 완료';
+      showToast('프롬프트 전체를 복사했어요. 피클 채팅에 붙여 넣으세요.');
+      setTimeout(function () {
+        copyBtn.classList.remove('done');
+        copyBtn.innerHTML = '<span aria-hidden="true">⧉</span> 프롬프트 전체 복사';
+      }, 2200);
+    } else {
+      showToast('복사에 실패했어요. 프롬프트 박스를 길게 눌러 직접 복사해 주세요.');
+    }
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = buildPrompt();
+      track('copy_prompt_done', { preset: activePreset, length: text.length });
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          onCopied(true);
+        }).catch(function () {
+          onCopied(fallbackCopy(text));
+        });
+      } else {
+        onCopied(fallbackCopy(text));
+      }
+    });
+  }
+
+  /* 초기 프리셋 적용 (애니메이션 없이) */
+  applyPreset('food', false);
+
+  /* ---------------- 5. 시즌 토글 ---------------- */
+  var seasonToggle = document.getElementById('seasonToggle');
+  var seasonBody = document.getElementById('seasonBody');
+  if (seasonToggle && seasonBody) {
+    seasonToggle.addEventListener('click', function () {
+      var open = seasonToggle.getAttribute('aria-expanded') === 'true';
+      seasonToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      seasonToggle.textContent = open ? '펼쳐 보기' : '접기';
+      seasonBody.classList.toggle('open', !open);
+    });
+  }
+
+  /* ---------------- 6. 4원칙 아코디언 (하나만 열림) ---------------- */
+  var accs = Array.prototype.slice.call(document.querySelectorAll('#principlesList .acc'));
+  accs.forEach(function (acc) {
+    var head = acc.querySelector('.acc-head');
+    if (!head) return;
+    head.addEventListener('click', function () {
+      var willOpen = !acc.classList.contains('open');
+      accs.forEach(function (a) {
+        a.classList.remove('open');
+        var h = a.querySelector('.acc-head');
+        if (h) h.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        acc.classList.add('open');
+        head.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---------------- 7. 부드러운 스크롤 버튼 ---------------- */
+  document.querySelectorAll('[data-scroll]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.querySelector(btn.getAttribute('data-scroll'));
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  /* ---------------- 8. data-track 클릭 기록 (위임) ---------------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-track]') : null;
+    if (!el) return;
+    var name = el.getAttribute('data-track');
+    var props = {};
+    var label = el.getAttribute('data-track-label');
+    if (label) props.label = label;
+    if (el.hasAttribute('data-preset')) props.preset = el.getAttribute('data-preset');
+    track(name, props);
+  });
+
+  /* ---------------- 9. 스크롤 깊이 25 / 50 / 75 / 100% + 진행 바 ---------------- */
+  var progressBar = document.getElementById('progressBar');
+  var marks = [25, 50, 75, 100];
+  var fired = {};
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var doc = document.documentElement;
+      var seen = window.scrollY + window.innerHeight;
+      var total = Math.max(1, doc.scrollHeight);
+      var pct = Math.min(100, Math.round((seen / total) * 100));
+      if (progressBar) progressBar.style.width = pct + '%';
+      for (var i = 0; i < marks.length; i++) {
+        var m = marks[i];
+        if (pct >= m && !fired[m]) {
+          fired[m] = true;
+          track('scroll_' + m, { percent: m });
+        }
+      }
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+})();
+</script>
+</body>
+</html>
