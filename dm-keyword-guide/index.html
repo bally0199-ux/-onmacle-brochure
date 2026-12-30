@@ -363,6 +363,38 @@
   .copy-btn.done { background: var(--green); }
   .prompt-hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
 
+  /* ---------- 4번 상단 서브카드: 경쟁 업체 대표 키워드 훔쳐보기 ---------- */
+  .spy-card {
+    margin: 0 0 36px; padding: 20px 16px 18px;
+    background: #FFF6EE; border: 2px solid var(--accent); border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(217,119,87,.12);
+  }
+  .spy-card .sec-kicker { margin-bottom: 4px; }
+  .spy-title {
+    margin: 0 0 8px; font-size: clamp(19px, 5vw, 25px); line-height: 1.4;
+    font-weight: 800; letter-spacing: -0.02em;
+  }
+  .spy-desc { margin: 0 0 14px; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
+  .spy-fields { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+  .spy-fields .flabel { font-size: 14.5px; }
+  .spy-fields .finput { background: #FFFFFF; min-height: 48px; }
+  @media (min-width: 560px) { .spy-fields { grid-template-columns: 1fr 1fr; } }
+  .spy-prompt-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    font-size: 13.5px; font-weight: 800; letter-spacing: .01em;
+  }
+  .spy-prompt-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .spy-prompt-head .live {
+    margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--accent-dark);
+    background: var(--accent-soft); border-radius: 999px; padding: 3px 9px;
+  }
+  .spy-card pre {
+    margin: 0; padding: 14px; background: #FFFFFF; border: 1px solid var(--line);
+    border-radius: 12px; font-family: var(--mono); font-size: 13px; line-height: 1.62;
+    color: var(--ink-2); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+  }
+  .spy-card .copy-btn { margin-top: 14px; }
+
   /* ---------- PROOF ---------- */
   .proof-section { background: var(--bg); }
   .compare { margin-top: 20px; display: grid; gap: 6px; align-items: stretch; }
@@ -896,6 +928,33 @@
 <!-- ============ BUILDER ============ -->
 <section id="builder" class="builder-section" aria-labelledby="builderTitle">
   <div class="wrap wrap-wide">
+
+    <!-- 4번 상단 서브카드: 경쟁 업체 대표 키워드 훔쳐보기 (가벼운 첫 질문) -->
+    <div class="spy-card reveal" id="spy">
+      <span class="sec-kicker">QUICK SPY PROMPT</span>
+      <h2 id="spyTitle" class="spy-title">👀 먼저 가볍게: 경쟁 업체 10곳 대표 키워드 훔쳐보기 프롬프트</h2>
+      <p class="spy-desc">빈칸 두 개만 채우면 끝. 네이버 플레이스에서 상위에 뜨는 경쟁 업체 10곳의 대표 키워드 5칸을 표로 뽑아 달라는 짧은 프롬프트입니다.</p>
+      <div class="spy-fields">
+        <div class="field">
+          <label class="flabel" for="spy-area">지역/상권</label>
+          <input class="finput" type="text" id="spy-area" data-spy="area" value="성수역" placeholder="예: 성수역" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="flabel" for="spy-industry">업종/메뉴</label>
+          <input class="finput" type="text" id="spy-industry" data-spy="industry" value="카페" placeholder="예: 카페" autocomplete="off">
+        </div>
+      </div>
+      <div class="spy-prompt-head">
+        <span class="dot" aria-hidden="true"></span>복사될 프롬프트
+        <span class="live">실시간 업데이트</span>
+      </div>
+      <pre id="spyPromptOutput" tabindex="0" aria-label="훔쳐보기 프롬프트"></pre>
+      <button type="button" class="copy-btn" id="copySpyBtn" data-track="copy_spy_prompt">
+        <span aria-hidden="true">⧉</span> 훔쳐보기 프롬프트 복사
+      </button>
+      <p class="prompt-hint">복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
+    </div>
+
     <div class="sec-head reveal">
       <span class="sec-kicker">INTERACTIVE BUILDER</span>
       <h2 id="builderTitle">7칸 만능 프롬프트 빌더</h2>
@@ -1428,6 +1487,75 @@
         });
       } else {
         onCopied(fallbackCopy(text));
+      }
+    });
+  }
+
+  /* ---------------- 4-B. 경쟁 업체 대표 키워드 훔쳐보기 프롬프트 ---------------- */
+  var spyInputs = {
+    area: document.querySelector('[data-spy="area"]'),
+    industry: document.querySelector('[data-spy="industry"]')
+  };
+  var spyPromptEl = document.getElementById('spyPromptOutput');
+  var spyCopyBtn = document.getElementById('copySpyBtn');
+
+  function spyVal(k, fallback) {
+    var el = spyInputs[k];
+    var v = el ? el.value.trim() : '';
+    return v || fallback;
+  }
+
+  function buildSpyPrompt() {
+    var area = spyVal('area', '[지역/상권]');
+    var industry = spyVal('industry', '[업종/메뉴]');
+    var p = [];
+    p.push('네이버 플레이스에서 "' + area + ' ' + industry + '"로 검색했을 때 상위에 뜨는 경쟁 업체 10곳을 찾아서, 각 업체가 설정한 대표 키워드 5칸을 표로 정리해 줘.');
+    p.push('');
+    p.push('1) 업체명 / 방문자 리뷰 수 / 대표 키워드 5개 (1~5번)');
+    p.push('2) 10곳 중 2곳 이상 겹치는 공통 키워드 빈도표');
+    p.push('3) 업종 카테고리에서 이미 잡아 주는 중복 단어 표시');
+    p.push('(※ 네이버 검색광고 API가 연결돼 있으면 각 키워드의 월간 검색량도 옆에 같이 적어 줘.)');
+    return p.join('\n');
+  }
+
+  function renderSpyPrompt() {
+    if (spyPromptEl) spyPromptEl.textContent = buildSpyPrompt();
+  }
+
+  Object.keys(spyInputs).forEach(function (k) {
+    var el = spyInputs[k];
+    if (!el) return;
+    el.addEventListener('input', renderSpyPrompt);
+    el.addEventListener('change', renderSpyPrompt);
+  });
+  renderSpyPrompt();
+
+  function onSpyCopied(ok) {
+    if (!spyCopyBtn) return;
+    if (ok) {
+      spyCopyBtn.classList.add('done');
+      spyCopyBtn.innerHTML = '<span aria-hidden="true">✓</span> 복사 완료';
+      showToast('복사 완료! 피클 채팅창에 그대로 붙여 넣으세요');
+      setTimeout(function () {
+        spyCopyBtn.classList.remove('done');
+        spyCopyBtn.innerHTML = '<span aria-hidden="true">⧉</span> 훔쳐보기 프롬프트 복사';
+      }, 2200);
+    } else {
+      showToast('복사에 실패했어요. 프롬프트 박스를 길게 눌러 직접 복사해 주세요.');
+    }
+  }
+
+  if (spyCopyBtn) {
+    spyCopyBtn.addEventListener('click', function () {
+      var text = buildSpyPrompt();
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          onSpyCopied(true);
+        }).catch(function () {
+          onSpyCopied(fallbackCopy(text));
+        });
+      } else {
+        onSpyCopied(fallbackCopy(text));
       }
     });
   }
