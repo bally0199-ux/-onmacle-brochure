@@ -382,6 +382,11 @@
   .compare-col.before .compare-list li { color: var(--muted); }
   .compare-list li small { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .compare-col.after .compare-list li small { color: var(--accent-dark); }
+  .compare-list-rich li { display: block; padding: 8px 10px; }
+  .cl-top { display: flex; align-items: center; gap: 6px; }
+  .cl-kw { font-size: 14px; font-weight: 800; }
+  .cl-top small { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--accent-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cl-why { margin: 3px 0 0; font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.5; }
   .compare-mid { text-align: center; font-size: 18px; font-weight: 800; line-height: 1; color: var(--accent); }
   .compare-points { margin-top: 14px; display: grid; gap: 8px; }
   .cp { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 11px 12px; border-radius: 12px; background: var(--bg-soft); }
@@ -620,6 +625,25 @@
   .api-notice .api-main { font-size: 15.5px; font-weight: 700; color: var(--ink); }
   .api-notice .api-sub { color: var(--accent-dark); font-weight: 700; }
   .api-notice .api-sub b { color: var(--accent-dark); }
+  .api-section { background: var(--bg); }
+  .api-section .api-notice { margin: 0; }
+  .api-compare { display: grid; gap: 10px; margin-top: 12px; }
+  .api-row {
+    display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+    padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line);
+  }
+  .api-row p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+  .api-row p b { color: var(--ink); font-weight: 800; }
+  .api-state {
+    display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; margin-top: 1px;
+  }
+  .api-before .api-state { background: #ECE9E1; color: var(--muted); }
+  .api-after { border-color: var(--accent); background: #FFF6EE; }
+  .api-after .api-state { background: var(--accent); color: #FFFFFF; }
+  .api-after p { color: var(--accent-dark); font-weight: 800; }
+  .api-after p b { color: var(--accent-dark); }
+  @media (min-width: 720px) { .api-compare { grid-template-columns: 1fr 1fr; } }
 
   /* ---------- 5칸 황금 공식 ---------- */
   .formula-section { background: var(--bg); }
@@ -789,8 +813,8 @@
           <span class="step-tag">STEP 1</span>
           <h3>우리 가게 조건 7칸 채우기</h3>
           <p>아래 <strong>7칸 만능 프롬프트 빌더</strong>에서 업종 프리셋을 누르거나, 빈칸 7개를 우리 가게로 직접 채우세요. 업종 · 지역·역·랜드마크 · 영업시간 · 메인 시간대 · 평일/주말 손님 차이 · 시즌·이벤트, 그리고 지금 걸려 있는 대표 키워드 5칸까지 적으면 됩니다.</p>
-          <button type="button" class="step-link" data-scroll="#formula" data-track="step1_formula">5칸 황금 공식 먼저 보기 →</button>
           <button type="button" class="step-link" data-scroll="#builder" data-track="step1_builder">7칸 빌더로 이동 →</button>
+          <button type="button" class="step-link" data-scroll="#formula" data-track="step1_formula">5칸 황금 공식 보기 →</button>
         </div>
       </article>
 
@@ -816,9 +840,126 @@
           <span class="step-tag">STEP 3</span>
           <h3>검색량 실측 확인 후 5칸에 반영하기</h3>
           <p>결과 표에서 월간 검색량이 10회 미만인 단어는 빼고, <strong>[신규]·[교체]</strong> 칸만 PC 스마트플레이스 → 내 업체 → 정보수정 → 기본정보 → 대표 키워드에 반영하세요. 시즌성 단어는 검색량 10회 이상일 때만 5칸에 넣고, 그 밖의 시즌·이벤트는 <strong>소식·소개글과 검색광고</strong>로 빼 두고, 바꾼 날짜를 적어 7일·14일 뒤에 다시 확인합니다.</p>
-          <button type="button" class="step-link" data-scroll="#proof" data-track="step3_proof">실측 비교 예시 보기 →</button>
+          <button type="button" class="step-link" data-scroll="#proof" data-track="step3_proof">실제 적용 전/후 예시 보기 →</button>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ API 연동 안내 ============ -->
+<section id="api" class="api-section" aria-labelledby="apiTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">BEFORE YOU COPY</span>
+      <h2 id="apiTitle">복사하기 전,<br>네이버 검색광고 API 연동부터</h2>
+      <p class="sec-desc">같은 프롬프트라도 API 연동 상태에 따라 나오는 결과가 다릅니다.</p>
+    </div>
+
+    <div class="api-notice reveal" role="note" aria-label="네이버 검색광고 API 연동 안내">
+      <span class="api-badge">필수 확인 · 네이버 검색광고 API</span>
+      <div class="api-compare">
+        <div class="api-row api-before">
+          <span class="api-state">연동 전</span>
+          <p>API 연동이 안 되어 있으면 <b>① 경쟁사 대표 키워드 빈도표 · ② 조합 후보</b>까지만 나옵니다.</p>
+        </div>
+        <div class="api-row api-after">
+          <span class="api-state">연동 후</span>
+          <p>API 연동이 되어 있어야 정확한 <b>월간 조회수 · 경쟁도 · 노출 깊이</b>까지 함께 나옵니다!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILDER ============ -->
+<section id="builder" class="builder-section" aria-labelledby="builderTitle">
+  <div class="wrap wrap-wide">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">INTERACTIVE BUILDER</span>
+      <h2 id="builderTitle">7칸 만능 프롬프트 빌더</h2>
+      <p class="sec-desc">업종 프리셋을 누르면 빈칸이 자동으로 채워집니다. 내용을 고치면 아래 완성 프롬프트가 실시간으로 바뀌고, 복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
+    </div>
+
+    <div class="reveal">
+      <p class="presets-label">업종 프리셋 — 눌러서 빈칸 채우기</p>
+      <div class="chips" role="group" aria-label="업종 프리셋">
+        <button type="button" class="chip is-active" data-preset="food" data-track="preset_food" aria-pressed="true">국밥·음식점 <small>청화백 예시</small></button>
+        <button type="button" class="chip" data-preset="cafe" data-track="preset_cafe" aria-pressed="false">카페</button>
+        <button type="button" class="chip" data-preset="salon" data-track="preset_salon" aria-pressed="false">미용실</button>
+        <button type="button" class="chip" data-preset="clinic" data-track="preset_clinic" aria-pressed="false">병·의원</button>
+      </div>
+    </div>
+
+    <div class="builder-grid">
+      <div class="fields-card reveal">
+        <div class="fields">
+
+          <div class="field">
+            <label class="flabel" for="f-industry"><span class="fnum">1</span>업종</label>
+            <span class="fhint">손님이 검색할 때 실제로 치는 업종 단어</span>
+            <input class="finput" type="text" id="f-industry" data-field="industry" placeholder="예: 돼지국밥 (국밥·수육)" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-area"><span class="fnum">2</span>지역·역·랜드마크</label>
+            <span class="fhint">매장이 있는 동네 + 가까운 역·랜드마크</span>
+            <input class="finput" type="text" id="f-area" data-field="area" placeholder="예: 부산 광안리, 광안리해수욕장 도보 3분" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-hours"><span class="fnum">3</span>영업시간</label>
+            <span class="fhint">실제 영업시간·라스트오더·휴무</span>
+            <input class="finput" type="text" id="f-hours" data-field="hours" placeholder="예: 08:00~22:00 (라스트오더 21:20), 연중무휴" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-time"><span class="fnum">4</span>메인 시간대</label>
+            <span class="fhint">손님이 몰리는 시간대</span>
+            <input class="finput" type="text" id="f-time" data-field="time" placeholder="예: 아침·점심·저녁" autocomplete="off">
+          </div>
+
+          <fieldset class="field">
+            <legend class="flabel"><span class="fnum">5</span>평일 vs 주말 손님 차이</legend>
+            <span class="fhint">평일 주 고객과 주말 주 고객 — 적어 두면 AI가 상황·목적 키워드 후보로 씁니다</span>
+            <div class="dual">
+              <div>
+                <label class="sub-label" for="f-weekday">평일 손님</label>
+                <input class="finput" type="text" id="f-weekday" data-field="weekday" placeholder="예: 인근 직장인 점심·저녁, 동네 주민" autocomplete="off">
+              </div>
+              <div>
+                <label class="sub-label" for="f-weekend">주말 손님</label>
+                <input class="finput" type="text" id="f-weekend" data-field="weekend" placeholder="예: 광안리 여행객·해수욕장 방문객" autocomplete="off">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="flabel" for="f-season"><span class="fnum">6</span>시즌·이벤트</label>
+            <span class="fhint">시즌에만 찾는 단어</span>
+            <input class="finput" type="text" id="f-season" data-field="season" placeholder="예: 12/31~1/1 해돋이(일출)" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-current"><span class="fnum">7</span>현재 대표 키워드 5칸 <span style="font-weight:500;color:var(--muted);font-size:13px">(선택)</span></label>
+            <span class="fhint">플레이스에 지금 걸려 있는 5칸 — 쉼표로 구분 (비워 두어도 됩니다)</span>
+            <input class="finput" type="text" id="f-current" data-field="current" placeholder="예: 부산광안리돼지국밥, 광안리해수욕장밥집, 부산돼지국밥, 광안리밥집, 광안리점심" autocomplete="off">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="prompt-panel reveal">
+        <div class="prompt-head">
+          <span class="dot" aria-hidden="true"></span>완성 프롬프트
+          <span class="live">실시간 업데이트</span>
+        </div>
+        <pre id="promptOutput" tabindex="0" aria-label="완성 프롬프트"></pre>
+        <button type="button" class="copy-btn" id="copyBtn" data-track="copy_prompt">
+          <span aria-hidden="true">⧉</span> 프롬프트 전체 복사
+        </button>
+        <p class="prompt-hint">복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
+      </div>
     </div>
   </div>
 </section>
@@ -925,111 +1066,13 @@
   </div>
 </section>
 
-<!-- ============ BUILDER ============ -->
-<section id="builder" class="builder-section" aria-labelledby="builderTitle">
-  <div class="wrap wrap-wide">
-    <div class="sec-head reveal">
-      <span class="sec-kicker">INTERACTIVE BUILDER</span>
-      <h2 id="builderTitle">7칸 만능 프롬프트 빌더</h2>
-      <p class="sec-desc">업종 프리셋을 누르면 빈칸이 자동으로 채워집니다. 내용을 고치면 아래 완성 프롬프트가 실시간으로 바뀌고, 복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
-    </div>
-
-    <div class="api-notice reveal" role="note" aria-label="네이버 검색광고 API 연동 안내">
-      <span class="api-badge">필수 확인 · 네이버 검색광고 API</span>
-      <p class="api-main">네이버 검색광고 API 연동이 안 되어 있으면 <b>① 경쟁사 대표 키워드 빈도표 · ② 조합 후보</b>까지만 나옵니다.</p>
-      <p class="api-sub">API 연동이 되어 있어야 정확한 <b>월간 조회수 · 경쟁도 · 노출 깊이</b>까지 함께 나옵니다!</p>
-    </div>
-
-    <div class="reveal">
-      <p class="presets-label">업종 프리셋 — 눌러서 빈칸 채우기</p>
-      <div class="chips" role="group" aria-label="업종 프리셋">
-        <button type="button" class="chip is-active" data-preset="food" data-track="preset_food" aria-pressed="true">국밥·음식점 <small>청화백 예시</small></button>
-        <button type="button" class="chip" data-preset="cafe" data-track="preset_cafe" aria-pressed="false">카페</button>
-        <button type="button" class="chip" data-preset="salon" data-track="preset_salon" aria-pressed="false">미용실</button>
-        <button type="button" class="chip" data-preset="clinic" data-track="preset_clinic" aria-pressed="false">병·의원</button>
-      </div>
-    </div>
-
-    <div class="builder-grid">
-      <div class="fields-card reveal">
-        <div class="fields">
-
-          <div class="field">
-            <label class="flabel" for="f-industry"><span class="fnum">1</span>업종</label>
-            <span class="fhint">손님이 검색할 때 실제로 치는 업종 단어</span>
-            <input class="finput" type="text" id="f-industry" data-field="industry" placeholder="예: 돼지국밥 (국밥·수육)" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-area"><span class="fnum">2</span>지역·역·랜드마크</label>
-            <span class="fhint">매장이 있는 동네 + 가까운 역·랜드마크</span>
-            <input class="finput" type="text" id="f-area" data-field="area" placeholder="예: 부산 광안리, 광안리해수욕장 도보 3분" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-hours"><span class="fnum">3</span>영업시간</label>
-            <span class="fhint">실제 영업시간·라스트오더·휴무</span>
-            <input class="finput" type="text" id="f-hours" data-field="hours" placeholder="예: 08:00~22:00 (라스트오더 21:20), 연중무휴" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-time"><span class="fnum">4</span>메인 시간대</label>
-            <span class="fhint">손님이 몰리는 시간대</span>
-            <input class="finput" type="text" id="f-time" data-field="time" placeholder="예: 아침·점심·저녁" autocomplete="off">
-          </div>
-
-          <fieldset class="field">
-            <legend class="flabel"><span class="fnum">5</span>평일 vs 주말 손님 차이</legend>
-            <span class="fhint">평일 주 고객과 주말 주 고객 — 적어 두면 AI가 상황·목적 키워드 후보로 씁니다</span>
-            <div class="dual">
-              <div>
-                <label class="sub-label" for="f-weekday">평일 손님</label>
-                <input class="finput" type="text" id="f-weekday" data-field="weekday" placeholder="예: 인근 직장인 점심·저녁, 동네 주민" autocomplete="off">
-              </div>
-              <div>
-                <label class="sub-label" for="f-weekend">주말 손님</label>
-                <input class="finput" type="text" id="f-weekend" data-field="weekend" placeholder="예: 광안리 여행객·해수욕장 방문객" autocomplete="off">
-              </div>
-            </div>
-          </fieldset>
-
-          <div class="field">
-            <label class="flabel" for="f-season"><span class="fnum">6</span>시즌·이벤트</label>
-            <span class="fhint">시즌에만 찾는 단어</span>
-            <input class="finput" type="text" id="f-season" data-field="season" placeholder="예: 12/31~1/1 해돋이(일출)" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-current"><span class="fnum">7</span>현재 대표 키워드 5칸 <span style="font-weight:500;color:var(--muted);font-size:13px">(선택)</span></label>
-            <span class="fhint">플레이스에 지금 걸려 있는 5칸 — 쉼표로 구분 (비워 두어도 됩니다)</span>
-            <input class="finput" type="text" id="f-current" data-field="current" placeholder="예: 부산광안리돼지국밥, 광안리해수욕장밥집, 부산돼지국밥, 광안리밥집, 광안리점심" autocomplete="off">
-          </div>
-
-        </div>
-      </div>
-
-      <div class="prompt-panel reveal">
-        <div class="prompt-head">
-          <span class="dot" aria-hidden="true"></span>완성 프롬프트
-          <span class="live">실시간 업데이트</span>
-        </div>
-        <pre id="promptOutput" tabindex="0" aria-label="완성 프롬프트"></pre>
-        <button type="button" class="copy-btn" id="copyBtn" data-track="copy_prompt">
-          <span aria-hidden="true">⧉</span> 프롬프트 전체 복사
-        </button>
-        <p class="prompt-hint">복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ PROOF ============ -->
 <section id="proof" class="proof-section" aria-labelledby="proofTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-kicker">MEASURED EXAMPLE</span>
-      <h2 id="proofTitle">같은 가게, 5칸만 바꿨을 때</h2>
-      <p class="sec-desc">경쟁사 단어를 그대로 옮기지 않고, 실측 검색량으로 다시 조합한 예시입니다.</p>
+      <span class="sec-kicker">BEFORE / AFTER</span>
+      <h2 id="proofTitle">실제 적용 전/후 —<br>청화백돼지국밥 광안리본점</h2>
+      <p class="sec-desc">경쟁사 단어를 그대로 옮기지 않고, 실측 검색량으로 다시 조합한 예시입니다. 5칸을 어떻게 배치했는지로 봅니다.</p>
     </div>
 
     <div class="proof-card reveal" id="proofCard">
@@ -1052,202 +1095,37 @@
         <div class="compare-mid" aria-hidden="true">→</div>
         <div class="compare-col after">
           <div class="compare-head"><span class="compare-tag">추천 5칸</span><span class="compare-count">바꾼 뒤</span></div>
-          <ul class="compare-list">
-            <li><span>돼지국밥</span><small>53,460</small></li>
-            <li><span>광안리국밥</span><small>4,370</small></li>
-            <li><span>광안리돼지국밥</span><small>3,800</small></li>
-            <li><span>부산돼지국밥</span><small>15,090</small></li>
-            <li><span>광안리밥집</span><small>6,210</small></li>
+          <ul class="compare-list compare-list-rich">
+            <li>
+              <div class="cl-top"><span class="cl-kw">돼지국밥</span><span class="badge new">신규</span><small>53,460</small></div>
+              <p class="cl-why">경쟁 10곳 중 9곳이 쓰는 업종 기본어 · 지금 5칸엔 없음</p>
+            </li>
+            <li>
+              <div class="cl-top"><span class="cl-kw">광안리국밥</span><span class="badge new">신규</span><small>4,370</small></div>
+              <p class="cl-why">경쟁 10곳 중 4곳 · 노출 깊이 4로 진입 문턱이 얕음</p>
+            </li>
+            <li>
+              <div class="cl-top"><span class="cl-kw">광안리돼지국밥</span><span class="badge swap">교체</span><small>3,800</small></div>
+              <p class="cl-why">부산광안리돼지국밥(460)에서 ‘부산’만 뺀 표기 교정</p>
+            </li>
+            <li>
+              <div class="cl-top"><span class="cl-kw">부산돼지국밥</span><span class="badge keep">유지</span><small>15,090</small></div>
+              <p class="cl-why">기존 5칸 중 최대 검색량</p>
+            </li>
+            <li>
+              <div class="cl-top"><span class="cl-kw">광안리밥집</span><span class="badge keep">유지</span><small>6,210</small></div>
+              <p class="cl-why">경쟁 10곳 중 1곳만 쓰는 칸</p>
+            </li>
           </ul>
         </div>
       </div>
+
       <div class="compare-points">
-        <div class="cp"><span class="cp-tag">중복 제거</span><p>길게 겹친 조합어 부산광안리돼지국밥(460) · 광안리해수욕장밥집(40+) 2칸을 빼고, 업종 기본어 돼지국밥(53,460) · 지역×업종 광안리국밥(4,370)으로 교체했습니다.</p></div>
+        <div class="cp"><span class="cp-tag">중복 제거</span><p>길게 겹친 조합어 부산광안리돼지국밥(460) · 광안리해수욕장밥집(40+) · 광안리점심(1,390)을 빼고, 돼지국밥 · 광안리국밥 · 광안리돼지국밥으로 채웠습니다.</p></div>
         <div class="cp"><span class="cp-tag">상황·목적</span><p>아침식사·해장(광안리아침식사 1,040 · 광안리해장 460)은 상황·목적 재료 — 시즌에 5칸 후보로 씁니다.</p></div>
-        <div class="cp"><span class="cp-tag">시즌성</span><p>해돋이(부산해돋이 3,180)는 시즌성 재료 — 검색량 10회 이상 확인 후 5칸 또는 소식글·광고로 배치합니다.</p></div>
+        <div class="cp"><span class="cp-tag">시즌성</span><p>해돋이(부산해돋이 3,180 · 부산일출 2,360)는 시즌성 재료 — 검색량 10회 이상 확인 후 5칸 또는 소식글·광고로 배치하고, 해돋이맛집·일출맛집(&lt; 10)은 5칸에서 뺍니다.</p></div>
       </div>
       <p class="disclaimer">※ 월간 검색량은 네이버 검색광고 API(PC+모바일)의 개별 키워드 참고 지표이며, 노출이나 순위를 보장하지 않습니다.</p>
-
-      <h3 class="slots-title">추천 A안 — 칸별 교체 사유</h3>
-      <div class="slots">
-        <div class="slot">
-          <div class="slot-head">
-            <span class="slot-no">1</span>
-            <span class="slot-kw">돼지국밥</span>
-            <span class="badge new">신규</span>
-            <span class="slot-vol">53,460<small>회</small></span>
-          </div>
-          <div class="slot-bar" aria-hidden="true"><i style="--w:100%"></i></div>
-          <p class="slot-reason">경쟁 10곳 중 9곳이 쓰는 업종 기본어 · 지금 청화백 5칸엔 없음 (경쟁 중간 · 노출 깊이 8)</p>
-        </div>
-        <div class="slot">
-          <div class="slot-head">
-            <span class="slot-no">2</span>
-            <span class="slot-kw">광안리국밥</span>
-            <span class="badge new">신규</span>
-            <span class="slot-vol">4,370<small>회</small></span>
-          </div>
-          <div class="slot-bar" aria-hidden="true"><i style="--w:8.2%"></i></div>
-          <p class="slot-reason">경쟁 10곳 중 4곳 · 노출 깊이 4로 진입 문턱이 얕은데 없음</p>
-        </div>
-        <div class="slot">
-          <div class="slot-head">
-            <span class="slot-no">3</span>
-            <span class="slot-kw">광안리돼지국밥</span>
-            <span class="badge swap">교체</span>
-            <span class="slot-vol">3,800<small>회</small></span>
-          </div>
-          <div class="slot-bar" aria-hidden="true"><i style="--w:7.1%"></i></div>
-          <p class="slot-reason">기존 <span class="slot-swap">부산광안리돼지국밥 460 → 광안리돼지국밥 3,800 (8.3배)</span> — ‘부산’만 뺀 표기 교정 (경쟁 중간 · 노출 깊이 4 · 이바우국밥 1곳 사용)</p>
-        </div>
-        <div class="slot">
-          <div class="slot-head">
-            <span class="slot-no">4</span>
-            <span class="slot-kw">부산돼지국밥</span>
-            <span class="badge keep">유지</span>
-            <span class="slot-vol">15,090<small>회</small></span>
-          </div>
-          <div class="slot-bar" aria-hidden="true"><i style="--w:28.2%"></i></div>
-          <p class="slot-reason">기존 5칸 중 최대 검색량</p>
-        </div>
-        <div class="slot">
-          <div class="slot-head">
-            <span class="slot-no">5</span>
-            <span class="slot-kw">광안리밥집</span>
-            <span class="badge keep">유지</span>
-            <span class="slot-vol">6,210<small>회</small></span>
-          </div>
-          <div class="slot-bar" aria-hidden="true"><i style="--w:11.6%"></i></div>
-          <p class="slot-reason">경쟁 10곳 중 1곳(부산토박이)만 쓰는 칸</p>
-        </div>
-      </div>
-
-      <div class="dropped">
-        <b>기존 5칸에서 빠진 칸:</b> <span class="strike">광안리해수욕장밥집 40+</span> · <span class="strike">광안리점심 1,390</span> (경쟁 높음 · 노출 깊이 10) — 검색량이 바닥이거나 진입 문턱이 높은 칸은 5칸을 낭비합니다.
-      </div>
-
-      <!-- 시즌 분리 -->
-      <div class="season-card" id="seasonCard">
-        <div class="season-head">
-          <div>
-            <span class="season-tag">시즌 키워드 분리</span>
-            <h3>해돋이 시즌 키워드, 이렇게 나눠 쓰세요</h3>
-          </div>
-          <button type="button" class="toggle-btn" id="seasonToggle" aria-expanded="false" aria-controls="seasonBody" data-track="season_toggle">펼쳐 보기</button>
-        </div>
-        <div class="acc-body" id="seasonBody">
-          <div class="acc-inner">
-            <div class="season-list">
-              <div class="season-item">
-                <div class="si-label">5칸에서 제외</div>
-                <div class="si-words"><span class="low">부산해돋이맛집 &lt; 10 · 광안리해돋이맛집 &lt; 10 · 부산일출맛집 &lt; 10</span></div>
-                <p class="si-note">월간 검색량이 10회 미만이라 5칸에 넣기 아까운 단어입니다.</p>
-              </div>
-              <div class="season-item">
-                <div class="si-label">소식글 · 검색광고</div>
-                <div class="si-words">부산해돋이 3,180 · 부산일출 2,360 · 광안리일출 800 · 광안리해돋이 740</div>
-                <p class="si-note">시즌 검색어 — 소식글 제목과 검색광고 단기 키워드로 씁니다.</p>
-              </div>
-              <div class="season-item">
-                <div class="si-label">소식글 문구로</div>
-                <div class="si-words">부산해돋이명소 7,160 · 부산일출명소 3,480</div>
-                <p class="si-note">‘장소 찾기’ 의도 → 소식글에 “광안리 일출·해돋이 보고 도보로 먹는 아침 돼지국밥”처럼 문장으로 녹이기.</p>
-              </div>
-              <div class="season-item">
-                <div class="si-label">시즌성 5칸 후보 (10회 이상)</div>
-                <div class="si-words">광안리아침식사 1,040 · 광안리해장 460</div>
-                <p class="si-note">경쟁 중간 · 노출 깊이 3·2 — ‘광안리 아침식사’ 검색 상위 5곳 전부가 대표 5칸에 아침식사(4곳) 또는 광안리아침식사(1곳)를 넣어 두었습니다.</p>
-              </div>
-            </div>
-            <p class="season-foot">시즌 검색량은 2026-12-30에 조회한 직전 한 달 평균이라, 12/31~1/1 당일 검색은 더 클 수 있습니다.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PRINCIPLES ============ -->
-<section id="principles" aria-labelledby="principlesTitle">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-kicker">4 RULES</span>
-      <h2 id="principlesTitle">5칸 황금 공식, 4가지만 기억하세요</h2>
-      <p class="sec-desc">카드를 눌러서 좋은 예와 피할 예를 확인해 보세요.</p>
-    </div>
-
-    <div class="principles reveal" id="principlesList">
-
-      <div class="acc open">
-        <button type="button" class="acc-head" aria-expanded="true" data-track="principle_1">
-          <span class="acc-num">①</span>
-          <span class="acc-title">업종 중복어는 뺀다<small>업종 카테고리가 이미 잡아 주는 단어인가?</small></span>
-          <span class="acc-chev" aria-hidden="true">▾</span>
-        </button>
-        <div class="acc-body">
-          <div class="acc-inner">
-            <div class="acc-grid">
-              <div class="acc-box good"><span class="ab-label">좋은 예</span>육류·고기요리 → ‘고깃집’은 빼고 삼겹살 · 회식 · 연말모임 · 룸식당 · 콜키지프리 / 카페 → ‘카페’는 빼고 디저트 · 성수카공 · 성수노트북카페 · 성수브런치 · 성수크리스마스카페</div>
-              <div class="acc-box bad"><span class="ab-label">피할 예</span>‘고깃집’, ‘카페’, ‘미용실’처럼 업종 카테고리가 이미 잡아 주는 단어를 5칸에 또 넣기 — 한 칸을 그냥 버리는 셈</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="acc">
-        <button type="button" class="acc-head" aria-expanded="false" data-track="principle_2">
-          <span class="acc-num">②</span>
-          <span class="acc-title">다섯 가지 재료로 채운다<small>세부 메뉴·시술 / 상황·목적 / 시즌성 / 공간·특징 / 세부 상권·랜드마크</small></span>
-          <span class="acc-chev" aria-hidden="true">▾</span>
-        </button>
-        <div class="acc-body">
-          <div class="acc-inner">
-            <div class="acc-grid">
-              <div class="acc-box good"><span class="ab-label">좋은 예</span>미용실 → 레이어드컷 · 다운펌 · 복구매직 · 남자머리 · 뿌리염색 (예시 표기)</div>
-              <div class="acc-box bad"><span class="ab-label">피할 예</span>‘동네+업종’ 기본어만 반복하고 상황·공간 특징을 비워 두기</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="acc">
-        <button type="button" class="acc-head" aria-expanded="false" data-track="principle_3">
-          <span class="acc-num">③</span>
-          <span class="acc-title">시즌성은 검색량 확인 후<small>API 월간 검색량 10회 이상일 때만 5칸에</small></span>
-          <span class="acc-chev" aria-hidden="true">▾</span>
-        </button>
-        <div class="acc-body">
-          <div class="acc-inner">
-            <div class="acc-grid">
-              <div class="acc-box good"><span class="ab-label">실측 예</span>성수크리스마스카페 (2026-12-30 API 실측 기반) · 광안리아침식사 1,040 · 광안리해장 460</div>
-              <div class="acc-box bad"><span class="ab-label">제외 예</span>부산해돋이맛집 &lt; 10 → 5칸 제외, 소식글·검색광고로</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="acc">
-        <button type="button" class="acc-head" aria-expanded="false" data-track="principle_4">
-          <span class="acc-num">④</span>
-          <span class="acc-title">공식 검수 통과 표현<small>붙여 쓰기·주관/홍보 문구·업체명 중복·미판매 메뉴 제외</small></span>
-          <span class="acc-chev" aria-hidden="true">▾</span>
-        </button>
-        <div class="acc-body">
-          <div class="acc-inner">
-            <div class="acc-grid">
-              <div class="acc-box good"><span class="ab-label">좋은 예</span>실제로 하는 시술·메뉴를 1칸에 1단어로 — 레이어드컷, 다운펌, 회식, 룸식당</div>
-              <div class="acc-box bad"><span class="ab-label">피할 예</span>‘강남맛집’, ‘염색잘하는미용실’, 업체명에 이미 있는 단어, 팔지 않는 메뉴</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="principles-note reveal">
-      <p><b>병·의원은 예외</b> — 일반 5칸 자유 입력과 달리, 건강보험심사평가원 연동 ‘우리병원 검색 키워드’ 목록에서 최대 30개를 고릅니다(직접 입력 불가 · 증상·질병·시술·검진명).</p>
-      <p><b>수정 경로</b> — PC 스마트플레이스 &gt; 내 업체 &gt; 정보수정 &gt; 기본정보 &gt; 대표키워드 (주 5회 수정 제한 · 반영 2시간~5영업일)</p>
-      <p>대표 키워드는 순위를 보장하지 않습니다. 한 번에 한 칸씩 바꾸고, 바꾼 날짜를 적어 7일·14일 뒤에 확인하세요.</p>
     </div>
   </div>
 </section>
@@ -1536,38 +1414,7 @@
   /* 초기 프리셋 적용 (애니메이션 없이) */
   applyPreset('food', false);
 
-  /* ---------------- 5. 시즌 토글 ---------------- */
-  var seasonToggle = document.getElementById('seasonToggle');
-  var seasonBody = document.getElementById('seasonBody');
-  if (seasonToggle && seasonBody) {
-    seasonToggle.addEventListener('click', function () {
-      var open = seasonToggle.getAttribute('aria-expanded') === 'true';
-      seasonToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-      seasonToggle.textContent = open ? '펼쳐 보기' : '접기';
-      seasonBody.classList.toggle('open', !open);
-    });
-  }
-
-  /* ---------------- 6. 4원칙 아코디언 (하나만 열림) ---------------- */
-  var accs = Array.prototype.slice.call(document.querySelectorAll('#principlesList .acc'));
-  accs.forEach(function (acc) {
-    var head = acc.querySelector('.acc-head');
-    if (!head) return;
-    head.addEventListener('click', function () {
-      var willOpen = !acc.classList.contains('open');
-      accs.forEach(function (a) {
-        a.classList.remove('open');
-        var h = a.querySelector('.acc-head');
-        if (h) h.setAttribute('aria-expanded', 'false');
-      });
-      if (willOpen) {
-        acc.classList.add('open');
-        head.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-
-  /* ---------------- 7. 부드러운 스크롤 버튼 ---------------- */
+  /* ---------------- 5. 부드러운 스크롤 버튼 ---------------- */
   document.querySelectorAll('[data-scroll]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var target = document.querySelector(btn.getAttribute('data-scroll'));
@@ -1575,7 +1422,7 @@
     });
   });
 
-  /* ---------------- 8. data-track 클릭 기록 (위임) ---------------- */
+  /* ---------------- 6. data-track 클릭 기록 (위임) ---------------- */
   document.addEventListener('click', function (e) {
     var el = e.target.closest ? e.target.closest('[data-track]') : null;
     if (!el) return;
@@ -1587,7 +1434,7 @@
     track(name, props);
   });
 
-  /* ---------------- 9. 스크롤 깊이 25 / 50 / 75 / 100% + 진행 바 ---------------- */
+  /* ---------------- 7. 스크롤 깊이 25 / 50 / 75 / 100% + 진행 바 ---------------- */
   var progressBar = document.getElementById('progressBar');
   var marks = [25, 50, 75, 100];
   var fired = {};
