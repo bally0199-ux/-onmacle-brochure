@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>경쟁사 10곳 키워드, 그대로 베끼지 마세요 | 대표 키워드 5칸 가이드</title>
-<meta name="description" content="네이버 플레이스 대표 키워드 5칸 황금 공식(업체명+업종+대표 키워드)과 업종별 예시 표, 네이버 검색광고 API 검색량 실측으로 채우는 3단계 가이드와 7칸 만능 프롬프트 빌더.">
+<meta name="description" content="네이버 플레이스 대표 키워드 5칸 황금 공식(업체명+업종+대표 키워드)과 업종별 예시 표, 네이버 검색광고 API 검색량 실측으로 채우는 3단계 가이드와 매장 상호명 한 칸으로 시작하는 만능 프롬프트 빌더.">
 <meta property="og:title" content="경쟁사 10곳 키워드, 그대로 베끼지 마세요">
-<meta property="og:description" content="검색량 실측으로 골라내는 대표 키워드 5칸 — 7칸 프롬프트 빌더 포함.">
+<meta property="og:description" content="검색량 실측으로 골라내는 대표 키워드 5칸 — 매장 상호명 한 칸으로 시작하는 프롬프트 빌더 포함.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1D1B19">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D1B19'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23F0A47E' font-family='sans-serif' font-weight='800'%3E5%3C/text%3E%3C/svg%3E">
@@ -328,6 +328,43 @@
   .dual { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .dual .sub-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
   @media (min-width: 560px) { .dual { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- 1칸 초간단 입력 모드 + 접이식 세부 입력 ---------- */
+  .one-field {
+    margin: 0 0 14px; padding: 16px 14px 14px;
+    background: #FFF7F1; border: 2px solid var(--accent); border-radius: 16px;
+    box-shadow: 0 5px 16px rgba(217,119,87,.10);
+  }
+  .one-label {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+    font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 5px;
+  }
+  .one-label .one-sub { font-size: 13.5px; font-weight: 700; color: var(--accent-dark); }
+  .one-badge {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent); color: #FFFFFF; font-size: 11.5px; font-weight: 800; letter-spacing: 0;
+  }
+  .one-hint { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.55; margin: 0 0 10px; }
+  .one-input { min-height: 56px; font-size: 16.5px; font-weight: 700; background: #FFFFFF; border: 1.5px solid var(--accent); }
+  .one-input::placeholder { font-weight: 500; font-size: 14.5px; color: #A9A296; }
+
+  .more-fields { margin-top: 4px; }
+  .more-toggle {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 50px; padding: 11px 13px; border-radius: 12px;
+    background: var(--bg-soft); border: 1.5px solid var(--line-strong);
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: background .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .more-toggle::-webkit-details-marker { display: none; }
+  .more-toggle::marker { content: ""; }
+  .more-toggle .mt-label { flex: 1 1 auto; line-height: 1.45; }
+  .more-toggle .mt-opt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .more-toggle::after { content: "▼"; flex: 0 0 auto; font-size: 12px; color: var(--accent-dark); transition: transform .2s ease; }
+  .more-fields[open] .more-toggle { background: #FFFFFF; border-color: var(--accent); color: var(--accent-dark); }
+  .more-fields[open] .more-toggle::after { transform: rotate(180deg); }
+  .more-body { padding-top: 14px; }
+  .more-note { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.55; }
 
   .prompt-panel { padding: 18px 16px 16px; }
   .prompt-head {
@@ -849,7 +886,7 @@
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span>네이버 플레이스 대표 키워드 5칸 · 실측 가이드</span>
     <h1>경쟁사 10곳 키워드,<br><span class="hl">그대로 베끼지 마세요</span></h1>
-    <p class="lead">경쟁 10곳의 대표 키워드 5칸을 표로 뽑고 → 공통어를 추리고 → 검색량을 실측해 → 우리 가게 5칸으로 조합합니다. 빈칸 7개만 채우면 바로 시작할 수 있어요.</p>
+    <p class="lead">경쟁 10곳의 대표 키워드 5칸을 표로 뽑고 → 공통어를 추리고 → 검색량을 실측해 → 우리 가게 5칸으로 조합합니다. 빌더 맨 위 <strong style="color:#F0A47E">매장 상호명 한 칸</strong>만 넣으면, 나머지는 피클이 네이버 플레이스에서 직접 읽어 옵니다.</p>
 
     <div class="counter-badge hero-compare" id="heroCompare" aria-label="광안리 돼지국밥 매장 실측 예시 기존 5칸과 추천 5칸 전/후 비교">
       <div class="counter-label">실측 예시 · 광안리 돼지국밥 매장</div>
@@ -888,9 +925,9 @@
         <div class="step-no">1</div>
         <div class="step-body">
           <span class="step-tag">STEP 1</span>
-          <h3>우리 가게 조건 7칸 채우기</h3>
-          <p>아래 <strong>7칸 만능 프롬프트 빌더</strong>에서 업종 프리셋을 누르거나, 빈칸 7개를 우리 가게로 직접 채우세요. 맨 위 <strong>업체명(상호)</strong>는 선택 — 적어 두면 상호에 들어간 단어는 5칸에서 빠집니다. 업종 · 지역·역·랜드마크 · 영업시간 · 메인 시간대 · 평일/주말 손님 차이 · 시즌·이벤트, 그리고 지금 걸려 있는 대표 키워드 5칸까지 적으면 됩니다.</p>
-          <button type="button" class="step-link" data-scroll="#builder" data-track="step1_builder">7칸 빌더로 이동 →</button>
+          <h3>매장 상호명만 넣으면 됩니다</h3>
+          <p>아래 빌더 맨 위 <strong>매장 상호명 (또는 플레이스 링크)</strong> 한 칸만 넣어 주세요. 업종·지역·영업시간·대표 메뉴·현재 대표 키워드 5칸은 피클이 네이버 플레이스에서 직접 조회해 옵니다. 영업시간·손님·시즌을 직접 적고 싶으면 <strong>＋ 영업시간·손님·시즌 직접 입력하기 (선택)</strong>를 펼쳐 채우면 그 조건까지 함께 반영됩니다.</p>
+          <button type="button" class="step-link" data-scroll="#builder" data-track="step1_builder">프롬프트 빌더로 이동 →</button>
           <button type="button" class="step-link" data-scroll="#formula" data-track="step1_formula">5칸 황금 공식 보기 →</button>
         </div>
       </article>
@@ -987,14 +1024,14 @@
 
     <div class="sec-head reveal">
       <span class="sec-kicker">INTERACTIVE BUILDER</span>
-      <h2 id="builderTitle">7칸 만능 프롬프트 빌더</h2>
-      <p class="sec-desc">업종 프리셋을 누르면 빈칸이 자동으로 채워집니다. 맨 위 <strong>업체명(상호)</strong>는 선택이라 비워 두어도 되고, 적으면 상호에 들어간 단어를 5칸 중복에서 자동으로 빼 줍니다. 내용을 고치면 아래 완성 프롬프트가 실시간으로 바뀌고, 복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
+      <h2 id="builderTitle">매장 상호명 하나면 끝,<br>만능 프롬프트 빌더</h2>
+      <p class="sec-desc">맨 위 <strong>매장 상호명 (또는 플레이스 링크)</strong> 한 칸만 넣으면, 업종·지역·영업시간·대표 메뉴·현재 대표 키워드 5칸은 피클이 네이버 플레이스에서 직접 읽어 와 5칸을 조합합니다. 업종 프리셋을 누르면 예시 상호·조건이 미리 채워지고, 조건을 직접 적고 싶으면 접이식 <strong>＋ 영업시간·손님·시즌 직접 입력하기 (선택)</strong>를 펼쳐 채우세요. 내용을 고치면 아래 완성 프롬프트가 실시간으로 바뀌고, 복사해서 피클 채팅창에 그대로 붙여 넣으세요!</p>
     </div>
 
     <div class="reveal">
-      <p class="presets-label">업종 프리셋 — 눌러서 빈칸 채우기</p>
+      <p class="presets-label">업종 프리셋 — 누르면 예시 상호·조건이 미리 채워집니다</p>
       <div class="chips" role="group" aria-label="업종 프리셋">
-        <button type="button" class="chip is-active" data-preset="food" data-track="preset_food" aria-pressed="true">국밥·음식점 <small>광안리 실측 예시</small></button>
+        <button type="button" class="chip" data-preset="food" data-track="preset_food" aria-pressed="false">국밥·음식점 <small>광안리 실측 예시</small></button>
         <button type="button" class="chip" data-preset="cafe" data-track="preset_cafe" aria-pressed="false">카페</button>
         <button type="button" class="chip" data-preset="salon" data-track="preset_salon" aria-pressed="false">미용실</button>
         <button type="button" class="chip" data-preset="clinic" data-track="preset_clinic" aria-pressed="false">병·의원</button>
@@ -1003,66 +1040,74 @@
 
     <div class="builder-grid">
       <div class="fields-card reveal">
-        <div class="fields">
-
-          <div class="field">
-            <label class="flabel" for="f-name"><span class="fnum">＋</span>업체명(상호) <span class="fopt">선택</span></label>
-            <span class="fhint">상호에 들어간 단어(예: OO찜닭의 ‘찜닭’)를 5칸 중복으로 넣지 않게 뺍니다 · 비워 두어도 됩니다</span>
-            <input class="finput" type="text" id="f-name" data-field="name" placeholder="예: OO찜닭 대전탄방본점" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-industry"><span class="fnum">1</span>업종</label>
-            <span class="fhint">손님이 검색할 때 실제로 치는 업종 단어</span>
-            <input class="finput" type="text" id="f-industry" data-field="industry" placeholder="예: 돼지국밥 (국밥·수육)" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-area"><span class="fnum">2</span>지역·역·랜드마크</label>
-            <span class="fhint">매장이 있는 동네 + 가까운 역·랜드마크</span>
-            <input class="finput" type="text" id="f-area" data-field="area" placeholder="예: 부산 광안리, 광안리해수욕장 도보 3분" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-hours"><span class="fnum">3</span>영업시간</label>
-            <span class="fhint">실제 영업시간·라스트오더·휴무</span>
-            <input class="finput" type="text" id="f-hours" data-field="hours" placeholder="예: 08:00~22:00 (라스트오더 21:20), 연중무휴" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-time"><span class="fnum">4</span>메인 시간대</label>
-            <span class="fhint">손님이 몰리는 시간대</span>
-            <input class="finput" type="text" id="f-time" data-field="time" placeholder="예: 아침·점심·저녁" autocomplete="off">
-          </div>
-
-          <fieldset class="field">
-            <legend class="flabel"><span class="fnum">5</span>평일 vs 주말 손님 차이</legend>
-            <span class="fhint">평일 주 고객과 주말 주 고객 — 적어 두면 AI가 상황·목적 키워드 후보로 씁니다</span>
-            <div class="dual">
-              <div>
-                <label class="sub-label" for="f-weekday">평일 손님</label>
-                <input class="finput" type="text" id="f-weekday" data-field="weekday" placeholder="예: 인근 직장인 점심·저녁, 동네 주민" autocomplete="off">
-              </div>
-              <div>
-                <label class="sub-label" for="f-weekend">주말 손님</label>
-                <input class="finput" type="text" id="f-weekend" data-field="weekend" placeholder="예: 광안리 여행객·해수욕장 방문객" autocomplete="off">
-              </div>
-            </div>
-          </fieldset>
-
-          <div class="field">
-            <label class="flabel" for="f-season"><span class="fnum">6</span>시즌·이벤트</label>
-            <span class="fhint">시즌에만 찾는 단어</span>
-            <input class="finput" type="text" id="f-season" data-field="season" placeholder="예: 12/31~1/1 해돋이(일출)" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="f-current"><span class="fnum">7</span>현재 대표 키워드 5칸 <span style="font-weight:500;color:var(--muted);font-size:13px">(선택)</span></label>
-            <span class="fhint">플레이스에 지금 걸려 있는 5칸 — 쉼표로 구분 (비워 두어도 됩니다)</span>
-            <input class="finput" type="text" id="f-current" data-field="current" placeholder="예: 부산광안리돼지국밥, 광안리해수욕장밥집, 부산돼지국밥, 광안리밥집, 광안리점심" autocomplete="off">
-          </div>
-
+        <div class="one-field" id="oneField">
+          <label class="one-label" for="f-name"><span class="one-badge">1칸</span>매장 상호명 <span class="one-sub">(또는 플레이스 링크)</span></label>
+          <span class="one-hint">동명 매장이 있으면 지역을 같이 적어 주세요 (예: OO갈비 성수본점) · 상호명만 넣으면 나머지는 피클이 네이버 플레이스에서 직접 읽어 옵니다.</span>
+          <input class="finput one-input" type="text" id="f-name" data-field="name" placeholder="예: OO갈비 성수본점 / 플레이스 링크" autocomplete="off" inputmode="search" enterkeyhint="search">
         </div>
+
+        <details class="more-fields" id="moreFields">
+          <summary class="more-toggle">
+            <span class="mt-label">＋ 영업시간·손님·시즌 직접 입력하기 <span class="mt-opt">(선택)</span></span>
+          </summary>
+          <div class="more-body">
+            <p class="more-note">열어서 채운 항목은 프롬프트에 그대로 포함됩니다. 비워 두면 위 상호명만으로 네이버 플레이스를 직접 조회하는 초간단 프롬프트가 만들어집니다.</p>
+            <div class="fields">
+
+              <div class="field">
+                <label class="flabel" for="f-industry"><span class="fnum">1</span>업종</label>
+                <span class="fhint">손님이 검색할 때 실제로 치는 업종 단어</span>
+                <input class="finput" type="text" id="f-industry" data-field="industry" placeholder="예: 돼지국밥 (국밥·수육)" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label class="flabel" for="f-area"><span class="fnum">2</span>지역·역·랜드마크</label>
+                <span class="fhint">매장이 있는 동네 + 가까운 역·랜드마크</span>
+                <input class="finput" type="text" id="f-area" data-field="area" placeholder="예: 부산 광안리, 광안리해수욕장 도보 3분" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label class="flabel" for="f-hours"><span class="fnum">3</span>영업시간</label>
+                <span class="fhint">실제 영업시간·라스트오더·휴무</span>
+                <input class="finput" type="text" id="f-hours" data-field="hours" placeholder="예: 08:00~22:00 (라스트오더 21:20), 연중무휴" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label class="flabel" for="f-time"><span class="fnum">4</span>메인 시간대</label>
+                <span class="fhint">손님이 몰리는 시간대</span>
+                <input class="finput" type="text" id="f-time" data-field="time" placeholder="예: 아침·점심·저녁" autocomplete="off">
+              </div>
+
+              <fieldset class="field">
+                <legend class="flabel"><span class="fnum">5</span>평일 vs 주말 손님 차이</legend>
+                <span class="fhint">평일 주 고객과 주말 주 고객 — 적어 두면 AI가 상황·목적 키워드 후보로 씁니다</span>
+                <div class="dual">
+                  <div>
+                    <label class="sub-label" for="f-weekday">평일 손님</label>
+                    <input class="finput" type="text" id="f-weekday" data-field="weekday" placeholder="예: 인근 직장인 점심·저녁, 동네 주민" autocomplete="off">
+                  </div>
+                  <div>
+                    <label class="sub-label" for="f-weekend">주말 손님</label>
+                    <input class="finput" type="text" id="f-weekend" data-field="weekend" placeholder="예: 광안리 여행객·해수욕장 방문객" autocomplete="off">
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label class="flabel" for="f-season"><span class="fnum">6</span>시즌·이벤트</label>
+                <span class="fhint">시즌에만 찾는 단어</span>
+                <input class="finput" type="text" id="f-season" data-field="season" placeholder="예: 12/31~1/1 해돋이(일출)" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label class="flabel" for="f-current"><span class="fnum">7</span>현재 대표 키워드 5칸 <span style="font-weight:500;color:var(--muted);font-size:13px">(선택)</span></label>
+                <span class="fhint">플레이스에 지금 걸려 있는 5칸 — 쉼표로 구분 (비워 두어도 됩니다)</span>
+                <input class="finput" type="text" id="f-current" data-field="current" placeholder="예: 부산광안리돼지국밥, 광안리해수욕장밥집, 부산돼지국밥, 광안리밥집, 광안리점심" autocomplete="off">
+              </div>
+
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="prompt-panel reveal">
@@ -1274,8 +1319,8 @@
         <span class="cta-tag">DM · 오픈채팅방 안내</span>
         <span class="cta-tag">실측 데이터 기반</span>
       </div>
-      <h2 id="ctaTitle">이제 우리 가게 7칸만<br>채우면 됩니다</h2>
-      <p>빌더로 돌아가 빈칸 7개를 채우고, 복사해서 피클 채팅창에 그대로 붙여 넣어 보세요! 네이버 검색광고 API가 연동되어 있으면 월간 조회수·경쟁도·노출 깊이까지 한 번에 나옵니다. 결과 표에서 [신규]·[교체] 칸만 반영하고, 바꾼 날짜를 적어 7일·14일 뒤에 다시 확인하면 됩니다.</p>
+      <h2 id="ctaTitle">이제 매장 상호명만<br>넣으면 됩니다</h2>
+      <p>빌더로 돌아가 <strong>매장 상호명</strong> 한 칸만 넣고, 복사해서 피클 채팅창에 그대로 붙여 넣어 보세요! 상호명만 넣으면 피클이 네이버 플레이스에서 업종·지역·영업시간·대표 메뉴·현재 5칸을 직접 읽어 오고, 네이버 검색광고 API가 연동되어 있으면 월간 조회수·경쟁도·노출 깊이까지 한 번에 나옵니다. 결과 표에서 [신규]·[교체] 칸만 반영하고, 바꾼 날짜를 적어 7일·14일 뒤에 다시 확인하면 됩니다.</p>
       <div class="cta-links">
         <a class="cta-link cta-link-chat" href="https://open.kakao.com/o/gg2b9Pei" target="_blank" rel="noopener" data-track="cta_openchat">
           <span class="cl-main">💬 사장님 AI 레시피방 (오픈채팅방)</span>
@@ -1348,7 +1393,7 @@
   /* ---------------- 4. 프롬프트 빌더 ---------------- */
   var PRESETS = {
     food: {
-      name: '',
+      name: 'OO국밥 광안리본점',
       industry: '돼지국밥 (국밥·수육)',
       area: '부산 광안리, 광안리해수욕장 도보 3분, 광안리해변 인근',
       hours: '08:00~22:00 (라스트오더 21:20), 연중무휴',
@@ -1359,7 +1404,7 @@
       current: '부산광안리돼지국밥, 광안리해수욕장밥집, 부산돼지국밥, 광안리밥집, 광안리점심'
     },
     cafe: {
-      name: '',
+      name: 'OO카페 성수점',
       industry: '카페',
       area: '서울 성수, 성수역',
       hours: '09:00~21:00',
@@ -1370,7 +1415,7 @@
       current: ''
     },
     salon: {
-      name: '',
+      name: 'OO미용실 청담점',
       industry: '미용실 (커트·펌)',
       area: '서울 청담, 청담역',
       hours: '10:00~20:00 (월 휴무)',
@@ -1381,7 +1426,7 @@
       current: ''
     },
     clinic: {
-      name: '',
+      name: 'OO정형외과 강남점',
       industry: '정형외과',
       area: '서울 강남역',
       hours: '09:00~18:00 (점심시간 있음)',
@@ -1394,25 +1439,75 @@
   };
 
   var FIELD_KEYS = ['name', 'industry', 'area', 'hours', 'time', 'weekday', 'weekend', 'season', 'current'];
+  var DETAIL_KEYS = ['industry', 'area', 'hours', 'time', 'weekday', 'weekend', 'season', 'current'];
   var inputs = {};
   FIELD_KEYS.forEach(function (k) { inputs[k] = document.querySelector('[data-field="' + k + '"]'); });
   var promptEl = document.getElementById('promptOutput');
   var copyBtn = document.getElementById('copyBtn');
   var chips = document.querySelectorAll('.chip[data-preset]');
-  var activePreset = 'food';
+  var detailsEl = document.getElementById('moreFields');
+  var activePreset = null;
+  var presetUntouched = false;
   var fillTimers = [];
 
   function val(k) {
     return inputs[k] ? inputs[k].value.trim() : '';
   }
 
-  function isClinicIndustry(industry) {
-    return /(병원|의원|치과|한의원|내과|외과|피부과|이비인후과|안과|소아과|산부인과|비뇨기과|신경과|정신건강의학과|재활의학과|가정의학과|영상의학과|정형외과|통증의학과)/.test(industry);
+  function hasDetails() {
+    for (var i = 0; i < DETAIL_KEYS.length; i++) {
+      if (val(DETAIL_KEYS[i]) !== '') return true;
+    }
+    return false;
   }
 
-  function buildPrompt() {
+  function isClinicIndustry(text) {
+    return /(병원|의원|치과|한의원|내과|외과|피부과|이비인후과|안과|소아과|산부인과|비뇨기과|신경과|정신건강의학과|재활의학과|가정의학과|영상의학과|정형외과|통증의학과)/.test(text);
+  }
+
+  /* 전 업종 오류 방지 3규칙 — 1칸 초간단 모드와 세부 입력 모드가 함께 씁니다 */
+  function pushFormulaLines(p, bizName) {
+    p.push('[5칸 황금 공식]');
+    p.push("- 네이버 검색은 '업체명 + 업종 + 대표 키워드' 조합으로 노출돼. 그래서 업종 카테고리에서 이미 잡아 주는 단어(예: 육류·고기요리 고깃집의 '고깃집', 카페의 '카페', 미용실의 '미용실')는 대표 키워드 5칸에 중복으로 넣지 마.");
+    p.push("- [오류 방지 ①] 업체명(상호) + 업종 카테고리에 이미 들어간 단어를 먼저 제외리스트로 뽑고 5칸에서 중복으로 넣지 마. (예: OO찜닭의 '찜닭', OO카페의 '카페', OO미용실의 '미용실', OO국밥의 '국밥')" + (bizName ? " 우리 업체명(상호)은 '" + bizName + "'이니, 이 상호에 들어간 단어부터 제외리스트에 넣어 줘." : ''));
+    p.push("- [오류 방지 ②] 현재 5칸이 8자 이상이거나 여러 단어를 묶어 둔 조합형이면 문자열 통째로 API 조회한 값이 10회 미만(< 10)이라고 그 칸을 삭제하지 말고, 반드시 '지역명 + 쪼갠 핵심 단어'(예: 대전환갑·대전칠순잔치·탄방동회식·대전가족외식) 조합으로 나눠서 각각 API로 월간 검색량을 실측해 줘.");
+    p.push("- [오류 방지 ③] 경쟁 10곳 빈도 1위 단어라도 ① 업체명(상호)·업종 카테고리 중복 여부 ② 실제 판매 메뉴·공간 일치 여부를 둘 다 통과한 것만 최종 5칸 후보로 채택해 줘.");
+    p.push('- 5칸은 이 다섯 가지 재료로 채워 줘: ① 세부 대표 메뉴·시술 ② 상황·목적(회식·데이트·카공·아침식사·해장) ③ 시즌성(크리스마스·연말모임·해돋이·벚꽃 — API 검색량 10회 이상 확인 후) ④ 공간·특징(룸·주차·애견동반·단체석·남자머리) ⑤ 세부 상권·랜드마크');
+    p.push("- 주의 표현: 붙여 쓰기(한 칸에 여러 단어 나열), 주관·홍보 문구('강남맛집', '염색잘하는미용실'), 업체명 중복, 미판매 메뉴는 5칸에서 빼 줘.");
+    if (isClinicIndustry(val('industry') + ' ' + (bizName || ''))) p.push("- 병·의원은 일반 5칸 자유 입력과 달라. 건강보험심사평가원 연동 '우리병원 검색 키워드' 목록에서 최대 30개를 고르는 방식이니(직접 입력 불가 · 증상·질병·시술·검진명), 목록에서 고를 후보를 순위와 함께 제시해 줘.");
+  }
+
+  function pushProcessLines(p) {
+    p.push("1) 네이버 플레이스에서 '지역+업종'으로 검색했을 때 상위 10곳의 대표 키워드 5칸을 상호·리뷰 수와 함께 표로 뽑아 줘. (10곳을 못 채우면 채운 곳까지, 몇 곳인지 적어서)");
+    p.push('2) 10곳 키워드를 합쳐 빈도표를 만들어 줘 — 몇 곳이 쓰는지 / 월간 검색량 / 경쟁도 / 노출 깊이. 10곳 중 2곳 이상이 쓰는 단어를 \'공통어\'로 표시해 줘.');
+    p.push("3) 공통어 중 ① 업체명(상호)·업종 카테고리에 이미 들어간 단어(예: OO찜닭의 '찜닭', OO카페의 '카페', 고깃집의 '고깃집')거나 ② 우리 가게가 실제로 파는 메뉴·시술·공간과 맞지 않는 단어는 빼고, 경쟁 10곳 빈도 1위 단어라도 ①·②를 둘 다 통과한 것만 남겨 줘.");
+    p.push('4) 후보 키워드(세부 메뉴·시술 + 상황·목적 + 시즌성 + 공간·특징 + 세부 상권·랜드마크)와 현재 대표 키워드 5칸의 월간 검색량을 네이버 검색광고 API로 실측해서 표에 넣어 줘. 월간 검색량은 PC+모바일 합계 기준이고, 감이나 추측 숫자는 쓰지 말아 줘. 조회가 안 되는 단어는 \'조회 실패\'라고 적어 줘. 현재 5칸이 8자 이상이거나 여러 단어를 묶어 둔 조합형이면 문자열 통째로 API 조회한 값이 10회 미만(< 10)이라고 단정하지 말고, 반드시 \'지역명 + 쪼갠 핵심 단어\'(예: 대전환갑·대전칠순잔치·탄방동회식·대전가족외식) 조합으로 나눠서 각각 월간 검색량을 확인해 줘. (네이버 검색광고 API가 연동되어 있으면 월간 검색량(PC+모바일)·경쟁도·노출 깊이를 실측해서 표에 넣어 줘. 연동이 안 되어 있으면 ① 경쟁 10곳 대표 키워드 빈도표 · ② 조합 후보까지만 정리하고, 네이버 검색광고 API 연동이 필요하다고 안내해 줘.)');
+    p.push("5) 우리 가게 조건에 맞춰 대표 키워드 5칸 최종안을 만들어 줘. 각 칸에 [유지 / 교체 / 신규] 표시와 '왜 이 단어인지' 1줄 근거, 월간 검색량, 경쟁도, 노출 깊이를 붙여 줘. 월간 검색량이 10회 미만인 단어는 5칸에 넣지 마. 단, 8자 이상이거나 여러 단어를 묶어 둔 조합형 칸은 4)에서 '지역명 + 쪼갠 핵심 단어'로 나눠 실측한 값으로 판정해 줘.");
+    p.push("6) 시즌성 키워드는 API 월간 검색량이 10회 이상일 때만 5칸에 넣고, 10회 미만이거나 지금 시즌이 아니면 플레이스 '소식·소개글'과 검색광고용으로 따로 나눠 줘. 장소·명소를 찾는 의도가 큰 단어는 소식글 문장 예시로, 시즌 검색어는 소식글 제목·광고 키워드로 나눠 줘.");
+    p.push('7) 마지막에 "대표 키워드는 순위를 보장하지 않으니, 바꾼 날짜를 적고 7일·14일 뒤에 다시 확인한다"는 1줄 체크리스트를 붙여 줘.');
+  }
+
+  /* 1칸 초간단 모드 — 세부 입력이 비어 있을 때 (상호명만으로 플레이스 정보를 직접 조회) */
+  function buildSimplePrompt(bizName) {
     var p = [];
-    var bizName = val('name');
+    p.push("우리 매장 네이버 플레이스 '대표 키워드 5칸'을, 경쟁사 단어를 그대로 베끼지 말고 데이터로 조합해 줘.");
+    p.push('');
+    p.push('아래 매장 상호명으로 네이버 플레이스를 먼저 조회해서 업종 카테고리·지역(주소)·영업시간·대표 메뉴·현재 대표 키워드 5칸을 직접 읽어 와 줘.');
+    p.push('- 매장 상호명 (또는 플레이스 링크) : ' + (bizName || '[매장 상호명을 입력해 주세요]'));
+    p.push('- 동명이인 매장이 여러 곳이면, 지역/주소로 어느 매장인지 먼저 확인 질문하고 진행해 줘.');
+    p.push('- 읽어 온 내용은 표로 먼저 보여 줘 (업종 카테고리 / 지역·주소 / 영업시간 / 대표 메뉴 / 현재 대표 키워드 5칸).');
+    p.push('');
+    pushFormulaLines(p, bizName);
+    p.push('');
+    p.push('[진행 순서]');
+    pushProcessLines(p);
+    return p.join('\n');
+  }
+
+  /* 세부 입력 모드 — 접이식 7칸에 내용을 채웠을 때 (기존 조건까지 함께 포함) */
+  function buildFullPrompt(bizName) {
+    var p = [];
+    var blanks = [];
     p.push("우리 가게 네이버 플레이스 '대표 키워드 5칸'을, 경쟁사 단어를 그대로 베끼지 말고 데이터로 조합해 줘.");
     p.push('');
     p.push('[우리 가게]');
@@ -1425,25 +1520,25 @@
     p.push('- 주말 손님 : ' + val('weekend'));
     p.push('- 시즌·이벤트 : ' + val('season'));
     if (val('current')) p.push('- 현재 대표 키워드 5칸 : ' + val('current'));
+    if (!val('industry')) blanks.push('업종 카테고리');
+    if (!val('area')) blanks.push('지역(주소)');
+    if (!val('hours')) blanks.push('영업시간');
+    if (!val('current')) blanks.push('현재 대표 키워드 5칸');
+    if (bizName) {
+      if (blanks.length) p.push('- 비어 있는 항목(' + blanks.join('·') + ')은 네이버 플레이스에서 우리 매장을 직접 조회해 채워 줘. 대표 메뉴도 플레이스에서 직접 읽어 와 줘. 동명이인 매장이 여러 곳이면 지역/주소로 확인 질문 후 진행해 줘.');
+      else p.push('- 대표 메뉴와 현재 플레이스 정보는 네이버 플레이스에서 직접 읽어 와 줘. 동명이인 매장이 여러 곳이면 지역/주소로 확인 질문 후 진행해 줘.');
+    }
     p.push('');
-    p.push('[5칸 황금 공식]');
-    p.push("- 네이버 검색은 '업체명 + 업종 + 대표 키워드' 조합으로 노출돼. 그래서 업종 카테고리에서 이미 잡아 주는 단어(예: 육류·고기요리 고깃집의 '고깃집', 카페의 '카페', 미용실의 '미용실')는 대표 키워드 5칸에 중복으로 넣지 마.");
-    p.push("- [오류 방지 ①] 업체명(상호)과 업종 카테고리에 이미 들어간 단어(예: OO찜닭의 '찜닭', OO카페의 '카페', OO미용실의 '미용실', OO국밥의 '국밥')를 먼저 제외리스트로 뽑고 5칸에서 중복으로 넣지 마." + (bizName ? " 우리 업체명(상호)은 '" + bizName + "'이니, 이 상호에 들어간 단어부터 제외리스트에 넣어 줘." : ''));
-    p.push("- [오류 방지 ②] 현재 5칸이 8자 이상이거나 여러 단어를 묶어 둔 조합형이면 문자열 통째로 API 조회해서 '10회 미만 = 죽은 칸'으로 단정하지 말고, 반드시 '지역명 + 쪼갠 핵심 단어'(예: 대전환갑·대전칠순잔치·탄방동회식·대전가족외식) 조합으로 나눠서 각각 월간 검색량을 확인해 줘.");
-    p.push("- [오류 방지 ③] 경쟁 10곳 빈도 1위 단어라도 ① 업체명·업종 포함 여부 ② 실제 판매 메뉴·공간 일치 여부를 둘 다 통과한 것만 최종 5칸 후보로 올려 줘.");
-    p.push('- 5칸은 이 다섯 가지 재료로 채워 줘: ① 세부 대표 메뉴·시술 ② 상황·목적(회식·데이트·카공·아침식사·해장) ③ 시즌성(크리스마스·연말모임·해돋이·벚꽃 — API 검색량 10회 이상 확인 후) ④ 공간·특징(룸·주차·애견동반·단체석·남자머리) ⑤ 세부 상권·랜드마크');
-    p.push("- 주의 표현: 붙여 쓰기(한 칸에 여러 단어 나열), 주관·홍보 문구('강남맛집', '염색잘하는미용실'), 업체명 중복, 미판매 메뉴는 5칸에서 빼 줘.");
-    if (isClinicIndustry(val('industry'))) p.push("- 병·의원은 일반 5칸 자유 입력과 달라. 건강보험심사평가원 연동 '우리병원 검색 키워드' 목록에서 최대 30개를 고르는 방식이니(직접 입력 불가 · 증상·질병·시술·검진명), 목록에서 고를 후보를 순위와 함께 제시해 줘.");
+    pushFormulaLines(p, bizName);
     p.push('');
     p.push('[진행 순서]');
-    p.push("1) 네이버 플레이스에서 '지역+업종'으로 검색했을 때 상위 10곳의 대표 키워드 5칸을 상호·리뷰 수와 함께 표로 뽑아 줘. (10곳을 못 채우면 채운 곳까지, 몇 곳인지 적어서)");
-    p.push('2) 10곳 키워드를 합쳐 빈도표를 만들어 줘 — 몇 곳이 쓰는지 / 월간 검색량 / 경쟁도 / 노출 깊이. 10곳 중 2곳 이상이 쓰는 단어를 \'공통어\'로 표시해 줘.');
-    p.push("3) 공통어 중 ① 업체명(상호)·업종 카테고리에 이미 들어간 단어(예: OO찜닭의 '찜닭', OO카페의 '카페', 고깃집의 '고깃집')거나 ② 우리 가게가 실제로 파는 메뉴·시술·공간과 맞지 않는 단어는 빼고, 경쟁 10곳 빈도 1위 단어라도 ①·②를 둘 다 통과한 것만 남겨 줘.");
-    p.push('4) 후보 키워드(세부 메뉴·시술 + 상황·목적 + 시즌성 + 공간·특징 + 세부 상권·랜드마크)와 현재 대표 키워드 5칸의 월간 검색량을 네이버 검색광고 API로 실측해서 표에 넣어 줘. 월간 검색량은 PC+모바일 합계 기준이고, 감이나 추측 숫자는 쓰지 말아 줘. 조회가 안 되는 단어는 \'조회 실패\'라고 적어 줘. 현재 5칸이 8자 이상이거나 여러 단어를 묶어 둔 조합형이면 문자열 통째로 API 조회해서 \'10회 미만 = 죽은 칸\'으로 단정하지 말고, 반드시 \'지역명 + 쪼갠 핵심 단어\'(예: 대전환갑·대전칠순잔치·탄방동회식·대전가족외식) 조합으로 나눠서 각각 월간 검색량을 확인해 줘. (네이버 검색광고 API 연동이 안 되어 있으면 ① 경쟁사 대표 키워드 빈도표 · ② 조합 후보까지만 정리하고, 연동이 필요하다고 알려 줘.)');
-    p.push("5) 우리 가게 조건에 맞춰 대표 키워드 5칸 최종안을 만들어 줘. 각 칸에 [유지 / 교체 / 신규] 표시와 '왜 이 단어인지' 1줄 근거, 월간 검색량, 경쟁도, 노출 깊이를 붙여 줘. 월간 검색량이 10회 미만인 단어는 5칸에 넣지 마. 단, 8자 이상이거나 여러 단어를 묶어 둔 조합형 칸은 4)에서 '지역명 + 쪼갠 핵심 단어'로 나눠 실측한 값으로 판정해 줘.");
-    p.push("6) 시즌성 키워드는 API 월간 검색량이 10회 이상일 때만 5칸에 넣고, 10회 미만이거나 지금 시즌이 아니면 플레이스 '소식·소개글'과 검색광고용으로 따로 나눠 줘. 장소·명소를 찾는 의도가 큰 단어는 소식글 문장 예시로, 시즌 검색어는 소식글 제목·광고 키워드로 나눠 줘.");
-    p.push('7) 마지막에 "대표 키워드는 순위를 보장하지 않으니, 바꾼 날짜를 적고 7일·14일 뒤에 다시 확인한다"는 1줄 체크리스트를 붙여 줘.');
+    pushProcessLines(p);
     return p.join('\n');
+  }
+
+  function buildPrompt() {
+    var bizName = val('name');
+    return hasDetails() ? buildFullPrompt(bizName) : buildSimplePrompt(bizName);
   }
 
   function renderPrompt() {
@@ -1459,10 +1554,17 @@
     });
   }
 
-  function applyPreset(key, animate) {
+  function clearDetails() {
+    DETAIL_KEYS.forEach(function (k) {
+      if (inputs[k]) inputs[k].value = '';
+    });
+  }
+
+  function applyPreset(key, animate, openDetails, notify) {
     var preset = PRESETS[key];
     if (!preset) return;
     setActiveChip(key);
+    presetUntouched = true;
     fillTimers.forEach(clearTimeout);
     fillTimers = [];
     FIELD_KEYS.forEach(function (k, i) {
@@ -1480,24 +1582,48 @@
         fillTimers.push(t);
       } else {
         el.value = v;
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
       }
     });
-    if (!animate || reduceMotion) {
-      renderPrompt();
-    }
+    if (openDetails && detailsEl) detailsEl.open = true;
+    if (notify) showToast('예시 상호·조건을 채웠어요 · 상호명만 내 매장으로 바꾸면 돼요');
+    if (!animate || reduceMotion) renderPrompt();
   }
 
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      applyPreset(chip.getAttribute('data-preset'), true);
+      applyPreset(chip.getAttribute('data-preset'), true, true, true);
     });
   });
 
-  FIELD_KEYS.forEach(function (k) {
+  /* 상호명 칸을 직접 고치면 프리셋이 채워 둔 예시 조건은 비우고 초간단 1칸 모드로 돌아갑니다 */
+  if (inputs.name) {
+    inputs.name.addEventListener('input', function () {
+      if (presetUntouched) {
+        presetUntouched = false;
+        fillTimers.forEach(clearTimeout);
+        fillTimers = [];
+        clearDetails();
+        setActiveChip(null);
+        if (detailsEl) detailsEl.open = false;
+      }
+      renderPrompt();
+    });
+    inputs.name.addEventListener('change', renderPrompt);
+  }
+
+  DETAIL_KEYS.forEach(function (k) {
     var el = inputs[k];
     if (!el) return;
-    el.addEventListener('input', renderPrompt);
-    el.addEventListener('change', renderPrompt);
+    var onDetail = function () {
+      if (presetUntouched) presetUntouched = false;
+      if (activePreset) setActiveChip(null);
+      renderPrompt();
+    };
+    el.addEventListener('input', onDetail);
+    el.addEventListener('change', onDetail);
   });
 
   /* 복사 */
@@ -1625,8 +1751,8 @@
     });
   }
 
-  /* 초기 프리셋 적용 (애니메이션 없이) */
-  applyPreset('food', false);
+  /* 초기 상태: 빈 1칸 초간단 모드 (프롬프트 기본값 렌더) */
+  renderPrompt();
 
   /* ---------------- 5. 부드러운 스크롤 버튼 ---------------- */
   document.querySelectorAll('[data-scroll]').forEach(function (btn) {
