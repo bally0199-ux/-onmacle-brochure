@@ -2,8 +2,8 @@
 
 릴스 댓글 **‘키워드’** → DM·오픈채팅방 배포용 초보자 가이드 페이지입니다. 정적 HTML 파일 하나(`index.html`)로 동작하며, GitHub Pages에 그대로 올려 씁니다.
 
-- **공개 URL**: https://bally0199-ux.github.io/place-keyword-5slot-guide/
-- **저장소**: https://github.com/bally0199-ux/place-keyword-5slot-guide
+- **공개 URL**: https://bally0199-ux.github.io/-onmacle-brochure/dm-keyword-guide/
+- **저장 위치**: `bally0199-ux/-onmacle-brochure` 저장소의 `dm-keyword-guide/` 폴더 (기존 GitHub Pages `main` / 루트에서 바로 배포됨)
 
 ## 파일
 
@@ -23,7 +23,7 @@
 
 ## Microsoft Clarity 프로젝트 ID 붙이는 방법 (3줄)
 
-1. https://clarity.microsoft.com 에서 **New project** → 사이트 이름·URL(`https://bally0199-ux.github.io/place-keyword-5slot-guide/`) 입력 → **프로젝트 ID** 복사
+1. https://clarity.microsoft.com 에서 **New project** → 사이트 이름·URL(`https://bally0199-ux.github.io/-onmacle-brochure/dm-keyword-guide/`) 입력 → **프로젝트 ID** 복사
 2. `index.html` 맨 위 `<head>` 안의 아래 줄, 따옴표 안에 복사한 ID를 붙여넣기
    ```js
    const CLARITY_PROJECT_ID = "";   // ← 예: "abc123def4"
@@ -37,7 +37,7 @@
 노션 페이지에서 `/embed` 를 입력하고 아래 URL을 그대로 붙여 넣으면 페이지 높이에 맞춰 표시됩니다(노션 임베드 블록은 보통 가로 100%·세로 조절 가능).
 
 ```
-https://bally0199-ux.github.io/place-keyword-5slot-guide/
+https://bally0199-ux.github.io/-onmacle-brochure/dm-keyword-guide/
 ```
 
 - 노션 임베드 안에서 스크롤이 잘리면 블록 아래쪽 핸들을 끌어 높이를 늘리거나, 노션 대신 **링크를 텍스트로** 보내는 편이 모바일에서 더 안정적입니다.
